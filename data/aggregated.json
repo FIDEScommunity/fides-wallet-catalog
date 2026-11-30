@@ -31,7 +31,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/2060/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:36.853Z",
+      "fetchedAt": "2026-11-30T17:47:44.575Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:28:00.000Z",
       "source": "github"
@@ -74,7 +74,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/CA/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:36.956Z",
+      "fetchedAt": "2026-11-30T17:47:44.682Z",
       "updatedAt": "2026-02-18T00:00:00.000Z",
       "firstSeenAt": "2026-02-18T00:00:00.000Z",
       "source": "github"
@@ -111,7 +111,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/TNO/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.045Z",
+      "fetchedAt": "2026-11-30T17:47:44.771Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2025-06-06T00:00:00.000Z",
       "source": "github"
@@ -142,7 +142,7 @@
         "country": "FR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/a3bc/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.167Z",
+      "fetchedAt": "2026-11-30T17:47:44.858Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2022-06-01T00:00:00.000Z",
       "source": "github"
@@ -184,7 +184,7 @@
         "country": "SG"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/affinidi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.275Z",
+      "fetchedAt": "2026-11-30T17:47:44.940Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -209,14 +209,14 @@
         "country": "AL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/albania/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.451Z",
+      "fetchedAt": "2026-11-30T17:47:45.029Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T16:03:07.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Albania",
         "isoAlpha2": "AL",
         "trackerPageSlug": "albania",
@@ -226,8 +226,13 @@
         "statusOrder": 4,
         "walletName": "National EUDI Wallet (announced)",
         "walletProvider": "National Authority for Electronic Certification (AKCE)",
-        "notes": "Albania is outside the EU but pursuing EU alignment. Announced plans to introduce a national digital ID in 2026.",
+        "notes": "Albania is outside the EU but pursuing EU alignment. Announced plans to introduce a national digital ID in 2026. On 8 May 2026 Parliament approved the law on electronic identification, trust services and the digital identity wallet, described as aligned with eIDAS 2, under which the wallet is free of charge for citizens.",
         "sources": [
+          {
+            "title": "AKSK - The law on electronic identification, trust services and the digital identity wallet has been approved",
+            "url": "https://aksk.gov.al/en/the-law-on-electronic-identification-trust-services-and-the-digital-identity-wallet-has-been-approved/",
+            "date": "2026-05-08"
+          },
           {
             "title": "ID Tech Wire - Albania announces 2026 launch for national digital ID",
             "url": "https://idtechwire.com/albania-announces-2026-launch-for-national-digital-id-to-drive-eu-alignment/",
@@ -319,7 +324,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/animo/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.544Z",
+      "fetchedAt": "2026-11-30T17:47:45.111Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2023-06-01T00:00:00.000Z",
       "source": "github"
@@ -372,7 +377,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/animo/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.544Z",
+      "fetchedAt": "2026-11-30T17:47:45.111Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -406,7 +411,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/apple/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.651Z",
+      "fetchedAt": "2026-11-30T17:47:45.202Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -468,14 +473,14 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/austria/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.748Z",
+      "fetchedAt": "2026-11-30T17:47:45.277Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Austria",
         "isoAlpha2": "AT",
         "trackerPageSlug": "austria",
@@ -578,7 +583,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/auth0/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.858Z",
+      "fetchedAt": "2026-11-30T17:47:45.380Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -644,7 +649,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/authbound/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:37.977Z",
+      "fetchedAt": "2026-11-30T17:47:45.472Z",
       "updatedAt": "2026-02-17T12:00:00.000Z",
       "firstSeenAt": "2026-02-17T12:00:00.000Z",
       "source": "github"
@@ -689,7 +694,7 @@
         "country": "IN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ayanworks/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.069Z",
+      "fetchedAt": "2026-11-30T17:47:45.599Z",
       "updatedAt": "2026-01-19T00:00:00.000Z",
       "firstSeenAt": "2026-01-19T00:00:00.000Z",
       "source": "github"
@@ -729,7 +734,7 @@
         "country": "IN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ayanworks/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.069Z",
+      "fetchedAt": "2026-11-30T17:47:45.599Z",
       "updatedAt": "2026-01-19T00:00:00.000Z",
       "firstSeenAt": "2026-01-19T00:00:00.000Z",
       "source": "github"
@@ -763,7 +768,7 @@
         "country": "CA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/bcgov/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.168Z",
+      "fetchedAt": "2026-11-30T17:47:45.692Z",
       "updatedAt": "2026-08-21T04:44:18.000Z",
       "firstSeenAt": "2026-01-12T00:00:00.000Z",
       "source": "github"
@@ -791,7 +796,7 @@
         "country": "CA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/bcgov/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.168Z",
+      "fetchedAt": "2026-11-30T17:47:45.692Z",
       "updatedAt": "2026-08-21T04:44:18.000Z",
       "firstSeenAt": "2026-08-21T04:44:18.000Z",
       "source": "github"
@@ -822,14 +827,14 @@
         "country": "BE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/belgium/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.284Z",
+      "fetchedAt": "2026-11-30T17:47:45.815Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2025-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Belgium",
         "isoAlpha2": "BE",
         "trackerPageSlug": "belgium",
@@ -911,14 +916,14 @@
         "country": "BA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/bosnia-herzegovina/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.396Z",
+      "fetchedAt": "2026-11-30T17:47:45.897Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Bosnia and Herzegovina",
         "isoAlpha2": "BA",
         "trackerPageSlug": "bosnia-and-herzegovina",
@@ -977,14 +982,14 @@
         "country": "BG"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/bulgaria/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.489Z",
+      "fetchedAt": "2026-11-30T17:47:45.974Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Bulgaria",
         "isoAlpha2": "BG",
         "trackerPageSlug": "bulgaria",
@@ -992,8 +997,8 @@
         "badgeSvgUrl": "https://eudi-wallet-tracker.igrant.io/badge/BG.svg",
         "status": "Closed Pilot / LSP",
         "statusOrder": 3,
-        "walletName": "National EUDI Wallet (announced)",
-        "walletProvider": "Ministry of e-Government",
+        "walletName": "BG Wallet",
+        "walletProvider": "Ministry of Innovation and Digital Transformation",
         "assuranceLevel": "substantial",
         "lspParticipation": [
           "EWC",
@@ -1002,8 +1007,23 @@
         "notableIssuers": [
           "PID"
         ],
-        "notes": "Draft Law on the European Digital Identity Wallet published for consultation in February 2026. Public developer repository available but no sandbox. Namirial flags Bulgaria as remaining risky for the December 2026 deadline.",
+        "notes": "Draft Law on the European Digital Identity Wallet published for consultation in February 2026. The Council of Ministers approved the bill on 18 November 2026 and the parliamentary Committee on Innovation and Digital Transformation passed it at first reading on 26 November; use will be voluntary and free, and the ministry aims to introduce the wallet, BG Wallet, at the beginning of 2027. Public developer repository available but no sandbox. Namirial flags Bulgaria as remaining risky for the December 2026 deadline.",
         "sources": [
+          {
+            "title": "BTA - Parliamentary innovation committee passes European Digital Identity Wallet bill at first reading",
+            "url": "https://www.bta.bg/bg/news/economy/1254887-parlamentarnata-komisiya-po-inovatsii-prie-na-parvo-chetene-zakonoproekta-za-evr",
+            "date": "2026-11-26"
+          },
+          {
+            "title": "BTA - Council of Ministers approves bill introducing the European Digital Identity Wallet in Bulgaria",
+            "url": "https://www.bta.bg/bg/news/economy/1249512-ministerskiyat-savet-odobri-zakonoproekt-za-vavezhdane-na-evropeyskiya-portfeyl-",
+            "date": "2026-11-18"
+          },
+          {
+            "title": "BG Wallet",
+            "url": "https://wallet.gov.bg/",
+            "date": "2026-11-30"
+          },
           {
             "title": "EU Trust List - Bulgaria",
             "url": "https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/BG",
@@ -1065,7 +1085,7 @@
         "country": "BT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/buthan/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.596Z",
+      "fetchedAt": "2026-11-30T17:47:46.069Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:56:51.000Z",
       "source": "github"
@@ -1164,7 +1184,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/credenco/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.759Z",
+      "fetchedAt": "2026-11-30T17:47:46.181Z",
       "updatedAt": "2026-09-09T07:30:18.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -1253,7 +1273,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/credenco/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.759Z",
+      "fetchedAt": "2026-11-30T17:47:46.181Z",
       "updatedAt": "2026-09-09T07:30:18.000Z",
       "firstSeenAt": "2026-07-12T15:44:53.685Z",
       "source": "github"
@@ -1284,14 +1304,14 @@
         "country": "HR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/croatia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.858Z",
+      "fetchedAt": "2026-11-30T17:47:46.299Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Croatia",
         "isoAlpha2": "HR",
         "trackerPageSlug": "croatia",
@@ -1370,14 +1390,14 @@
         "country": "CY"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/cyprus/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:38.975Z",
+      "fetchedAt": "2026-11-30T17:47:46.389Z",
       "updatedAt": "2026-10-18T10:20:11.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Cyprus",
         "isoAlpha2": "CY",
         "trackerPageSlug": "cyprus",
@@ -1442,14 +1462,14 @@
         "country": "CZ"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/czechia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.127Z",
+      "fetchedAt": "2026-11-30T17:47:46.478Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2022-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Czechia",
         "isoAlpha2": "CZ",
         "trackerPageSlug": "czechia",
@@ -1457,7 +1477,7 @@
         "badgeSvgUrl": "https://eudi-wallet-tracker.igrant.io/badge/CZ.svg",
         "status": "Closed Pilot / LSP",
         "statusOrder": 3,
-        "walletName": "National EUDI Wallet (announced)",
+        "walletName": "Valetka",
         "walletProvider": "Digital and Information Agency",
         "assuranceLevel": "high",
         "lspParticipation": [
@@ -1469,8 +1489,18 @@
         "notableIssuers": [
           "PID"
         ],
-        "notes": "DIA-led announced project, no public sandbox. Namirial Q1 2026 places Czechia in the middle band, no longer a laggard. In August 2026 the public was invited to the first large-scale load test of the eDoklady app, ahead of the autumn municipal elections, after the system buckled under demand during the 2025 elections. In early June 2026 the DIA became one of the first member states to circulate a draft national certification scheme for the EUDI Wallet to other EU states for comment; the draft drew no substantial objections, and applications to accredit certification bodies open in the second half of 2026. The scheme sets how compliance is verified for wallet and PID providers, the PID role being one the DIA will hold in Czechia. Certification is to be carried out by independent bodies accredited by the Czech Accreditation Institute, and the final scheme will be published on the DIA website.",
+        "notes": "DIA-led project, no public sandbox. Namirial Q1 2026 places Czechia in the middle band, no longer a laggard. In August 2026 the public was invited to the first large-scale load test of the eDoklady app, ahead of the autumn municipal elections, after the system buckled under demand during the 2025 elections. In early June 2026 the DIA became one of the first member states to circulate a draft national certification scheme for the EUDI Wallet to other EU states for comment; the draft drew no substantial objections, and applications to accredit certification bodies open in the second half of 2026. The scheme sets how compliance is verified for wallet and PID providers, the PID role being one the DIA will hold in Czechia. Certification is to be carried out by independent bodies accredited by the Czech Accreditation Institute, and the final scheme will be published on the DIA website. On 24 November 2026 the DIA announced it had selected a supplier consortium, under a concession, to build the national wallet, named Valetka, with the contract due to be signed by the end of November. The government's Valetka page plans certification in the second and third quarters of 2027 and availability to citizens in the fourth quarter of 2027. Selected private companies will have to accept the wallet from the end of 2027, the source code will be public, and the DIA will supply personal data from state registers and keep a register of organisations allowed to verify wallet data.",
         "sources": [
+          {
+            "title": "DIA - Stát vybral dodavatele evropské peněženky digitální identity",
+            "url": "https://www.dia.gov.cz/cs/aktuality/stat-vybral-dodavatele-evropske-penezenky-digitalni-identity",
+            "date": "2026-11-24"
+          },
+          {
+            "title": "Digitální Česko - Valetka",
+            "url": "https://digitalnicesko.gov.cz/valetka",
+            "date": "2026-11-30"
+          },
           {
             "title": "DIA - Draft EUDIW certification scheme shared with EU member states",
             "url": "https://www.dia.gov.cz/cs/aktuality/dia-poskytla-navrh-certifikacniho-schematu-eudiw-ke-stanovisku-ostatnim-clenskym-statum-eu",
@@ -1535,7 +1565,7 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/datakeeper/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.218Z",
+      "fetchedAt": "2026-11-30T17:47:46.579Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T19:50:41.000Z",
       "source": "github"
@@ -1582,7 +1612,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/digidentity/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.328Z",
+      "fetchedAt": "2026-11-30T17:47:46.656Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -1637,7 +1667,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/digitalbazaar/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.419Z",
+      "fetchedAt": "2026-11-30T17:47:46.760Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -1688,14 +1718,14 @@
         "country": "DK"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/digitaliseringsstyrelsen/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.578Z",
+      "fetchedAt": "2026-11-30T17:47:46.849Z",
       "updatedAt": "2026-06-05T00:00:00.000Z",
       "firstSeenAt": "2026-06-03T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Denmark",
         "isoAlpha2": "DK",
         "trackerPageSlug": "denmark",
@@ -1805,7 +1835,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/digiyatra/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.671Z",
+      "fetchedAt": "2026-11-30T17:47:46.965Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2026-04-22T13:33:59.000Z",
       "source": "github"
@@ -1852,7 +1882,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/docklabs/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.830Z",
+      "fetchedAt": "2026-11-30T17:47:47.040Z",
       "updatedAt": "2026-01-10T12:00:00.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -1905,7 +1935,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/docklabs/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.830Z",
+      "fetchedAt": "2026-11-30T17:47:47.040Z",
       "updatedAt": "2026-01-10T12:00:00.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -1935,14 +1965,14 @@
         "country": "EE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/estonia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:39.919Z",
+      "fetchedAt": "2026-11-30T17:47:47.118Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T15:59:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Estonia",
         "isoAlpha2": "EE",
         "trackerPageSlug": "estonia",
@@ -1950,7 +1980,7 @@
         "badgeSvgUrl": "https://eudi-wallet-tracker.igrant.io/badge/EE.svg",
         "status": "Closed Pilot / LSP",
         "statusOrder": 3,
-        "walletName": "National EUDI Wallet (announced)",
+        "walletName": "Digikukkur",
         "walletProvider": "Information System Authority (RIA)",
         "assuranceLevel": "high",
         "lspParticipation": [
@@ -1962,8 +1992,18 @@
           "mDL"
         ],
         "qtspPartner": "SK ID Solutions",
-        "notes": "Announced project, no public sandbox. Estonia already runs Smart-ID and Mobile-ID at very high adoption; EUDI work is being built on top of that estate.",
+        "notes": "Announced project, no public sandbox. Estonia already runs Smart-ID and Mobile-ID at very high adoption; On 1 October 2026 the Government approved a bill bringing the EU Digital Identity Wallet into Estonian law, naming the national wallet Digikukkur and the Information System Authority (RIA) as competent authority. State e-services must accept certified EU wallets from the end of 2026 and key private sectors from the end of 2027, and public rollout of the Estonian wallet is planned for 2028. The bill (1045 SE) passed its first reading in the Riigikogu on 28 October 2026, with amendments due by 11 November.",
         "sources": [
+          {
+            "title": "Riigikogu - Eelnõu 1045 SE (e-identimise ja e-tehingute usaldusteenuste seaduse muutmine)",
+            "url": "https://www.riigikogu.ee/tegevus/eelnoud/eelnou/b858fe6e-cb06-48fe-910e-0970aae0248d/",
+            "date": "2026-10-28"
+          },
+          {
+            "title": "Justiits- ja Digiministeerium - Valitsus kiitis heaks seaduseelnõu Euroopa Liidu digiidentiteedikukru kasutuselevõtuks Eestis",
+            "url": "https://www.justdigi.ee/uudised/valitsus-kiitis-heaks-seaduseelnou-euroopa-liidu-digiidentiteedikukru-kasutuselevotuks",
+            "date": "2026-10-01"
+          },
           {
             "title": "Biometric Update - Estonia launches EUR 21.65m procurement for EUDI Wallet",
             "url": "https://www.biometricupdate.com/202605/estonia-launches-e21-65m-procurement-for-eu-digital-identity-wallet",
@@ -2025,7 +2065,7 @@
         "country": "ET"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ethiopia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.009Z",
+      "fetchedAt": "2026-11-30T17:47:47.199Z",
       "updatedAt": "2026-02-18T09:00:00.000Z",
       "firstSeenAt": "2026-02-18T09:00:00.000Z",
       "source": "github"
@@ -2065,7 +2105,7 @@
         "country": "EU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eu/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.110Z",
+      "fetchedAt": "2026-11-30T17:47:47.285Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:41:01.000Z",
       "source": "github"
@@ -2103,7 +2143,7 @@
         "country": "EU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eu/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.110Z",
+      "fetchedAt": "2026-11-30T17:47:47.285Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:41:01.000Z",
       "source": "github"
@@ -2138,7 +2178,7 @@
         "country": "EU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eu/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.110Z",
+      "fetchedAt": "2026-11-30T17:47:47.285Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:41:01.000Z",
       "source": "github"
@@ -2174,7 +2214,7 @@
         "country": "EU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eu/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.110Z",
+      "fetchedAt": "2026-11-30T17:47:47.285Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:41:01.000Z",
       "source": "github"
@@ -2219,7 +2259,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eudi-dev/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.212Z",
+      "fetchedAt": "2026-11-30T17:47:47.393Z",
       "updatedAt": "2026-10-25T10:22:04.000Z",
       "firstSeenAt": "2026-10-25T10:22:04.000Z",
       "source": "github"
@@ -2251,14 +2291,14 @@
         "country": "FI"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/finland/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.302Z",
+      "fetchedAt": "2026-11-30T17:47:47.493Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Finland",
         "isoAlpha2": "FI",
         "trackerPageSlug": "finland",
@@ -2278,8 +2318,13 @@
         "notableIssuers": [
           "PID"
         ],
-        "notes": "DVV leads the national wallet, branded Suomi.fi Wallet, with a public developer repository linked to its work but no confirmed government sandbox. On 2 July 2026 DVV selected Scytáles Ab, from nine tenders, to implement the wallet's core technical components, the backend systems and the mobile application. The wallet is planned for release in 2027, alongside a relying party register, and is to offer strong online identification, electronic signatures and reliable sharing of personal data with services in Finland and across the EU.",
+        "notes": "DVV leads the national wallet, branded Suomi.fi Wallet, with a public developer repository linked to its work but no confirmed government sandbox. On 2 July 2026 DVV selected Scytáles Ab, from nine tenders, to implement the wallet's core technical components, the backend systems and the mobile application. The wallet is planned for release in 2027, alongside a relying party register, and is to offer strong online identification, electronic signatures and reliable sharing of personal data with services in Finland and across the EU. National legislation supplementing eIDAS for the wallet entered into force on 1 October 2026; Traficom supervises wallet providers and keeps the register of services that accept the wallet.",
         "sources": [
+          {
+            "title": "Ministry of Finance - Legislation on European digital identity wallets enters into force in October",
+            "url": "https://vm.fi/en/-/legislation-on-european-digital-identity-wallets-enters-into-force-in-october",
+            "date": "2026-09-30"
+          },
           {
             "title": "DVV - Scytáles Ab selected to implement Suomi.fi Wallet technical solutions",
             "url": "https://dvv.fi/en/-/scytales-ab-selected-to-implement-suomi.fi-wallet-technical-solutions",
@@ -2346,7 +2391,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/forkbomb/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.387Z",
+      "fetchedAt": "2026-11-30T17:47:47.577Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -2375,7 +2420,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/forkbomb/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.387Z",
+      "fetchedAt": "2026-11-30T17:47:47.577Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -2461,14 +2506,14 @@
         "country": "FR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/france/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.487Z",
+      "fetchedAt": "2026-11-30T17:47:47.650Z",
       "updatedAt": "2026-10-08T11:32:24.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "France",
         "isoAlpha2": "FR",
         "trackerPageSlug": "france",
@@ -2617,7 +2662,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/gataca/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.573Z",
+      "fetchedAt": "2026-11-30T17:47:47.731Z",
       "updatedAt": "2026-03-27T12:00:00.000Z",
       "firstSeenAt": "2026-01-15T12:00:00.000Z",
       "source": "github"
@@ -2719,7 +2764,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/gataca/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.573Z",
+      "fetchedAt": "2026-11-30T17:47:47.731Z",
       "updatedAt": "2026-03-27T12:00:00.000Z",
       "firstSeenAt": "2026-01-15T12:00:00.000Z",
       "source": "github"
@@ -2750,14 +2795,14 @@
         "country": "GE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/georgia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.678Z",
+      "fetchedAt": "2026-11-30T17:47:47.847Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Georgia",
         "isoAlpha2": "GE",
         "trackerPageSlug": "georgia",
@@ -2828,14 +2873,14 @@
         "country": "DE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/germany/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.765Z",
+      "fetchedAt": "2026-11-30T17:47:47.915Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2026-01-11T10:29:32.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Germany",
         "isoAlpha2": "DE",
         "trackerPageSlug": "germany",
@@ -2857,8 +2902,28 @@
           "PID"
         ],
         "qtspPartner": "D-Trust, Bundesdruckerei",
-        "notes": "Announced project with a public sandbox. On 9 September 2026 the BMDS unveiled the name and logo of the state wallet, d-you, with launch scheduled for 2 January 2027 and around 40 launch partners from business, science and administration, including Bundesdruckerei, KfW, Deutsche Post and Vodafone. Applications ready on launch day are to let users prove their age, conclude legally binding contracts and open a bank account; the market then opens to private wallet providers in 2028. Germany has allocated 79.3 million euros to the project through 2026; the initial launch supports identification and credential presentation, with qualified signatures, pseudonymous logins and payments to follow. The source code has been published and a bug bounty programme is opening, with a PIN reset service due back in October 2026. Critics question whether the full wallet can be ready on time as fewer than half of member states are on track for the end-2026 deadline.",
+        "notes": "Announced project with a public sandbox. On 9 September 2026 the BMDS unveiled the name and logo of the state wallet, d-you, with launch scheduled for 2 January 2027 and around 40 launch partners from business, science and administration, including Bundesdruckerei, KfW, Deutsche Post and Vodafone. Applications ready on launch day are to let users prove their age, conclude legally binding contracts and open a bank account; the market then opens to private wallet providers in 2028. Germany has allocated 79.3 million euros to the project through 2026; the initial launch supports identification and credential presentation, with qualified signatures, pseudonymous logins and payments to follow. The source code has been published and a bug bounty programme is opening, with a PIN reset service due back in October 2026. Critics question whether the full wallet can be ready on time as fewer than half of member states are on track for the end-2026 deadline. The Bundestag adopted the Digital Identities Act (DIdG), the legal basis for the wallet, on 15 October 2026, adding the right to refuse inclusion of the biometric photo and opening the online ID function from age 13. The Bundesrat approved it unanimously on 20 November 2026, with the wallet to be available from 2 January 2027. On the same day partners presented use cases including identification at parcel pickup, tax adviser credentials, digital document delivery and digital student IDs. The d-you FAQ says the digital driving licence is to be available in the wallet from launch.",
         "sources": [
+          {
+            "title": "Bundesrat - Die digitale Brieftasche kommt: Bundesrat stimmt dem Digitale Identitätengesetz zu",
+            "url": "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1070/1070-pk.html",
+            "date": "2026-11-20"
+          },
+          {
+            "title": "BMDS - d-you: Partner zeigen konkrete Anwendungen für die digitale Brieftasche",
+            "url": "https://bmds.bund.de/aktuelles/pressemitteilungen/detail/d-you-partner-zeigen-konkrete-anwendungen-fuer-die-digitale-brieftasche",
+            "date": "2026-11-20"
+          },
+          {
+            "title": "d-you - FAQ",
+            "url": "https://d-you.gov.de/faq",
+            "date": "2026-11-30"
+          },
+          {
+            "title": "Deutscher Bundestag - Digitale Identitätengesetz",
+            "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw42-de-digitale-identitaeten-gesetz-1223586",
+            "date": "2026-10-15"
+          },
           {
             "title": "European Commission - Overview of pre-notified and notified eID schemes under eIDAS (German eID notified at high)",
             "url": "https://ec.europa.eu/digital-building-blocks/sites/display/EIDCOMMUNITY/Overview+of+pre-notified+and+notified+eID+schemes+under+eIDAS",
@@ -2946,7 +3011,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/google/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.874Z",
+      "fetchedAt": "2026-11-30T17:47:48.002Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -2979,7 +3044,7 @@
         "country": "GR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/greece/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.961Z",
+      "fetchedAt": "2026-11-30T17:47:48.097Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2022-01-01T00:00:00.000Z",
       "source": "github"
@@ -3010,14 +3075,14 @@
         "country": "GR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/greece/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:40.961Z",
+      "fetchedAt": "2026-11-30T17:47:48.097Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Greece",
         "isoAlpha2": "GR",
         "trackerPageSlug": "greece",
@@ -3148,7 +3213,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/helixid/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.108Z",
+      "fetchedAt": "2026-11-30T17:47:48.197Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2020-01-01T00:00:00.000Z",
       "source": "github"
@@ -3179,7 +3244,7 @@
         "country": "HN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/honduras/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.215Z",
+      "fetchedAt": "2026-11-30T17:47:48.312Z",
       "updatedAt": "2026-02-18T10:15:00.000Z",
       "firstSeenAt": "2026-02-18T10:15:00.000Z",
       "source": "github"
@@ -3264,7 +3329,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/hovi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.326Z",
+      "fetchedAt": "2026-11-30T17:47:48.415Z",
       "updatedAt": "2026-03-31T12:00:00.000Z",
       "firstSeenAt": "2024-10-01T00:00:00.000Z",
       "source": "github"
@@ -3350,7 +3415,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/hovi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.326Z",
+      "fetchedAt": "2026-11-30T17:47:48.415Z",
       "updatedAt": "2026-03-31T12:00:00.000Z",
       "firstSeenAt": "2024-10-01T00:00:00.000Z",
       "source": "github"
@@ -3381,14 +3446,14 @@
         "country": "HU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/hungary/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.426Z",
+      "fetchedAt": "2026-11-30T17:47:48.494Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Hungary",
         "isoAlpha2": "HU",
         "trackerPageSlug": "hungary",
@@ -3449,14 +3514,14 @@
         "country": "IS"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/iceland/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.514Z",
+      "fetchedAt": "2026-11-30T17:47:48.607Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2027-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Iceland",
         "isoAlpha2": "IS",
         "trackerPageSlug": "iceland",
@@ -3562,7 +3627,7 @@
         "country": "FR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/idakto/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.593Z",
+      "fetchedAt": "2026-11-30T17:47:48.679Z",
       "updatedAt": "2026-11-13T13:50:30.000Z",
       "firstSeenAt": "2026-11-13T12:36:37.000Z",
       "source": "github"
@@ -3665,7 +3730,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/igrant/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.694Z",
+      "fetchedAt": "2026-11-30T17:47:48.777Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2021-06-01T00:00:00.000Z",
       "source": "github"
@@ -3763,7 +3828,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/igrant/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.694Z",
+      "fetchedAt": "2026-11-30T17:47:48.777Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -3813,7 +3878,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/impierce/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.778Z",
+      "fetchedAt": "2026-11-30T17:47:48.850Z",
       "updatedAt": "2026-02-16T12:00:00.000Z",
       "firstSeenAt": "2026-02-16T12:00:00.000Z",
       "source": "github"
@@ -3865,7 +3930,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/impierce/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.778Z",
+      "fetchedAt": "2026-11-30T17:47:48.850Z",
       "updatedAt": "2026-02-16T12:00:00.000Z",
       "firstSeenAt": "2026-02-16T12:00:00.000Z",
       "source": "github"
@@ -3900,7 +3965,7 @@
         "country": "IN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/india/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.894Z",
+      "fetchedAt": "2026-11-30T17:47:48.990Z",
       "updatedAt": "2026-02-18T08:15:00.000Z",
       "firstSeenAt": "2026-02-18T08:15:00.000Z",
       "source": "github"
@@ -3942,7 +4007,7 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/inetum/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.984Z",
+      "fetchedAt": "2026-11-30T17:47:49.144Z",
       "updatedAt": "2026-03-05T12:00:00.000Z",
       "firstSeenAt": "2026-03-05T12:00:00.000Z",
       "source": "github"
@@ -3989,7 +4054,7 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/inetum/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:41.984Z",
+      "fetchedAt": "2026-11-30T17:47:49.144Z",
       "updatedAt": "2026-03-05T12:00:00.000Z",
       "firstSeenAt": "2026-03-05T12:00:00.000Z",
       "source": "github"
@@ -4027,7 +4092,7 @@
         "country": "GB"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/intercede/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.068Z",
+      "fetchedAt": "2026-11-30T17:47:49.322Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2026-01-19T11:32:53.000Z",
       "source": "github"
@@ -4059,22 +4124,22 @@
         "country": "IE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ireland/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.166Z",
+      "fetchedAt": "2026-11-30T17:47:49.442Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2026-01-12T15:28:59.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Ireland",
         "isoAlpha2": "IE",
         "trackerPageSlug": "ireland",
         "trackerPageUrl": "https://eudi-wallet-tracker.igrant.io/tracker/ireland",
         "badgeSvgUrl": "https://eudi-wallet-tracker.igrant.io/badge/IE.svg",
-        "status": "Public Pilot",
-        "statusOrder": 2,
-        "walletName": "National EUDI Wallet (announced)",
+        "status": "Closed Pilot / LSP",
+        "statusOrder": 3,
+        "walletName": "Government Digital Wallet",
         "walletProvider": "Department of the Environment, Climate and Communications",
         "assuranceLevel": "high",
         "lspParticipation": [
@@ -4084,8 +4149,13 @@
         "notableIssuers": [
           "PID"
         ],
-        "notes": "Ireland opened early public access to a test wallet in April 2026, joining France and Germany as one of the most accessible ecosystems. The public consultation on the Government Digital Wallet has closed and the Department of Public Expenditure has moved into the pilot phase to stress-test the infrastructure and support mechanisms.",
+        "notes": "Ireland opened early public access to a test wallet in April 2026. The public consultation on the Government Digital Wallet has closed and the Department of Public Expenditure has moved into the pilot phase to stress-test the infrastructure and support mechanisms. The pilot reached its target of over 10,000 sign-ups and registration has closed; the government now describes it as a closed pilot. The Government Digital Wallet must meet the EU technical, security, interoperability and certification requirements that eIDAS 2 sets for the EUDI Wallet.",
         "sources": [
+          {
+            "title": "Gov.ie - Welcome to the Government Digital Wallet",
+            "url": "https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/campaigns/welcome-to-the-government-digital-wallet/",
+            "date": "2026-10-16"
+          },
           {
             "title": "Biometric Update - Ireland digital wallet consultation closes, government moves to pilot stage",
             "url": "https://www.biometricupdate.com/202607/ireland-digital-wallet-consultation-closes-government-moves-to-pilot-stage",
@@ -4094,7 +4164,7 @@
           {
             "title": "Gov.ie - Government Digital Wallet questions answered",
             "url": "https://www.gov.ie/en/department-of-public-expenditure-infrastructure-public-service-reform-and-digitalisation/publications/government-digital-wallet-your-questions-answered/#mygovid-and-the-government-digital-wallet",
-            "date": "2026-06-24"
+            "date": "2026-07-22"
           },
           {
             "title": "EU Trust List - Ireland",
@@ -4152,14 +4222,14 @@
         "country": "IT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/italy/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.260Z",
+      "fetchedAt": "2026-11-30T17:47:49.586Z",
       "updatedAt": "2026-08-24T11:19:55.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Italy",
         "isoAlpha2": "IT",
         "trackerPageSlug": "italy",
@@ -4185,8 +4255,13 @@
           "EHIC"
         ],
         "qtspPartner": "Namirial, InfoCert, Aruba PEC",
-        "notes": "Italy's IT-Wallet system pairs the public IO app with accredited private wallets, with citizens activating via CIE or SPID. SPID has 41.5 million registered users, making Italy one of the most operationally advanced EUDI transition cases in Europe. An interministerial decree published in the Gazzetta Ufficiale on 23 July 2026 approved the national guidelines and experimental framework for IT-Wallet, setting out how digital credentials will be tested, governed and updated, with full alignment to eIDAS 2.0 the ultimate aim. A national test environment for private wallet providers has been open since May 2026, announced on 23 July 2026, with access on request to IPZS.",
+        "notes": "Italy's IT-Wallet system pairs the public IO app with accredited private wallets, with citizens activating via CIE. SPID has 41.5 million registered users, making Italy one of the most operationally advanced EUDI transition cases in Europe. An interministerial decree published in the Gazzetta Ufficiale on 23 July 2026 approved the national guidelines and experimental framework for IT-Wallet, setting out how digital credentials will be tested, governed and updated, with full alignment to eIDAS 2.0 the ultimate aim. A national test environment for private wallet providers has been open since May 2026, announced on 23 July 2026, with access on request to IPZS. On 23 November 2026 the Department for Digital Transformation began opening the public IT-Wallet in the IO app, gradually and to randomly selected users at first, with availability to everyone planned by the end of 2026. Activation requires a CIE. The wallet adds certificates of residence and school and university credentials to the driving licence, health insurance card and European Disability Card, and the digital driving licence can now be used as an identity document in Italy. The earlier Documenti su IO service remains available until July 2027. Interoperability with the wider EUDI ecosystem is planned for a later stage.",
         "sources": [
+          {
+            "title": "Dipartimento per la trasformazione digitale - IT-Wallet: al via il portafoglio pubblico con nuovi documenti digitali",
+            "url": "https://innovazione.gov.it/notizie/articoli/it-wallet-al-via-il-portafoglio-pubblico-con-nuovi-documenti-digitali-e-maggiore-sicurezza",
+            "date": "2026-11-23"
+          },
           {
             "title": "Biometric Update - Italy approves IT Wallet framework ahead of eIDAS rollout",
             "url": "https://www.biometricupdate.com/202608/italy-approves-it-wallet-framework-ahead-of-eidas-rollout",
@@ -4215,7 +4290,7 @@
           {
             "title": "Dipartimento per la trasformazione digitale - Sistema IT-Wallet",
             "url": "https://innovazione.gov.it/progetti/sistema-it-wallet/",
-            "date": "2025-12-01"
+            "date": "2026-11-26"
           },
           {
             "title": "Namirial Q1 2026 status review",
@@ -4270,7 +4345,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ixo/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.349Z",
+      "fetchedAt": "2026-11-30T17:47:49.731Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:07:51.000Z",
       "source": "github"
@@ -4351,7 +4426,7 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/izertis/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.453Z",
+      "fetchedAt": "2026-11-30T17:47:49.822Z",
       "updatedAt": "2026-05-18T12:00:00.000Z",
       "firstSeenAt": "2026-03-16T12:00:00.000Z",
       "source": "github"
@@ -4431,7 +4506,7 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/izertis/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.453Z",
+      "fetchedAt": "2026-11-30T17:47:49.822Z",
       "updatedAt": "2026-05-18T12:00:00.000Z",
       "firstSeenAt": "2026-03-16T12:00:00.000Z",
       "source": "github"
@@ -4486,7 +4561,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/k4security/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.548Z",
+      "fetchedAt": "2026-11-30T17:47:49.964Z",
       "updatedAt": "2026-03-03T00:00:00.000Z",
       "firstSeenAt": "2026-03-03T00:00:00.000Z",
       "source": "github"
@@ -4516,14 +4591,14 @@
         "country": "LV"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/latvia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.652Z",
+      "fetchedAt": "2026-11-30T17:47:50.047Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T16:00:02.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Latvia",
         "isoAlpha2": "LV",
         "trackerPageSlug": "latvia",
@@ -4594,14 +4669,14 @@
         "country": "LI"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/liechtenstein/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.737Z",
+      "fetchedAt": "2026-11-30T17:47:50.153Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Liechtenstein",
         "isoAlpha2": "LI",
         "trackerPageSlug": "liechtenstein",
@@ -4713,7 +4788,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/lissi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.830Z",
+      "fetchedAt": "2026-11-30T17:47:50.229Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2021-01-15T00:00:00.000Z",
       "source": "github"
@@ -4770,7 +4845,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/lissi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.830Z",
+      "fetchedAt": "2026-11-30T17:47:50.229Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -4801,14 +4876,14 @@
         "country": "LT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/lithuania/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:42.935Z",
+      "fetchedAt": "2026-11-30T17:47:50.316Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Lithuania",
         "isoAlpha2": "LT",
         "trackerPageSlug": "lithuania",
@@ -4878,14 +4953,14 @@
         "country": "LU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/luxembourg/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.021Z",
+      "fetchedAt": "2026-11-30T17:47:50.439Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Luxembourg",
         "isoAlpha2": "LU",
         "trackerPageSlug": "luxembourg",
@@ -4951,14 +5026,14 @@
         "country": "MT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/malta/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.115Z",
+      "fetchedAt": "2026-11-30T17:47:50.508Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Malta",
         "isoAlpha2": "MT",
         "trackerPageSlug": "malta",
@@ -5061,7 +5136,7 @@
         "country": "NZ"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mattr/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.213Z",
+      "fetchedAt": "2026-11-30T17:47:50.583Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5093,7 +5168,7 @@
         "country": "NZ"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mattr/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.213Z",
+      "fetchedAt": "2026-11-30T17:47:50.583Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5136,7 +5211,7 @@
         "country": "AU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/meeco/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.310Z",
+      "fetchedAt": "2026-11-30T17:47:50.664Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5167,7 +5242,7 @@
         "country": "AU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/meeco/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.310Z",
+      "fetchedAt": "2026-11-30T17:47:50.664Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5210,7 +5285,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/microsoft/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.412Z",
+      "fetchedAt": "2026-11-30T17:47:50.739Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -5252,7 +5327,7 @@
         "country": "FI"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/minisuomi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.493Z",
+      "fetchedAt": "2026-11-30T17:47:50.856Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5317,14 +5392,14 @@
         "country": "MD"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/moldova/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.583Z",
+      "fetchedAt": "2026-11-30T17:47:50.931Z",
       "updatedAt": "2026-03-23T00:00:00.000Z",
       "firstSeenAt": "2026-03-23T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Moldova",
         "isoAlpha2": "MD",
         "trackerPageSlug": "moldova",
@@ -5338,8 +5413,13 @@
         "lspParticipation": [
           "WE BUILD"
         ],
-        "notes": "Closed pilot with the EVO Wallet, run by the eGovernance Agency and developed in line with the EUDI Wallet framework. A public EVO Wallet Sandbox offers conformance tests for relying parties, checking that a verifier accepts valid credentials and rejects manipulated ones, plus credential offer and credential claims tools, without registration. Full integration still requires an agreement with the agency and a certificate from STISC through the national trust scheme, which opened to public and private organisations on 1 April 2026. In September 2026 four banks, Moldindconbank, FinComBank, EuroCreditBank and Victoriabank, began accepting EVO digital credentials for customer identification: the customer scans a QR code and chooses which of the requested data to share, removing the need to present a physical ID document. Thirty relying parties are at various stages of connection, with at least 20 expected to be operational by the end of 2026.",
+        "notes": "Closed pilot with the EVO Wallet, run by the eGovernance Agency and developed in line with the EUDI Wallet framework. A public EVO Wallet Sandbox offers conformance tests for relying parties, checking that a verifier accepts valid credentials and rejects manipulated ones, plus credential offer and credential claims tools, without registration. Full integration still requires an agreement with the agency and a certificate from STISC through the national trust scheme, which opened to public and private organisations on 1 April 2026. In September 2026 four banks, Moldindconbank, FinComBank, EuroCreditBank and Victoriabank, began accepting EVO digital credentials for customer identification: the customer scans a QR code and chooses which of the requested data to share, removing the need to present a physical ID document. Thirty relying parties are at various stages of connection, with at least 20 expected to be operational by the end of 2026. On 26 November 2026 Parliament approved in first reading draft law no. 386 on electronic identification and trust services, which requires the government to provide at least one free, voluntary digital identity wallet modelled on the EU Digital Identity Wallet and able to create qualified electronic signatures and seals; the ministry proposes building it on the EVO app.",
         "sources": [
+          {
+            "title": "NordNews - Republica Moldova va introduce portofele digitale de identitate. Proiectul, votat în prima lectură",
+            "url": "https://nordnews.md/stiri-nationale/republica-moldova-va-introduce-portofele-digitale-de-identitate-proiectul-votat-in-prima-lectura/",
+            "date": "2026-11-26"
+          },
           {
             "title": "eGovernance Agency - EVO Wallet Sandbox (conformance testing)",
             "url": "https://wallet.staging.egov.md/sandbox",
@@ -5413,7 +5493,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mosip/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.718Z",
+      "fetchedAt": "2026-11-30T17:47:51.010Z",
       "updatedAt": "2026-02-18T07:45:00.000Z",
       "firstSeenAt": "2026-02-18T07:45:00.000Z",
       "source": "github"
@@ -5455,7 +5535,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mosip/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.718Z",
+      "fetchedAt": "2026-11-30T17:47:51.010Z",
       "updatedAt": "2026-02-18T07:45:00.000Z",
       "firstSeenAt": "2026-02-18T07:45:00.000Z",
       "source": "github"
@@ -5497,7 +5577,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mosip/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.718Z",
+      "fetchedAt": "2026-11-30T17:47:51.010Z",
       "updatedAt": "2026-02-18T07:45:00.000Z",
       "firstSeenAt": "2026-02-18T07:45:00.000Z",
       "source": "github"
@@ -5564,7 +5644,7 @@
         "country": "IT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/namirial/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.821Z",
+      "fetchedAt": "2026-11-30T17:47:51.144Z",
       "updatedAt": "2026-03-10T19:00:00.000Z",
       "firstSeenAt": "2026-03-10T19:00:00.000Z",
       "source": "github"
@@ -5617,7 +5697,7 @@
         "country": "IT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/namirial/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.821Z",
+      "fetchedAt": "2026-11-30T17:47:51.144Z",
       "updatedAt": "2026-03-10T19:00:00.000Z",
       "firstSeenAt": "2026-03-10T19:00:00.000Z",
       "source": "github"
@@ -5644,7 +5724,7 @@
         "country": "MW"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/national-registration-bureau-malawi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:43.905Z",
+      "fetchedAt": "2026-11-30T17:47:51.237Z",
       "updatedAt": "2026-11-11T14:15:38.000Z",
       "firstSeenAt": "2026-11-11T14:15:38.000Z",
       "source": "github"
@@ -5676,7 +5756,7 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/neoke/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.002Z",
+      "fetchedAt": "2026-11-30T17:47:51.317Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T19:11:36.000Z",
       "source": "github"
@@ -5720,14 +5800,14 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/netherlands/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.097Z",
+      "fetchedAt": "2026-11-30T17:47:51.439Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2026-01-13T16:28:39.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Netherlands",
         "isoAlpha2": "NL",
         "trackerPageSlug": "netherlands",
@@ -5748,8 +5828,13 @@
         "notableIssuers": [
           "PID"
         ],
-        "notes": "57 residents of the Municipality of Amsterdam and the Municipality of Nijmegen tested the first version of the NL Wallet. The Dutch Government has publicly stated the initial release will not meet the full requirement set on time.",
+        "notes": "57 residents of the Municipality of Amsterdam and the Municipality of Nijmegen tested the first version of the NL Wallet. The Dutch Government has publicly stated the initial release will not meet the full requirement set on time. The government's ID wallet page, updated in November 2026, says Dutch wallets are expected later than originally anticipated: the NL Wallet becomes available once national implementing legislation is adopted, and that legislation is expected to go to consultation towards the end of 2026. Draft Dutch certification documents for EUDI Wallets were published for feedback on 6 November 2026, with feedback open until 31 December 2026.",
         "sources": [
+          {
+            "title": "Digitale Overheid - Feedbackformulier certificering EDI-Wallet",
+            "url": "https://www.digitaleoverheid.nl/document/feedbackformulier-certificering-edi-wallet/",
+            "date": "2026-11-05"
+          },
           {
             "title": "EU Trust List - Netherlands",
             "url": "https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/NL",
@@ -5768,7 +5853,7 @@
           {
             "title": "NL Digital Government - ID Wallet",
             "url": "https://www.nldigitalgovernment.nl/overview/identity/id-wallet/",
-            "date": "2026-06-24"
+            "date": "2026-11-05"
           },
           {
             "title": "itsme - Google Play Store",
@@ -5831,7 +5916,7 @@
         "country": "CA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/northernblock/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.202Z",
+      "fetchedAt": "2026-11-30T17:47:51.511Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5858,7 +5943,7 @@
         "country": "CA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/northernblock/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.202Z",
+      "fetchedAt": "2026-11-30T17:47:51.511Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5919,14 +6004,14 @@
         "country": "NO"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/norway/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.285Z",
+      "fetchedAt": "2026-11-30T17:47:51.586Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2027-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Norway",
         "isoAlpha2": "NO",
         "trackerPageSlug": "norway",
@@ -6015,7 +6100,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ooru/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.386Z",
+      "fetchedAt": "2026-11-30T17:47:51.703Z",
       "updatedAt": "2026-02-18T07:25:00.000Z",
       "firstSeenAt": "2026-02-18T07:25:00.000Z",
       "source": "github"
@@ -6058,7 +6143,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ooru/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.386Z",
+      "fetchedAt": "2026-11-30T17:47:51.703Z",
       "updatedAt": "2026-02-18T07:25:00.000Z",
       "firstSeenAt": "2026-02-18T07:25:00.000Z",
       "source": "github"
@@ -6092,7 +6177,7 @@
         "country": "SN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/oumou/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.475Z",
+      "fetchedAt": "2026-11-30T17:47:51.831Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-04-06T19:44:12.000Z",
       "source": "github"
@@ -6122,7 +6207,7 @@
         "country": "PG"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/png/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.570Z",
+      "fetchedAt": "2026-11-30T17:47:51.905Z",
       "updatedAt": "2026-02-18T12:00:00.000Z",
       "firstSeenAt": "2026-02-18T12:00:00.000Z",
       "source": "github"
@@ -6175,14 +6260,14 @@
         "country": "PL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/poland/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.652Z",
+      "fetchedAt": "2026-11-30T17:47:51.985Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2018-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Poland",
         "isoAlpha2": "PL",
         "trackerPageSlug": "poland",
@@ -6204,8 +6289,18 @@
           "PID",
           "mDL"
         ],
-        "notes": "mObywatel runs in production with nearly 10 million users on version 2.0, alongside a public commitment to fold EUDI Wallet capabilities into the app by the end of 2026. On 16 September 2026 the Ministry of Digital Affairs opened the official EUDI Wallet sandbox (Sandbox EPTC), a free testing environment that gives organisations a demonstration build of the mObywatel Europa application to integrate against and verify identity data before launch. Priority sectors named for onboarding include finance, insurance, telecommunications, transport, education, healthcare and retail. The transition to version 3.0 still carries some delivery risk.",
+        "notes": "mObywatel runs in production with nearly 10 million users on version 2.0, alongside a public commitment to fold EUDI Wallet capabilities into the app by the end of 2026. On 16 September 2026 the Ministry of Digital Affairs opened the official EUDI Wallet sandbox (Sandbox EPTC), a free testing environment that gives organisations a demonstration build of the mObywatel Europa application to integrate against and verify identity data before launch. Priority sectors named for onboarding include finance, insurance, telecommunications, transport, education, healthcare and retail. The transition to version 3.0 still carries some delivery risk. On 17 November 2026 the government adopted the draft act implementing the EUDI Wallet: the Minister of Digital Affairs will be responsible for providing it, use will be voluntary, a register of relying parties will be created and the wallet will form part of the mObywatel ecosystem. By 24 November 89 companies and institutions from 16 EU countries were testing in the Sandbox EPTC, and the wallet is ultimately to be called mObywatel Europa.",
         "sources": [
+          {
+            "title": "Ministerstwo Cyfryzacji - Europejski Portfel Tożsamości Cyfrowej. Coraz więcej firm i instytucji przygotowuje się do zmian",
+            "url": "https://www.gov.pl/web/cyfryzacja/europejski-portfel-tozsamosci-cyfrowej-coraz-wiecej-firm-i-instytucji-przygotowuje-sie-do-zmian",
+            "date": "2026-11-24"
+          },
+          {
+            "title": "Ministerstwo Cyfryzacji - Rząd przyjął projekt ustawy o Europejskim Portfelu Tożsamości Cyfrowej",
+            "url": "https://www.gov.pl/web/cyfryzacja/rzad-przyjal-projekt-ustawy-o-europejskim-portfelu-tozsamosci-cyfrowej",
+            "date": "2026-11-17"
+          },
           {
             "title": "Ministerstwo Cyfryzacji - Poland launches EUDI Wallet sandbox",
             "url": "https://www.gov.pl/web/cyfryzacja/polska-uruchomila-sandbox-europejskiego-portfela-tozsamosci-cyfrowej-firmy-moga-juz-testowac-przyszle-uslugi-cyfrowej-identyfikacji",
@@ -6278,14 +6373,14 @@
         "country": "PT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/portugal/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.743Z",
+      "fetchedAt": "2026-11-30T17:47:52.062Z",
       "updatedAt": "2026-08-11T15:36:14.000Z",
       "firstSeenAt": "2019-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Portugal",
         "isoAlpha2": "PT",
         "trackerPageSlug": "portugal",
@@ -6351,7 +6446,7 @@
         "country": "PT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/portugal/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.743Z",
+      "fetchedAt": "2026-11-30T17:47:52.062Z",
       "updatedAt": "2026-08-11T15:36:14.000Z",
       "firstSeenAt": "2026-08-11T15:36:14.000Z",
       "source": "github"
@@ -6424,7 +6519,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/procivis/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.836Z",
+      "fetchedAt": "2026-11-30T17:47:52.163Z",
       "updatedAt": "2026-02-04T12:00:00.000Z",
       "firstSeenAt": "2026-02-04T12:00:00.000Z",
       "source": "github"
@@ -6497,7 +6592,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/procivis/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.836Z",
+      "fetchedAt": "2026-11-30T17:47:52.163Z",
       "updatedAt": "2026-02-04T12:00:00.000Z",
       "firstSeenAt": "2026-02-04T12:00:00.000Z",
       "source": "github"
@@ -6542,7 +6637,7 @@
         "country": "PE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/reniec/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:44.942Z",
+      "fetchedAt": "2026-11-30T17:47:52.234Z",
       "updatedAt": "2026-11-23T14:04:53.000Z",
       "firstSeenAt": "2026-11-23T14:04:53.000Z",
       "source": "github"
@@ -6574,14 +6669,14 @@
         "country": "RO"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/romania/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.042Z",
+      "fetchedAt": "2026-11-30T17:47:52.334Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Romania",
         "isoAlpha2": "RO",
         "trackerPageSlug": "romania",
@@ -6589,8 +6684,8 @@
         "badgeSvgUrl": "https://eudi-wallet-tracker.igrant.io/badge/RO.svg",
         "status": "Closed Pilot / LSP",
         "statusOrder": 3,
-        "walletName": "RoEUDIW",
-        "walletProvider": "Authority for the Digitalization of Romania (ADR)",
+        "walletName": "RO Wallet",
+        "walletProvider": "Ministry of Internal Affairs (MAI)",
         "assuranceLevel": "substantial",
         "lspParticipation": [
           "DC4EU",
@@ -6598,8 +6693,23 @@
           "WE BUILD"
         ],
         "qtspPartner": "certSIGN, Trans Sped",
-        "notes": "Romania has formally adopted Germany's open-source EUDI Wallet solution. First phase (mobile app, PID issuance, age verification) planned for 2026. Implementation led by MEDAT, MAI, and STS. Romania's new chip-based biometric digital ID (CEI) is now available nationwide as part of the broader effort to align with eIDAS and support cross-border travel and digital public services.",
+        "notes": "Romania has formally adopted Germany's open-source EUDI Wallet solution. First phase (mobile app, PID issuance, age verification) planned for 2026. Implementation led by MEDAT, MAI, and STS. Romania's new chip-based biometric digital ID (CEI) is now available nationwide as part of the broader effort to align with eIDAS and support cross-border travel and digital public services. On 29 and 30 October 2026 the Ministry of Internal Affairs demonstrated RO Wallet at the EUDI Wallets Launchpad in Brussels, completing interoperability tests with 12 countries, and it plans the launch for citizens in January 2027. According to press reports of a status report the Government took note of in mid-November 2026, a beta for a limited group of users and the start of certification are set for 22 December 2026, the official launch for 14 January 2027 with PID, mobile driving licence, residence attestation and age verification, and further attestations and qualified electronic signatures from February 2027.",
         "sources": [
+          {
+            "title": "JURIDICE.ro - Lansarea RO Wallet este programată în 2027",
+            "url": "https://www.juridice.ro/868577/lansarea-ro-wallet-este-programata-in-2027.html",
+            "date": "2026-11-13"
+          },
+          {
+            "title": "Curs de Guvernare - RO Wallet, lansat din 14 ianuarie 2027",
+            "url": "https://cursdeguvernare.ro/ro-wallet-lansat-din-14-ianuarie-2027.html",
+            "date": "2026-11-12"
+          },
+          {
+            "title": "RO Wallet - RO Wallet presented live for the first time at the EUDI Wallet Launchpad 2026",
+            "url": "https://rowallet.gov.ro/en/noutati/ro-wallet-eudi-wallet-launchpad-2026",
+            "date": "2026-11-02"
+          },
           {
             "title": "Biometric Update - Romania's new digital ID now available nationwide",
             "url": "https://www.biometricupdate.com/202608/romanias-new-digital-id-now-available-nationwide",
@@ -6663,7 +6773,7 @@
         "country": "KR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/samsung/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.137Z",
+      "fetchedAt": "2026-11-30T17:47:52.430Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-13T18:47:53.000Z",
       "source": "github"
@@ -6705,7 +6815,7 @@
         "country": "SE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/scytales/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.221Z",
+      "fetchedAt": "2026-11-30T17:47:52.513Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -6747,7 +6857,7 @@
         "country": "SE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/scytales/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.221Z",
+      "fetchedAt": "2026-11-30T17:47:52.513Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -6788,7 +6898,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sicpa/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.313Z",
+      "fetchedAt": "2026-11-30T17:47:52.581Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -6836,7 +6946,7 @@
         "country": "SE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/siros-foundation/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.397Z",
+      "fetchedAt": "2026-11-30T17:47:52.657Z",
       "updatedAt": "2026-08-26T13:47:29.000Z",
       "firstSeenAt": "2026-08-26T13:47:29.000Z",
       "source": "github"
@@ -6866,14 +6976,14 @@
         "country": "SK"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/slovakia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.478Z",
+      "fetchedAt": "2026-11-30T17:47:52.728Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T15:31:16.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Slovakia",
         "isoAlpha2": "SK",
         "trackerPageSlug": "slovakia",
@@ -6891,8 +7001,13 @@
           "PID",
           "mDL"
         ],
-        "notes": "eDOKLADY in production with a published timeline. EUDIW offline verification scheduled for Q2 2026 per the Slovak Ministry of Interior.",
+        "notes": "eDOKLADY in production with a published timeline. EUDIW offline verification was scheduled for Q2 2026 per the Slovak Ministry of Interior. In November 2026 State Secretary Patrik Krauspe said the ministry now aims to launch a wallet meeting European standards by the end of the first quarter of 2027, and no later than the first half of 2027, with documents usable offline and new digital documents to be added only within the new wallet.",
         "sources": [
+          {
+            "title": "TASR - Rezort vnútra chce spustiť európsku digitálnu peňaženku v roku 2027",
+            "url": "https://www.teraz.sk/ekonomika/rezort-vnutra-chce-spustit-europsku-d/1010667-clanok.html",
+            "date": "2026-11-26"
+          },
           {
             "title": "EU Trust List - Slovakia",
             "url": "https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/SK",
@@ -6941,14 +7056,14 @@
         "country": "SI"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/slovenia/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.569Z",
+      "fetchedAt": "2026-11-30T17:47:52.854Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T15:31:42.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Slovenia",
         "isoAlpha2": "SI",
         "trackerPageSlug": "slovenia",
@@ -7010,14 +7125,14 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/spain/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.651Z",
+      "fetchedAt": "2026-11-30T17:47:52.923Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Spain",
         "isoAlpha2": "ES",
         "trackerPageSlug": "spain",
@@ -7183,7 +7298,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sphereon/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.750Z",
+      "fetchedAt": "2026-11-30T17:47:53.001Z",
       "updatedAt": "2026-07-20T12:40:36.000Z",
       "firstSeenAt": "2022-03-15T00:00:00.000Z",
       "source": "github"
@@ -7319,7 +7434,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sphereon/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.750Z",
+      "fetchedAt": "2026-11-30T17:47:53.001Z",
       "updatedAt": "2026-07-20T12:40:36.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -7455,7 +7570,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sphereon/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.750Z",
+      "fetchedAt": "2026-11-30T17:47:53.001Z",
       "updatedAt": "2026-07-20T12:40:36.000Z",
       "firstSeenAt": "2026-07-17T21:33:43.105Z",
       "source": "github"
@@ -7566,7 +7681,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/spherity/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.833Z",
+      "fetchedAt": "2026-11-30T17:47:53.143Z",
       "updatedAt": "2026-07-20T16:26:37.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -7618,7 +7733,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/spruce/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:45.920Z",
+      "fetchedAt": "2026-11-30T17:47:53.246Z",
       "updatedAt": "2026-01-10T12:00:00.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -7650,14 +7765,14 @@
         "country": "SE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sweden/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.030Z",
+      "fetchedAt": "2026-11-30T17:47:53.399Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2026-01-12T16:02:03.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Sweden",
         "isoAlpha2": "SE",
         "trackerPageSlug": "sweden",
@@ -7676,8 +7791,13 @@
         "notableIssuers": [
           "PID"
         ],
-        "notes": "Announced project. DIGG has published a phased timeline: a first version of the wallet lands on a test platform in December 2026 for service providers and issuers to evaluate, alongside the first set of certification requirements; a broader launch of the state wallet as a high-assurance e-identification built on SverigeID follows during 2027, adding attribute attestations and further functions; certification readiness is targeted for 2028, with full EUDI Wallet certification in 2029. DIGG has also published details of the test platform: it opens in December 2026 to public authorities, municipalities, regions, companies and other organisations acting as relying parties or attribute issuers, no finished solution is needed to start, and a developer portal carries the specifications, code examples and current limitations. Namirial places Sweden in the second tier on the strength of public mandate, sandbox work and implementation structure.",
+        "notes": "Announced project. DIGG has published a phased timeline: a first version of the wallet lands on a test platform in December 2026 for service providers and issuers to evaluate, alongside the first set of certification requirements; a broader launch of the state wallet as a high-assurance e-identification built on SverigeID follows during 2027, adding attribute attestations and further functions; certification readiness is targeted for 2028, with full EUDI Wallet certification in 2029. DIGG has also published details of the test platform: it opens in December 2026 to public authorities, municipalities, regions, companies and other organisations acting as relying parties or attribute issuers, no finished solution is needed to start, and a developer portal carries the specifications, code examples and current limitations. Namirial places Sweden in the second tier on the strength of public mandate, sandbox work and implementation structure. On 23 October 2026 DIGG published a second draft of Sweden's certification system for EUDI Wallets, prepared within NOBID, with comments open until 13 November. It has begun dialogue with Swedac on accrediting certification bodies and aims to send the system to formal consultation before the end of 2026.",
         "sources": [
+          {
+            "title": "DIGG - Nytt utkast till certifieringssystem för den digitala identitetsplånboken",
+            "url": "https://www.digg.se/om-oss/nyheter/digital-identitet/nyheter/2026-10-23-nytt-utkast-till-certifieringssystem-for-den-digitala-identitetsplanboken",
+            "date": "2026-10-23"
+          },
           {
             "title": "DIGG - Test platform for the digital identity wallet",
             "url": "https://www.digg.se/digitala-tjanster/digital-identitetsplanbok/testplattform-for-digital-identitetsplanbok",
@@ -7797,7 +7917,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/swiyu/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.137Z",
+      "fetchedAt": "2026-11-30T17:47:53.484Z",
       "updatedAt": "2026-08-31T07:49:49.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -7835,7 +7955,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/swiyu/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.137Z",
+      "fetchedAt": "2026-11-30T17:47:53.484Z",
       "updatedAt": "2026-08-31T07:49:49.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -7873,7 +7993,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/swiyu/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.137Z",
+      "fetchedAt": "2026-11-30T17:47:53.484Z",
       "updatedAt": "2026-08-31T07:49:49.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -7932,7 +8052,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/talao/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.220Z",
+      "fetchedAt": "2026-11-30T17:47:53.608Z",
       "updatedAt": "2026-03-26T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -8000,7 +8120,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/talao/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.220Z",
+      "fetchedAt": "2026-11-30T17:47:53.608Z",
       "updatedAt": "2026-03-26T12:00:00.000Z",
       "firstSeenAt": "2026-03-26T12:00:00.000Z",
       "source": "github"
@@ -8059,7 +8179,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/talao/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.220Z",
+      "fetchedAt": "2026-11-30T17:47:53.608Z",
       "updatedAt": "2026-03-26T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -8107,7 +8227,7 @@
         "country": "JP"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/toppan/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.327Z",
+      "fetchedAt": "2026-11-30T17:47:53.706Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -8153,7 +8273,7 @@
         "country": "GR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/uaegean/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.417Z",
+      "fetchedAt": "2026-11-30T17:47:53.827Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -8220,7 +8340,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ubique/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.504Z",
+      "fetchedAt": "2026-11-30T17:47:53.902Z",
       "updatedAt": "2026-08-21T15:32:48.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -8304,7 +8424,7 @@
         "country": "IN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/uidai/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.593Z",
+      "fetchedAt": "2026-11-30T17:47:53.979Z",
       "updatedAt": "2026-09-04T20:15:34.000Z",
       "firstSeenAt": "2026-02-18T08:15:00.000Z",
       "source": "github"
@@ -8337,14 +8457,14 @@
         "country": "UA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ukraine/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.751Z",
+      "fetchedAt": "2026-11-30T17:47:54.064Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2020-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
-        "sourceLastUpdated": "2026-10-26",
-        "fetchedAt": "2026-11-29T14:45:47.604Z",
+        "sourceLastUpdated": "2026-11-30",
+        "fetchedAt": "2026-11-30T17:47:54.857Z",
         "countryName": "Ukraine",
         "isoAlpha2": "UA",
         "trackerPageSlug": "ukraine",
@@ -8440,7 +8560,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/verana/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:46.922Z",
+      "fetchedAt": "2026-11-30T17:47:54.237Z",
       "updatedAt": "2026-08-06T15:45:01.000Z",
       "firstSeenAt": "2026-08-06T13:28:22.000Z",
       "source": "github"
@@ -8469,7 +8589,7 @@
         "country": "DE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/verimi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.006Z",
+      "fetchedAt": "2026-11-30T17:47:54.309Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2017-01-01T00:00:00.000Z",
       "source": "github"
@@ -8550,7 +8670,7 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/waltid/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.166Z",
+      "fetchedAt": "2026-11-30T17:47:54.399Z",
       "updatedAt": "2026-11-09T00:00:00.000Z",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
       "source": "github"
@@ -8627,7 +8747,7 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/waltid/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.166Z",
+      "fetchedAt": "2026-11-30T17:47:54.399Z",
       "updatedAt": "2026-11-09T00:00:00.000Z",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
       "source": "github"
@@ -8706,7 +8826,7 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/waltid/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.166Z",
+      "fetchedAt": "2026-11-30T17:47:54.399Z",
       "updatedAt": "2026-11-09T00:00:00.000Z",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
       "source": "github"
@@ -8766,7 +8886,7 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/waltid/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.166Z",
+      "fetchedAt": "2026-11-30T17:47:54.399Z",
       "updatedAt": "2026-11-09T00:00:00.000Z",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
       "source": "github"
@@ -8864,7 +8984,7 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/waltid/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.166Z",
+      "fetchedAt": "2026-11-30T17:47:54.399Z",
       "updatedAt": "2026-11-09T00:00:00.000Z",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
       "source": "github"
@@ -8904,7 +9024,7 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yivi/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.257Z",
+      "fetchedAt": "2026-11-30T17:47:54.513Z",
       "updatedAt": "2026-07-02T12:00:00.000Z",
       "firstSeenAt": "2026-07-02T12:00:00.000Z",
       "source": "github"
@@ -8936,7 +9056,7 @@
         "country": "GB"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yoti/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.346Z",
+      "fetchedAt": "2026-11-30T17:47:54.585Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2014-01-01T00:00:00.000Z",
       "source": "github"
@@ -8986,7 +9106,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yourd/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.430Z",
+      "fetchedAt": "2026-11-30T17:47:54.694Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -9031,7 +9151,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yourd/wallet-catalog.json",
-      "fetchedAt": "2026-11-29T14:45:47.430Z",
+      "fetchedAt": "2026-11-30T17:47:54.694Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -9815,7 +9935,7 @@
       "fidesManifestoSupporter": true
     }
   ],
-  "lastUpdated": "2026-11-29T14:45:47.605Z",
+  "lastUpdated": "2026-11-30T17:47:54.858Z",
   "stats": {
     "totalWallets": 143,
     "totalProviders": 105,
