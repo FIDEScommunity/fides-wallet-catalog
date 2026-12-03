@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-03T08:27:52+00:00",
+    "generatedAt": "2026-12-03T10:30:49+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -1273,6 +1273,76 @@
             },
             "publishedAt": "2026-08-31 07:49:49",
             "updatedAt": "2026-08-31 07:49:49"
+        },
+        {
+            "itemId": "tsg-business-wallet",
+            "slug": "tno",
+            "filename": "wallet-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+                "orgId": "org:tno",
+                "wallets": [
+                    {
+                        "id": "tsg-business-wallet",
+                        "name": "TSG Business Wallet",
+                        "description": "Wallet for organisations in data spaces and digital product passport ecosystems. It manages an organisation's decentralised identifiers and signing keys, and issues, stores, verifies, revokes and presents verifiable credentials. One deployment can serve several organisations, each with its own keys, identifier and credentials. The wallet is part of the TNO Security Gateway.",
+                        "logo": "https://tsg.dataspac.es/img/logo.svg",
+                        "website": "https://tsg.dataspac.es/docs/apps/wallet/",
+                        "type": "organizational",
+                        "openSource": true,
+                        "license": "Apache-2.0",
+                        "repository": "https://gitlab.com/tno-tsg/dataspace-protocol/tno-security-gateway",
+                        "deploymentModel": "on_premises",
+                        "vcFormat": [
+                            "jwt_vc",
+                            "vcdm_2_0"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "supportedIdentifiers": [
+                            "did:web"
+                        ],
+                        "keyStorage": [
+                            "Software"
+                        ],
+                        "signingAlgorithms": [
+                            "ES384",
+                            "EdDSA",
+                            "PS256"
+                        ],
+                        "credentialStatusMethods": [
+                            "Bitstring Status List"
+                        ],
+                        "standards": [
+                            "W3C Verifiable Credentials Data Model 2.0",
+                            "W3C Decentralized Identifiers 1.0",
+                            "Eclipse Decentralized Claims Protocol"
+                        ],
+                        "features": [
+                            "Multi-tenant",
+                            "Credential issuance and revocation",
+                            "Permission-based access control",
+                            "REST API"
+                        ],
+                        "documentation": "https://tsg.dataspac.es/docs/apps/wallet/",
+                        "status": "beta",
+                        "capabilities": [
+                            "holder",
+                            "issuer",
+                            "verifier"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-03T10:30:49+00:00"
+            },
+            "publishedAt": "2026-12-03 10:30:49",
+            "updatedAt": "2026-12-03 10:30:49"
         },
         {
             "itemId": "vs-agent-verana-business-wallet",
