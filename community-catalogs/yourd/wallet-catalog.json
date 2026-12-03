@@ -1,5 +1,6 @@
 {
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:yourd",
   "wallets": [
     {
       "id": "yourd-data-wallet",
@@ -39,7 +40,7 @@
     {
       "id": "yourd-business-wallet",
       "name": "YourData Business Wallet",
-      "logo": "https://www.google.com/s2/favicons?domain=yourd.xyz&sz=128",
+      "logo": "https://imgur.com/a/A5De0XL",
       "description": "An organizational wallet for companies to issue, hold, and verify verifiable credentials, supporting DIIP v4 and EWC v3 interoperability profiles.",
       "type": "organizational",
       "platforms": [
@@ -47,8 +48,9 @@
       ],
       "vcFormat": [
         "sd_jwt_vc",
+        "mdoc",
         "vcdm_2_0",
-        "mdoc"
+        "acdc"
       ],
       "protocols": {
         "issuance": [
@@ -64,9 +66,9 @@
       ],
       "website": "https://yourd.xyz",
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2025-01-06T12:00:00Z",
-  "orgId": "org:yourd"
+  "lastUpdated": "2026-12-03T08:27:52+00:00"
 }

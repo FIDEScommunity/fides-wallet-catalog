@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-11-23T14:05:13.628Z",
+  "lastImportAt": "2026-12-03T08:28:18.703Z",
   "managedWallets": [
     {
       "slug": "bcgov",
@@ -74,6 +74,10 @@
     {
       "slug": "verana",
       "walletId": "vs-agent-verana-business-wallet"
+    },
+    {
+      "slug": "yourd",
+      "walletId": "yourd-business-wallet"
     }
   ]
 }
