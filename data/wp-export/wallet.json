@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-11-23T14:04:53+00:00",
+    "generatedAt": "2026-12-03T08:27:52+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -1336,6 +1336,44 @@
             },
             "publishedAt": "2026-08-06 15:45:01",
             "updatedAt": "2026-08-06 15:45:01"
+        },
+        {
+            "itemId": "yourd-business-wallet",
+            "slug": "yourd",
+            "filename": "wallet-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+                "orgId": "org:yourd",
+                "wallets": [
+                    {
+                        "id": "yourd-business-wallet",
+                        "name": "YourData Business Wallet",
+                        "description": "An organizational wallet for companies to issue, hold, and verify verifiable credentials, supporting DIIP v4 and EWC v3 interoperability profiles.",
+                        "logo": "https://imgur.com/a/A5De0XL",
+                        "website": "https://yourd.xyz",
+                        "type": "organizational",
+                        "platforms": [
+                            "Web"
+                        ],
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc",
+                            "vcdm_2_0",
+                            "acdc"
+                        ],
+                        "interoperabilityProfiles": [
+                            "DIIP v4",
+                            "EWC v3"
+                        ],
+                        "status": "production",
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-03T08:27:52+00:00"
+            },
+            "publishedAt": "2026-12-03 08:27:52",
+            "updatedAt": "2026-12-03 08:27:52"
         }
     ]
 }
