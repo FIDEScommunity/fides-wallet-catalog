@@ -1,0 +1,84 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:tno",
+  "wallets": [
+    {
+      "id": "tsg-business-wallet",
+      "name": "TSG Business Wallet",
+      "description": "Wallet for organisations in data spaces and digital product passport ecosystems. It manages an organisation's decentralised identifiers and signing keys, and issues, stores, verifies, revokes and presents verifiable credentials. One deployment can serve several organisations, each with its own keys, identifier and credentials. The wallet is part of the TNO Security Gateway.",
+      "logo": "https://tsg.dataspac.es/img/logo.svg",
+      "website": "https://tsg.dataspac.es/docs/apps/wallet/",
+      "type": "organizational",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "repository": "https://gitlab.com/tno-tsg/dataspace-protocol/tno-security-gateway",
+      "deploymentModel": "on_premises",
+      "vcFormat": [
+        "jwt_vc",
+        "vcdm_2_0"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "supportedIdentifiers": [
+        "did:web"
+      ],
+      "keyStorage": [
+        "Software"
+      ],
+      "signingAlgorithms": [
+        "ES384",
+        "EdDSA",
+        "PS256"
+      ],
+      "credentialStatusMethods": [
+        "Bitstring Status List"
+      ],
+      "standards": [
+        "W3C Verifiable Credentials Data Model 2.0",
+        "W3C Decentralized Identifiers 1.0",
+        "Eclipse Decentralized Claims Protocol"
+      ],
+      "features": [
+        "Multi-tenant",
+        "Credential issuance and revocation",
+        "Permission-based access control",
+        "REST API"
+      ],
+      "documentation": "https://tsg.dataspac.es/docs/apps/wallet/",
+      "status": "beta",
+      "capabilities": [
+        "holder",
+        "issuer",
+        "verifier"
+      ],
+      "catalogTier": "Community"
+    },
+    {
+      "id": "tsg-mobile-wallet",
+      "type": "personal",
+      "name": "TSG Mobile Wallet",
+      "description": "Personal SSI wallet for receiving, storing and presenting Verifiable Credentials within the TNO Security Gateway (TSG) ecosystem. Supports OpenID4VCI for issuance and OpenID4VP for presentations.",
+      "logo": "https://tno-tsg.gitlab.io/assets/images/TSG-Logo-White.svg",
+      "website": "https://tsg.dataspac.es/docs/apps/wallet/",
+      "platforms": [
+        "iOS"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "appStoreLinks": {
+        "iOS": "https://apps.apple.com/pk/app/tsg-mobile-wallet/id6741323068"
+      },
+      "status": "beta",
+      "releaseDate": "2025-06-06"
+    }
+  ],
+  "lastUpdated": "2026-12-03T10:30:49+00:00"
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-12-03T08:28:18.703Z",
+  "lastImportAt": "2026-12-03T10:31:14.877Z",
   "managedWallets": [
     {
       "slug": "bcgov",
@@ -62,6 +62,10 @@
     {
       "slug": "swiyu",
       "walletId": "swiyu-wallet"
+    },
+    {
+      "slug": "tno",
+      "walletId": "tsg-business-wallet"
     },
     {
       "slug": "ubique",
