@@ -1,0 +1,94 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:aloaha-limited",
+  "wallets": [
+    {
+      "id": "codeb-wallet",
+      "name": "CodeB Wallet",
+      "description": "CodeB Wallet is an independent personal wallet for Android and iPhone, made in Malta by Aloaha Limited and built to comply with the EUDI Wallet Architecture and Reference Framework 3.0. It is not issued by a government and it is not certified.\n\nIt holds identity documents (PID, mobile driving licence, Photo ID and other attestations) as SD-JWT VC and ISO mdoc, receives them with OpenID4VCI and presents them online with OpenID4VP or in person with ISO/IEC 18013-5, with selective disclosure and the holder’s approval for every share. It can also check another person’s document as a reader.\n\nBeyond identity it signs PDFs with signature cards over NFC (Maltese eID, D-Trust, German health cards, Polish e-dowód) or a signing service, offers per-site passkey pseudonyms, and keeps tickets, loyalty cards, pass files and one-time codes for two-step sign-in. Keys stay in the phone’s secure hardware; the app has no ads and no tracking. Free, in seven languages.",
+      "logo": "https://myeudi.app/assets/icons/icon-512.png",
+      "website": "https://myeudi.app/",
+      "type": "personal",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "openSource": false,
+      "license": "proprietary",
+      "pricing": "Free. No ads, no in-app purchases.",
+      "media": {
+        "images": [
+          "https://myeudi.app/assets/img/articles/pin-letter-og-en.png",
+          "https://myeudi.app/assets/img/og-en.png"
+        ]
+      },
+      "vcFormat": [
+        "sd_jwt_vc",
+        "mdoc"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP",
+        "ISO 18013-5"
+      ],
+      "supportedIdentifiers": [
+        "x509"
+      ],
+      "keyStorage": [
+        "Secure Enclave (iOS)",
+        "StrongBox (Android)",
+        "TEE"
+      ],
+      "signingAlgorithms": [
+        "ES256",
+        "ES384",
+        "ES512"
+      ],
+      "credentialStatusMethods": [
+        "IETF Token Status List"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF",
+        "HAIP v1"
+      ],
+      "standards": [
+        "OpenID4VCI",
+        "OpenID4VP",
+        "DCQL",
+        "SD-JWT VC",
+        "ISO/IEC 18013-5",
+        "ISO/IEC TS 23220-4",
+        "ICAO Doc 9303",
+        "PAdES (ETSI EN 319 142)",
+        "WebAuthn"
+      ],
+      "features": [
+        "Selective disclosure",
+        "In-person presentation (QR",
+        "NFC",
+        "Bluetooth)",
+        "Reader mode to check other people’s documents",
+        "PDF signing with signature cards over NFC",
+        "Passport and ID card chip reading",
+        "Passkey pseudonyms",
+        "One-time codes (TOTP)",
+        "Tickets and loyalty cards",
+        "Pass files (.pkpass)",
+        "Encrypted backup",
+        "Seven languages"
+      ],
+      "documentation": "https://myeudi.app/en/manual.html",
+      "appStoreLinks": {
+        "android": "https://play.google.com/store/apps/details?id=com.codeb.wallet"
+      },
+      "status": "production",
+      "capabilities": [
+        "holder"
+      ],
+      "catalogTier": "Community"
+    }
+  ],
+  "lastUpdated": "2026-12-04T19:00:07+00:00"
+}

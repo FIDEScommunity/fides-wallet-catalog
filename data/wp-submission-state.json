@@ -1,8 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-12-03T10:31:14.877Z",
+  "lastImportAt": "2026-12-04T19:00:29.453Z",
   "managedWallets": [
+    {
+      "slug": "aloaha-limited",
+      "walletId": "codeb-wallet"
+    },
     {
       "slug": "bcgov",
       "walletId": "orgbook"
