@@ -66,9 +66,7 @@
       ],
       "features": [
         "Selective disclosure",
-        "In-person presentation (QR",
-        "NFC",
-        "Bluetooth)",
+        "In-person presentation by QR code or NFC and Bluetooth",
         "Reader mode to check other people’s documents",
         "PDF signing with signature cards over NFC",
         "Passport and ID card chip reading",
@@ -90,5 +88,5 @@
       "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-12-04T19:00:07+00:00"
+  "lastUpdated": "2026-12-04T19:15:49+00:00"
 }
