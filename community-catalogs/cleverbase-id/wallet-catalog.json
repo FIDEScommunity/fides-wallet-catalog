@@ -1,0 +1,36 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:cleverbase-id",
+  "wallets": [
+    {
+      "id": "cleverbase-wallet",
+      "name": "Cleverbase Wallet",
+      "description": "Personal wallet from Cleverbase ID (formerly Vidua). After a one-time online registration with a passport or identity card, the user can log in, share personal data with consent, and place a qualified electronic signature from the phone. Cleverbase ID is a Dutch QTSP.",
+      "logo": "https://cleverbase.com/apple-touch-icon.png",
+      "website": "https://cleverbase.com/en/products/cleverbase-wallet/",
+      "documentation": "https://cleverbase.com/en/glossary/cleverbase/",
+      "type": "personal",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "openSource": false,
+      "license": "proprietary",
+      "eidasTrustServices": [
+        "Q_CERT_ESIG"
+      ],
+      "keyStorage": [
+        "HSM"
+      ],
+      "capabilities": [
+        "holder"
+      ],
+      "appStoreLinks": {
+        "iOS": "https://apps.apple.com/app/cleverbase/id6443842104",
+        "android": "https://play.google.com/store/apps/details?id=nl.vidua.wallet"
+      },
+      "status": "production"
+    }
+  ],
+  "lastUpdated": "2026-12-04T17:00:00Z"
+}
