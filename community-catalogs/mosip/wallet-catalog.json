@@ -35,60 +35,6 @@
       "appStoreLinks": {
         "web": "https://injiweb.collab.mosip.net/"
       }
-    },
-    {
-      "id": "inji-certifier",
-      "name": "Inji Certifier",
-      "description": "An open-source issuing component by MOSIP enabling governments and organizations to issue verifiable credentials at scale.",
-      "logo": "https://www.google.com/s2/favicons?domain=mosip.io&sz=128",
-      "website": "https://www.mosip.io",
-      "type": "organizational",
-      "capabilities": [
-        "issuer"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "openSource": true,
-      "license": "MPL-2.0",
-      "repository": "https://github.com/mosip",
-      "status": "production",
-      "documentation": "https://docs.mosip.io"
-    },
-    {
-      "id": "inji-verifier",
-      "name": "Inji Verifier",
-      "description": "An open-source verification component by MOSIP enabling organizations and relying parties to verify verifiable credentials using OpenID4VP.",
-      "logo": "https://www.google.com/s2/favicons?domain=mosip.io&sz=128",
-      "website": "https://www.mosip.io",
-      "type": "organizational",
-      "capabilities": [
-        "verifier"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc",
-        "mdoc"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "openSource": true,
-      "license": "MPL-2.0",
-      "repository": "https://github.com/mosip",
-      "status": "production",
-      "documentation": "https://docs.mosip.io"
     }
   ],
   "lastUpdated": "2026-02-18T07:45:00Z",
