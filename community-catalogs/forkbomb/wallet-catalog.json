@@ -2,34 +2,6 @@
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
   "wallets": [
     {
-      "id": "didroom",
-      "name": "DIDroom",
-      "description": "An open-source decentralized identity platform providing issuer and verifier capabilities with a focus on privacy and user sovereignty.",
-      "logo": "https://www.google.com/s2/favicons?domain=forkbomb.solutions&sz=128",
-      "website": "https://forkbomb.solutions",
-      "type": "organizational",
-      "capabilities": [
-        "issuer",
-        "verifier"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "openSource": true,
-      "license": "AGPL-3.0-or-later",
-      "status": "production"
-    },
-    {
       "id": "didroom-wallet",
       "type": "personal",
       "name": "DIDroom Wallet",
