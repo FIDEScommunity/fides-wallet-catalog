@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-10T14:44:32+00:00",
+    "generatedAt": "2026-12-10T14:45:47+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -527,111 +527,6 @@
             },
             "publishedAt": "2026-10-08 11:32:24",
             "updatedAt": "2026-10-08 11:32:24"
-        },
-        {
-            "itemId": "gataca-studio",
-            "slug": "gataca",
-            "filename": "wallet-catalog.json",
-            "source": "wordpress",
-            "document": {
-                "$schema": "https://fides.community/schemas/wallet-catalog/v2",
-                "orgId": "org:gataca",
-                "wallets": [
-                    {
-                        "id": "gataca-studio",
-                        "name": "Gataca Studio",
-                        "description": "Gataca Studio is a cloud-based digital identity platform enabling organizations to interact with ID wallets. From an intuitive dashboard, companies can manage credential issuance and verification to support simple, private, and compliant identity verification and authentication across digital services. Gataca Studio currently works with the Gataca Wallet and other ID wallets aligned with the EU Digital Identity Wallet and European Business Wallet requirements. Built on open standards, the platform supports multiple trust frameworks and integrates easily with existing systems through open APIs without dependence on a specific infrastructure.",
-                        "logo": "https://media-gataca.s3.eu-west-1.amazonaws.com/logo_48x48_6195afe3cb.png",
-                        "website": "https://gataca.io/products/gataca-studio",
-                        "type": "organizational",
-                        "platforms": [
-                            "Web"
-                        ],
-                        "media": {
-                            "images": [
-                                "https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-Gataca-app.png"
-                            ]
-                        },
-                        "vcFormat": [
-                            "sd_jwt_vc",
-                            "mdoc",
-                            "jwt_vc",
-                            "vcdm_2_0"
-                        ],
-                        "issuanceProtocols": [
-                            "OpenID4VCI"
-                        ],
-                        "presentationProtocols": [
-                            "OpenID4VP",
-                            "SIOPv2"
-                        ],
-                        "supportedIdentifiers": [
-                            "did:web",
-                            "did:key",
-                            "did:jwk",
-                            "did:ebsi",
-                            "did:gatc",
-                            "x509"
-                        ],
-                        "keyStorage": [
-                            "HSM",
-                            "Cloud KMS"
-                        ],
-                        "signingAlgorithms": [
-                            "ES256",
-                            "ES512",
-                            "EdDSA",
-                            "RS256",
-                            "PS256"
-                        ],
-                        "credentialStatusMethods": [
-                            "StatusList2021",
-                            "RevocationList2020",
-                            "IETF Token Status List"
-                        ],
-                        "interoperabilityProfiles": [
-                            "DIIP v4",
-                            "EUDI Wallet ARF"
-                        ],
-                        "standards": [
-                            "W3C Verifiable Credentials",
-                            "mDL ISO 18013-5",
-                            "EBSI",
-                            "HAIP v1"
-                        ],
-                        "features": [
-                            "Insights dashboard",
-                            "Adaptive verification",
-                            "Open badges issuance",
-                            "SSO platform",
-                            "Fraud prevention",
-                            "Role-based access control",
-                            "Multi-tenant support",
-                            "Dashboard and open APIs",
-                            "Credential issuance and verification",
-                            "GDPR & Consent Handling",
-                            "Selective Disclosure",
-                            "Audit trail",
-                            "Infrastructure-agnostic deployment",
-                            "Template-based credential issuance",
-                            "Automated verification workflows",
-                            "Webhook integrations",
-                            "Compliance reporting"
-                        ],
-                        "documentation": "https://docs.gataca.io/studio/platform-tutorials/gataca-studio-overview",
-                        "status": "production",
-                        "capabilities": [
-                            "holder",
-                            "issuer",
-                            "verifier"
-                        ],
-                        "catalogTier": "Community"
-                    }
-                ],
-                "lastUpdated": "2026-12-10T10:29:35+00:00"
-            },
-            "publishedAt": "2026-12-10 10:29:35",
-            "updatedAt": "2026-12-10 10:29:35"
         },
         {
             "itemId": "gataca-wallet",
