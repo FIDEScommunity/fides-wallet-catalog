@@ -1,11 +1,6 @@
 {
   "source": "wordpress",
   "slug": "bcgov",
-  "wallets": {
-    "orgbook": {
-      "itemId": "orgbook",
-      "publishedAt": "2026-08-21 04:44:18"
-    }
-  },
+  "wallets": {},
   "importedAt": "2026-12-10T14:42:00.554Z"
 }

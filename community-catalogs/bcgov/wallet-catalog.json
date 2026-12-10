@@ -20,22 +20,7 @@
         "iOS": "https://apps.apple.com/ca/app/bc-wallet/id1587380443",
         "android": "https://play.google.com/store/apps/details?id=ca.bc.gov.BCWallet&hl=en"
       }
-    },
-    {
-      "id": "orgbook",
-      "name": "Orgbook",
-      "description": "A public directory of organizations registered in BC. https://orgbook.gov.bc.ca/search",
-      "type": "organizational",
-      "deploymentModel": "on_premises",
-      "status": "production",
-      "capabilities": [
-        "holder",
-        "issuer",
-        "verifier"
-      ],
-      "catalogTier": "Community",
-      "catalogListingDepth": "full"
     }
   ],
-  "lastUpdated": "2026-08-21T04:44:18+00:00"
+  "lastUpdated": "2026-12-10T14:44:49.846Z"
 }
