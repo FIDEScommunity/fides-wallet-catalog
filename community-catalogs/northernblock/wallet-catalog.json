@@ -2,36 +2,6 @@
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
   "wallets": [
     {
-      "id": "orbit-enterprise",
-      "name": "Orbit Enterprise",
-      "description": "An enterprise digital identity platform providing verifier and issuer capabilities for organizations to manage and issue verifiable credentials.",
-      "logo": "https://northernblock.io/wp-content/uploads/2022/10/NB-Orbit-App-Icon-1-1.png",
-      "website": "https://northernblock.io",
-      "type": "organizational",
-      "capabilities": [
-        "verifier",
-        "issuer"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc",
-        "anoncreds"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI",
-        "DIDComm Issue Credential v2"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP",
-        "DIDComm Present Proof v2"
-      ],
-      "openSource": false,
-      "status": "production"
-    },
-    {
       "id": "orbit-edge",
       "type": "personal",
       "name": "Orbit Edge",
