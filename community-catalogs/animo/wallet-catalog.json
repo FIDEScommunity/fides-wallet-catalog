@@ -73,44 +73,6 @@
           "https://www.youtube.com/watch?v=EFJFHtYa1Zc"
         ]
       }
-    },
-    {
-      "id": "paradym-platform",
-      "name": "Paradym Platform",
-      "description": "An enterprise platform for issuing and verifying verifiable credentials, built on the open-source Credo framework.",
-      "logo": "https://play-lh.googleusercontent.com/QHFxEvBMYuMoHg-ha_YEdzryqnogR80FIpDI5I_DBJCD-3FiK3MK9bJvEsthhf7IBsg=w240-h480-rw",
-      "website": "https://paradym.id",
-      "type": "organizational",
-      "capabilities": [
-        "verifier",
-        "issuer"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "openSource": false,
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc",
-        "anoncreds",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI",
-        "DIDComm Issue Credential v2"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP",
-        "DIDComm Present Proof v2"
-      ],
-      "supportedIdentifiers": [
-        "did:web",
-        "did:key",
-        "did:jwk",
-        "did:cheqd"
-      ],
-      "documentation": "https://docs.paradym.id",
-      "status": "production"
     }
   ],
   "lastUpdated": "2026-01-06T12:00:00Z",
