@@ -1,11 +1,6 @@
 {
   "source": "wordpress",
   "slug": "ayanworks",
-  "wallets": {
-    "credebl-organizational-wallet": {
-      "itemId": "credebl-organizational-wallet",
-      "publishedAt": "2026-12-10 11:53:11"
-    }
-  },
+  "wallets": {},
   "importedAt": "2026-12-10T13:38:17.652Z"
 }

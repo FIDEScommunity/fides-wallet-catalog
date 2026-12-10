@@ -1,5 +1,6 @@
 {
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:procivis",
   "wallets": [
     {
       "id": "procivis-one-wallet",
@@ -68,6 +69,7 @@
       "website": "https://www.procivis.ch",
       "type": "organizational",
       "capabilities": [
+        "holder",
         "issuer",
         "verifier"
       ],
@@ -76,8 +78,8 @@
       ],
       "vcFormat": [
         "sd_jwt_vc",
-        "jwt_vc",
         "mdoc",
+        "jwt_vc",
         "vcdm_2_0"
       ],
       "issuanceProtocols": [
@@ -101,11 +103,11 @@
         "HAIP v1"
       ],
       "supportedIdentifiers": [
-        "X509",
-        "did:webvh",
-        "did:key",
         "did:web",
-        "did:jwk"
+        "did:key",
+        "did:jwk",
+        "did:webvh",
+        "x509"
       ],
       "keyStorage": [
         "Software",
@@ -117,9 +119,9 @@
         "videos": [
           "https://onesdk.blob.core.windows.net/doc-assets/videos/components-organizational-wallet.mp4"
         ]
-      }
+      },
+      "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-02-04T12:00:00Z",
-  "orgId": "org:procivis"
+  "lastUpdated": "2026-12-10T13:38:02+00:00"
 }

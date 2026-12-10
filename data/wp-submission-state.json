@@ -1,15 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-12-10T13:38:18.030Z",
+  "lastImportAt": "2026-12-10T14:42:00.697Z",
   "managedWallets": [
     {
       "slug": "aloaha-limited",
       "walletId": "codeb-wallet"
-    },
-    {
-      "slug": "ayanworks",
-      "walletId": "credebl-organizational-wallet"
     },
     {
       "slug": "bcgov",
@@ -54,6 +50,10 @@
     {
       "slug": "portugal",
       "walletId": "carteira-digital-da-empresa"
+    },
+    {
+      "slug": "procivis",
+      "walletId": "procivis-one"
     },
     {
       "slug": "reniec",

@@ -32,38 +32,7 @@
       },
       "openSource": false,
       "status": "production"
-    },
-    {
-      "id": "credebl-organizational-wallet",
-      "name": "CREDEBL",
-      "logo": "https://credebl.id/_next/image?url=%2Fassets%2Fimages%2FCREDEBL_ICON.png&w=64&q=75",
-      "description": "Platform enabling companies and institutions to issue, manage, and verify verifiable credentials, commonly used in combination with the Sovio (ADEYA) personal wallet.",
-      "type": "organizational",
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "vcdm_2_0",
-        "anoncreds"
-      ],
-      "protocols": {
-        "issuance": [
-          "OpenID4VCI"
-        ],
-        "presentation": [
-          "OpenID4VP"
-        ]
-      },
-      "website": "https://credebl.id",
-      "openSource": false,
-      "status": "production",
-      "capabilities": [
-        "issuer",
-        "verifier"
-      ],
-      "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-12-10T11:53:11+00:00"
+  "lastUpdated": "2026-12-10T14:42:00.696Z"
 }
