@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-12-10T14:44:49.847Z",
+  "lastImportAt": "2026-12-10T14:46:06.804Z",
   "managedWallets": [
     {
       "slug": "aloaha-limited",
@@ -22,10 +22,6 @@
     {
       "slug": "france",
       "walletId": "france-identite"
-    },
-    {
-      "slug": "gataca",
-      "walletId": "gataca-studio"
     },
     {
       "slug": "gataca",
