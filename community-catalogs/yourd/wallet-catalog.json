@@ -67,8 +67,13 @@
       "website": "https://yourd.xyz",
       "openSource": false,
       "status": "production",
-      "catalogTier": "Community"
+      "catalogTier": "Community",
+      "capabilities": [
+        "holder",
+        "issuer",
+        "verifier"
+      ]
     }
   ],
-  "lastUpdated": "2026-12-03T08:27:52+00:00"
+  "lastUpdated": "2026-12-10T13:37:54+00:00"
 }
