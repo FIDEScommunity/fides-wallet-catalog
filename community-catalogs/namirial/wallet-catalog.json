@@ -53,45 +53,6 @@
         "Multi-identity profile",
         "Backup and recovery"
       ]
-    },
-    {
-      "id": "namirial-wallet-enterprise",
-      "name": "Namirial Wallet Enterprise",
-      "description": "Business wallet platform that enables organizations to seamlessly manage, store, and present verifiable credentials in trusted digital ecosystems.",
-      "logo": "https://wallet-demo.namirial.com/static/img/Logo-NamirialWallet.png",
-      "website": "https://www.namirial.com/en/wallet/",
-      "type": "organizational",
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP",
-        "ISO 18013-5",
-        "SIOPv2"
-      ],
-      "interoperabilityProfiles": [
-        "EWC v3",
-        "EUDI Wallet ARF"
-      ],
-      "status": "production",
-      "capabilities": [
-        "holder",
-        "verifier"
-      ],
-      "features": [
-        "Enterprise management",
-        "Multi-tenant",
-        "API integration",
-        "Dashboard",
-        "Role-based access control"
-      ]
     }
   ],
   "lastUpdated": "2026-03-10T19:00:00Z",

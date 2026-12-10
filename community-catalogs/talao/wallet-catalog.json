@@ -47,60 +47,6 @@
       "status": "production"
     },
     {
-      "id": "wallet4agent",
-      "name": "Wallet4Agent",
-      "description": "Wallet4Agent gives AI agents a real identity — so people, companies, and other agents can trust them. Your agent can prove who it is and what it’s allowed to do before taking actions.",
-      "logo": "https://talao.co/server/image/talao.png",
-      "website": "https://wallet4agent.com",
-      "type": "organizational",
-      "capabilities": [
-        "holder",
-        "issuer",
-        "verifier"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "openSource": true,
-      "repository": "https://github.com/TalaoDAO/connectors",
-      "supportedIdentifiers": [
-        "did:web",
-        "did:cheqd"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "vcdm_2_0"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "keyStorage": [
-        "Software",
-        "Cloud KMS"
-      ],
-      "signingAlgorithms": [
-        "ES256",
-        "EdDSA"
-      ],
-      "credentialStatusMethods": [
-        "StatusList2021",
-        "Token Status List"
-      ],
-      "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
-      ],
-      "features": [
-        "Selective disclosure",
-        "QR code scanning",
-        "Multi-language support"
-      ],
-      "documentation": "https://wallet4agent.com/documentation/stack",
-      "status": "production"
-    },
-    {
       "id": "talao-wallet",
       "name": "Talao Wallet",
       "logo": "https://www.talao.io/assets/talao-mark.webp",
