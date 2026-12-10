@@ -33,45 +33,6 @@
         "iOS": "https://apps.apple.com/nl/app/truvera-wallet/id6739359697"
       },
       "documentation": "https://docs.truvera.io/"
-    },
-    {
-      "id": "truvera-platform",
-      "name": "Truvera Platform",
-      "description": "A blockchain-based verifiable credentials platform enabling organizations to issue and verify tamper-proof digital credentials.",
-      "logo": "https://www.google.com/s2/favicons?domain=dock.io&sz=128",
-      "website": "https://www.dock.io",
-      "type": "organizational",
-      "capabilities": [
-        "issuer",
-        "verifier"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "vcdm_2_0",
-        "jwt_vc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "supportedIdentifiers": [
-        "did:dock",
-        "did:key"
-      ],
-      "signingAlgorithms": [
-        "EdDSA",
-        "ES256",
-        "BBS+"
-      ],
-      "credentialStatusMethods": [
-        "StatusList2021"
-      ],
-      "openSource": false,
-      "status": "production"
     }
   ],
   "lastUpdated": "2026-01-10T12:00:00Z",
