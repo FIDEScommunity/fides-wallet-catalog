@@ -28,39 +28,6 @@
       "website": "https://www.engage.inetum.com/dalion/",
       "openSource": false,
       "status": "production"
-    },
-    {
-      "id": "dalion-org-wallet",
-      "name": "DALION",
-      "description": "An enterprise digital identity platform providing complete issuer, and verifier capabilities for organizational credential management.",
-      "type": "organizational",
-      "capabilities": [
-        "issuer",
-        "verifier"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "signingAlgorithms": [
-        "ES256",
-        "ES256K"
-      ],
-      "credentialStatusMethods": [
-        "StatusList2021"
-      ],
-      "website": "https://www.engage.inetum.com/dalion/",
-      "openSource": false,
-      "status": "production"
     }
   ],
   "lastUpdated": "2026-03-05T12:00:00Z",
