@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-10T10:37:58+00:00",
+    "generatedAt": "2026-12-10T11:53:12+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -215,6 +215,43 @@
             },
             "publishedAt": "2026-12-04 19:15:49",
             "updatedAt": "2026-12-04 19:15:49"
+        },
+        {
+            "itemId": "credebl-organizational-wallet",
+            "slug": "ayanworks",
+            "filename": "wallet-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+                "orgId": "org:ayanworks",
+                "wallets": [
+                    {
+                        "id": "credebl-organizational-wallet",
+                        "name": "CREDEBL",
+                        "description": "Platform enabling companies and institutions to issue, manage, and verify verifiable credentials, commonly used in combination with the Sovio (ADEYA) personal wallet.",
+                        "logo": "https://credebl.id/_next/image?url=%2Fassets%2Fimages%2FCREDEBL_ICON.png&w=64&q=75",
+                        "website": "https://credebl.id",
+                        "type": "organizational",
+                        "platforms": [
+                            "Web"
+                        ],
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "vcdm_2_0",
+                            "anoncreds"
+                        ],
+                        "status": "production",
+                        "capabilities": [
+                            "issuer",
+                            "verifier"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-10T11:53:11+00:00"
+            },
+            "publishedAt": "2026-12-10 11:53:11",
+            "updatedAt": "2026-12-10 11:53:11"
         },
         {
             "itemId": "credenco-business-wallet",
