@@ -1,5 +1,6 @@
 {
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:ayanworks",
   "wallets": [
     {
       "id": "sovio-adeva-wallet",
@@ -42,9 +43,9 @@
         "Web"
       ],
       "vcFormat": [
+        "sd_jwt_vc",
         "vcdm_2_0",
-        "anoncreds",
-        "sd_jwt_vc"
+        "anoncreds"
       ],
       "protocols": {
         "issuance": [
@@ -56,9 +57,13 @@
       },
       "website": "https://credebl.id",
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "capabilities": [
+        "issuer",
+        "verifier"
+      ],
+      "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-01-19T00:00:00Z",
-  "orgId": "org:ayanworks"
+  "lastUpdated": "2026-12-10T11:53:11+00:00"
 }

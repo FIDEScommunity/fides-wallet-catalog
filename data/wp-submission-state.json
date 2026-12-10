@@ -1,11 +1,15 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-12-10T10:38:21.783Z",
+  "lastImportAt": "2026-12-10T11:53:32.147Z",
   "managedWallets": [
     {
       "slug": "aloaha-limited",
       "walletId": "codeb-wallet"
+    },
+    {
+      "slug": "ayanworks",
+      "walletId": "credebl-organizational-wallet"
     },
     {
       "slug": "bcgov",
