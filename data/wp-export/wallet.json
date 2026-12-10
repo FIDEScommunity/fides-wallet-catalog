@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-10T14:41:43+00:00",
+    "generatedAt": "2026-12-10T14:44:32+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -540,62 +540,23 @@
                     {
                         "id": "gataca-studio",
                         "name": "Gataca Studio",
-                        "description": "Gataca Studio is a platform that gives organizations a single API and dashboard to issue and verify attestations with EUDI Wallets and other ID wallets. It issues EAA and verifies PID, EAA and QEAA, with QES related flows coming soon. Issuance runs through OpenID4VCI, and verification through OpenID4VP, the W3C Digital Credentials API and ISO/IEC 18013-7 Annex C, in SD-JWT VC, ISO mDoc, JWT VC and W3C VCDM 2.0 formats. It is available as SaaS or deployed in the customer's own environment, where it can sign with keys held in the customer's HSM, and it supports multitenant operation. Holds OpenID Foundation certification for OpenID4VCI, with OpenID4VP certification in progress, and completed interoperability tests on the European Commission's Interoperability Test Bed within the WE BUILD consortium. Integrates through REST API and webhooks, and manages credential status with IETF Token Status List, W3C Status List 2021 and RevocationList2020. An identity intelligence layer scores trust per transaction from identity signals, so regulated organizations can adapt verification to risk. Gataca holds ISO/IEC 27001 and ISO/IEC 27566 certifications.",
+                        "description": "Gataca Studio is a cloud-based digital identity platform enabling organizations to interact with ID wallets. From an intuitive dashboard, companies can manage credential issuance and verification to support simple, private, and compliant identity verification and authentication across digital services. Gataca Studio currently works with the Gataca Wallet and other ID wallets aligned with the EU Digital Identity Wallet and European Business Wallet requirements. Built on open standards, the platform supports multiple trust frameworks and integrates easily with existing systems through open APIs without dependence on a specific infrastructure.",
                         "logo": "https://media-gataca.s3.eu-west-1.amazonaws.com/logo_48x48_6195afe3cb.png",
                         "website": "https://gataca.io/products/gataca-studio",
                         "type": "organizational",
                         "platforms": [
                             "Web"
                         ],
-                        "openSource": false,
-                        "license": "proprietary",
-                        "deploymentModel": "hybrid",
-                        "slaAvailable": true,
-                        "pricing": "Subscription plans based on usage. Enterprise pricing on request",
                         "media": {
-                            "videos": [
-                                "https://youtu.be/7PbWkmcK0nM?si=_oOGswGwo52LTflX",
-                                "https://youtu.be/O72UMJeVg_o?si=TWGGJsbacrGUAvyW"
-                            ],
                             "images": [
                                 "https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-Gataca-app.png"
-                            ]
-                        },
-                        "recognitions": {
-                            "customerStories": [
-                                {
-                                    "title": "FNMT (Spanish Royal Mint): verifiable credentials pilot with Spanish universities",
-                                    "url": "https://gataca.io/resources/blog/spain-pilot-decentralized-identity"
-                                },
-                                {
-                                    "title": "INCM (Portugal): verifiable credentials pilot with Universidade Lusófona",
-                                    "url": "https://gataca.io/resources/blog/incm-lusofona-pilot"
-                                }
-                            ],
-                            "certifications": [
-                                {
-                                    "title": "ISO/IEC 27001"
-                                },
-                                {
-                                    "title": "ISO/IEC 27566"
-                                },
-                                {
-                                    "title": "OpenID Foundation certification: OpenID4VCI"
-                                }
-                            ],
-                            "awardsAndRecognitions": [
-                                {
-                                    "title": "Spanish Data Protection Agency (AEPD) Data Protection Award 2024",
-                                    "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-ganadores-premios-proteccion-de-datos"
-                                }
                             ]
                         },
                         "vcFormat": [
                             "sd_jwt_vc",
                             "mdoc",
                             "jwt_vc",
-                            "vcdm_2_0",
-                            "google_wallet_pass"
+                            "vcdm_2_0"
                         ],
                         "issuanceProtocols": [
                             "OpenID4VCI"
@@ -628,46 +589,34 @@
                             "RevocationList2020",
                             "IETF Token Status List"
                         ],
-                        "eidasTrustServices": [
-                            "QEAA"
-                        ],
                         "interoperabilityProfiles": [
                             "DIIP v4",
                             "EUDI Wallet ARF"
                         ],
                         "standards": [
-                            "EBSI",
-                            "EUDI Wallet ARF",
-                            "ISO/IEC 18013-7",
-                            "OpenID4VCI",
-                            "OpenID4VP",
-                            "SD-JWT VC",
-                            "W3C Digital Credentials API",
                             "W3C Verifiable Credentials",
-                            "eIDAS 2.0",
-                            "mDL ISO 18013-5"
+                            "mDL ISO 18013-5",
+                            "EBSI",
+                            "HAIP v1"
                         ],
                         "features": [
-                            "Adaptive verification",
-                            "Audit trail",
-                            "Automated verification workflows",
-                            "Compliance reporting",
-                            "Credential issuance and verification",
-                            "Customer HSM keys (on premises)",
-                            "Dashboard and open APIs",
-                            "Fraud prevention",
-                            "GDPR & Consent Handling",
-                            "Infrastructure-agnostic deployment",
                             "Insights dashboard",
-                            "Multi-tenant support",
+                            "Adaptive verification",
                             "Open badges issuance",
-                            "REST API and webhooks.",
-                            "Role-based access control",
                             "SSO platform",
+                            "Fraud prevention",
+                            "Role-based access control",
+                            "Multi-tenant support",
+                            "Dashboard and open APIs",
+                            "Credential issuance and verification",
+                            "GDPR & Consent Handling",
                             "Selective Disclosure",
+                            "Audit trail",
+                            "Infrastructure-agnostic deployment",
                             "Template-based credential issuance",
-                            "Trust scoring per transaction",
-                            "Webhook integrations"
+                            "Automated verification workflows",
+                            "Webhook integrations",
+                            "Compliance reporting"
                         ],
                         "documentation": "https://docs.gataca.io/studio/platform-tutorials/gataca-studio-overview",
                         "status": "production",
@@ -679,10 +628,10 @@
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-10T10:37:58+00:00"
+                "lastUpdated": "2026-12-10T10:29:35+00:00"
             },
-            "publishedAt": "2026-12-10 10:37:58",
-            "updatedAt": "2026-12-10 10:37:58"
+            "publishedAt": "2026-12-10 10:29:35",
+            "updatedAt": "2026-12-10 10:29:35"
         },
         {
             "itemId": "gataca-wallet",
@@ -1006,36 +955,6 @@
             },
             "publishedAt": "2026-11-11 14:15:38",
             "updatedAt": "2026-11-11 14:15:38"
-        },
-        {
-            "itemId": "orgbook",
-            "slug": "bcgov",
-            "filename": "wallet-catalog.json",
-            "source": "wordpress",
-            "document": {
-                "$schema": "https://fides.community/schemas/wallet-catalog/v2",
-                "orgId": "org:bcgov",
-                "wallets": [
-                    {
-                        "id": "orgbook",
-                        "name": "Orgbook",
-                        "description": "A public directory of organizations registered in BC. https://orgbook.gov.bc.ca/search",
-                        "type": "organizational",
-                        "deploymentModel": "on_premises",
-                        "status": "production",
-                        "capabilities": [
-                            "holder",
-                            "issuer",
-                            "verifier"
-                        ],
-                        "catalogTier": "Community",
-                        "catalogListingDepth": "full"
-                    }
-                ],
-                "lastUpdated": "2026-08-21T04:44:18+00:00"
-            },
-            "publishedAt": "2026-08-21 04:44:18",
-            "updatedAt": "2026-08-21 04:44:18"
         },
         {
             "itemId": "peru-pass",
