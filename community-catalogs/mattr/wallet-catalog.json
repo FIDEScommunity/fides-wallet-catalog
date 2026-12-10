@@ -2,50 +2,6 @@
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
   "wallets": [
     {
-      "id": "mattr-vii",
-      "name": "MATTR VII",
-      "description": "An enterprise identity infrastructure platform providing comprehensive issuer and verifier capabilities for verifiable credentials at scale.",
-      "logo": "https://www.google.com/s2/favicons?domain=mattr.global&sz=128",
-      "website": "https://mattr.global",
-      "type": "organizational",
-      "capabilities": [
-        "issuer",
-        "verifier"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc",
-        "vcdm_2_0",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "supportedIdentifiers": [
-        "did:web",
-        "did:key",
-        "did:ion"
-      ],
-      "signingAlgorithms": [
-        "ES256",
-        "EdDSA",
-        "BBS+"
-      ],
-      "credentialStatusMethods": [
-        "StatusList2021",
-        "RevocationList2020"
-      ],
-      "openSource": false,
-      "status": "production",
-      "documentation": "https://learn.mattr.global"
-    },
-    {
       "id": "mattr-go-hold",
       "type": "personal",
       "name": "MATTR Go | Hold",
