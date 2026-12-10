@@ -2,35 +2,6 @@
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
   "wallets": [
     {
-      "id": "meeco-svx-platform",
-      "name": "Meeco SVX Platform",
-      "description": "A personal data and identity management platform enabling organizations to hold and issue verifiable credentials with zero-knowledge proof capabilities.",
-      "logo": "https://www.google.com/s2/favicons?domain=meeco.me&sz=128",
-      "website": "https://www.meeco.me",
-      "type": "organizational",
-      "capabilities": [
-        "holder",
-        "issuer"
-      ],
-      "platforms": [
-        "Web",
-        "iOS",
-        "Android"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "openSource": false,
-      "status": "production"
-    },
-    {
       "id": "meeco-personal-wallet",
       "name": "Meeco Wallet",
       "description": "Personal digital wallet by Meeco for individuals to securely store, manage and share personal data and credentials.",
