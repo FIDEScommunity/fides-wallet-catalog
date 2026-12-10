@@ -1,11 +1,12 @@
 {
   "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:gataca",
   "wallets": [
     {
       "id": "gataca-wallet",
       "name": "Gataca Wallet",
       "logo": "https://media-gataca.s3.eu-west-1.amazonaws.com/logo_48x48_6195afe3cb.png",
-      "description": "Gataca Wallet is a mobile digital identity wallet enabling users to securely store and share reusable digital credentials—such as national IDs, proof of age, or diplomas—to easily authenticate in digital services. These credentials are digitized according to open standards (W3C Verifiable Credentials and ISO/IEC 18013-5), cryptographically signed by authorities, and protected with biometrics and strong encryption, to ensure authenticity and that the user remains in complete control of their data. Gataca Wallet complies with European regulations, including eIDAS 2.0, and has successfully passed EBSI Wallet Conformance Tests. It is available on both iOS and Android.",
+      "description": "Gataca Wallet is a mobile ID wallet that lets people store and share verifiable credentials, such as national IDs, driver's licenses or diplomas, to sign in and verify their identity in digital services. Credentials follow open standards and are cryptographically signed by the issuing authority. The wallet protects them with biometrics and encryption, so only the user controls their data and decides what to share with each service. Users can share only the data a service needs, and see which services they have shared data with. Gataca Wallet works with Gataca Studio and other issuers and verifiers built on the same standards. Available on iOS and Android.",
       "type": "personal",
       "platforms": [
         "iOS",
@@ -13,30 +14,30 @@
       ],
       "vcFormat": [
         "sd_jwt_vc",
+        "mdoc",
         "jwt_vc",
-        "vcdm_2_0",
-        "mdoc"
+        "vcdm_2_0"
       ],
       "issuanceProtocols": [
         "OpenID4VCI"
       ],
       "presentationProtocols": [
         "OpenID4VP",
-        "SIOPv2",
-        "ISO 18013-5"
+        "ISO 18013-5",
+        "SIOPv2"
       ],
       "supportedIdentifiers": [
-        "did:gatc",
-        "did:key",
         "did:web",
+        "did:key",
         "did:jwk",
-        "x509",
-        "did:ebsi"
+        "did:ebsi",
+        "did:gatc",
+        "x509"
       ],
       "keyStorage": [
+        "Software",
         "Secure Enclave (iOS)",
-        "StrongBox (Android)",
-        "Software"
+        "StrongBox (Android)"
       ],
       "signingAlgorithms": [
         "ES256",
@@ -46,9 +47,9 @@
         "PS256"
       ],
       "credentialStatusMethods": [
-        "IETF Token Status List",
-        "W3C Verifiable Credentials Status List v2021",
-        "RevocationList2020"
+        "StatusList2021",
+        "RevocationList2020",
+        "IETF Token Status List"
       ],
       "interoperabilityProfiles": [
         "DIIP v4",
@@ -84,7 +85,33 @@
         "videos": [
           "https://s3.eu-west-1.amazonaws.com/gataca.io/assets/videos/Gataca+-+Demo+Video+Onboarding+.mp4"
         ]
-      }
+      },
+      "pricing": "Free for users",
+      "recognitions": {
+        "customerStories": [
+          {
+            "title": "FNMT (Spanish Royal Mint): verifiable credentials pilot with Spanish universities",
+            "url": "https://www.gataca.io/resources/blog/spain-pilot-decentralized-identity/"
+          },
+          {
+            "title": "INCM (Portugal): verifiable credentials pilot with Universidade Lusófona",
+            "url": "https://gataca.io/resources/blog/incm-lusofona-pilot"
+          }
+        ],
+        "awardsAndRecognitions": [
+          {
+            "title": "AEPD Data Protection Award 2024",
+            "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-ganadores-premios-proteccion-de-datos"
+          }
+        ]
+      },
+      "eidasTrustServices": [
+        "QEAA"
+      ],
+      "capabilities": [
+        "holder"
+      ],
+      "catalogTier": "Community"
     },
     {
       "id": "gataca-studio",
@@ -104,9 +131,9 @@
       "openSource": false,
       "vcFormat": [
         "sd_jwt_vc",
+        "mdoc",
         "jwt_vc",
-        "vcdm_2_0",
-        "mdoc"
+        "vcdm_2_0"
       ],
       "issuanceProtocols": [
         "OpenID4VCI"
@@ -116,12 +143,12 @@
         "SIOPv2"
       ],
       "supportedIdentifiers": [
-        "did:gatc",
-        "did:key",
         "did:web",
+        "did:key",
         "did:jwk",
-        "x509",
-        "did:ebsi"
+        "did:ebsi",
+        "did:gatc",
+        "x509"
       ],
       "keyStorage": [
         "HSM",
@@ -135,9 +162,9 @@
         "PS256"
       ],
       "credentialStatusMethods": [
-        "IETF Token Status List",
-        "W3C Verifiable Credentials Status List v2021",
-        "RevocationList2020"
+        "StatusList2021",
+        "RevocationList2020",
+        "IETF Token Status List"
       ],
       "interoperabilityProfiles": [
         "DIIP v4",
@@ -169,9 +196,14 @@
         "Compliance reporting"
       ],
       "documentation": "https://docs.gataca.io/studio/platform-tutorials/gataca-studio-overview",
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-Gataca-app.png"
+        ]
+      },
+      "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-03-27T12:00:00Z",
-  "orgId": "org:gataca"
+  "lastUpdated": "2026-12-09T15:36:42+00:00"
 }
