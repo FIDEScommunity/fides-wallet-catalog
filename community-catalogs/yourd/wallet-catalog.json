@@ -40,7 +40,7 @@
     {
       "id": "yourd-business-wallet",
       "name": "YourData Business Wallet",
-      "logo": "https://imgur.com/a/A5De0XL",
+      "logo": "https://yourd.xyz/favicon.svg",
       "description": "An organizational wallet for companies to issue, hold, and verify verifiable credentials, supporting DIIP v4 and EWC v3 interoperability profiles.",
       "type": "organizational",
       "platforms": [
@@ -75,5 +75,5 @@
       ]
     }
   ],
-  "lastUpdated": "2026-12-10T13:37:54+00:00"
+  "lastUpdated": "2026-12-10T14:54:20+00:00"
 }
