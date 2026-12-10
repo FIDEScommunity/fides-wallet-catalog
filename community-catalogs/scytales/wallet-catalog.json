@@ -28,34 +28,6 @@
       },
       "openSource": false,
       "status": "production"
-    },
-    {
-      "id": "scytales-eu-reference-wallet",
-      "name": "Scytales EU Reference Wallet",
-      "logo": "https://www.google.com/s2/favicons?domain=scytales.com&sz=128",
-      "description": "An organizational platform based on the EU Digital Identity Wallet reference implementation, providing issuer and verifier capabilities.",
-      "type": "organizational",
-      "capabilities": [
-        "issuer",
-        "verifier"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "vcFormat": [
-        "sd_jwt_vc",
-        "jwt_vc",
-        "mdoc"
-      ],
-      "issuanceProtocols": [
-        "OpenID4VCI"
-      ],
-      "presentationProtocols": [
-        "OpenID4VP"
-      ],
-      "website": "https://www.scytales.com",
-      "openSource": false,
-      "status": "production"
     }
   ],
   "lastUpdated": "2026-01-06T12:00:00Z",
