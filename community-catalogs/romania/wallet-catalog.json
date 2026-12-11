@@ -17,7 +17,12 @@
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ],
-      "logo": "https://flagcdn.com/w80/ro.png"
+      "logo": "https://flagcdn.com/w80/ro.png",
+      "media": {
+        "images": [
+          "https://rowallet.gov.ro/images/homepage/hero.webp"
+        ]
+      }
     }
   ]
 }
