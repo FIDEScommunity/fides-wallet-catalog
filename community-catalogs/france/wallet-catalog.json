@@ -73,8 +73,13 @@
       ],
       "standards": [
         "DC API (ISO/IEC 18013-7 Annex C)"
-      ]
+      ],
+      "media": {
+        "images": [
+          "https://france-identite.gouv.fr/assets/img/home/section-participer/france-identite-app-home.png"
+        ]
+      }
     }
   ],
-  "lastUpdated": "2026-10-08T11:32:24+00:00"
+  "lastUpdated": "2026-12-11T05:35:04+00:00"
 }
