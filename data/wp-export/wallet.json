@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-10T14:54:21+00:00",
+    "generatedAt": "2026-12-11T05:35:05+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -474,6 +474,17 @@
                         ],
                         "openSource": false,
                         "license": "proprietary",
+                        "media": {
+                            "images": [
+                                "https://france-identite.gouv.fr/assets/img/home/section-participer/france-identite-app-home.png"
+                            ]
+                        },
+                        "additionalDocumentation": [
+                            {
+                                "title": "France Identité Playground",
+                                "url": "https://playground.france-identite.gouv.fr/marketplace/wallets/fin/"
+                            }
+                        ],
                         "vcFormat": [
                             "sd_jwt_vc",
                             "mdoc"
@@ -511,6 +522,11 @@
                         "standards": [
                             "DC API (ISO/IEC 18013-7 Annex C)"
                         ],
+                        "features": [
+                            "Person Identification Data (PID)",
+                            "Proof of Age",
+                            "Identity and Portrait Data"
+                        ],
                         "appStoreLinks": {
                             "iOS": "https://apps.apple.com/fr/app/france-identit%C3%A9/id1590142959",
                             "android": "https://play.google.com/store/apps/details?id=fr.gouv.franceidentite"
@@ -523,10 +539,10 @@
                         "catalogListingDepth": "full"
                     }
                 ],
-                "lastUpdated": "2026-10-08T11:32:24+00:00"
+                "lastUpdated": "2026-12-11T05:35:04+00:00"
             },
-            "publishedAt": "2026-10-08 11:32:24",
-            "updatedAt": "2026-10-08 11:32:24"
+            "publishedAt": "2026-12-11 05:35:04",
+            "updatedAt": "2026-12-11 05:35:04"
         },
         {
             "itemId": "gataca-wallet",
