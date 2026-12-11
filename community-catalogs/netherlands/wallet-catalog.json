@@ -28,7 +28,12 @@
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ],
-      "logo": "https://flagcdn.com/w80/nl.png"
+      "logo": "https://flagcdn.com/w80/nl.png",
+      "media": {
+        "images": [
+          "https://raw.githubusercontent.com/MinBZK/nl-wallet/main/wallet_app/test/src/feature/introduction/goldens/page_1.light.png"
+        ]
+      }
     }
   ],
   "orgId": "org:netherlands"
