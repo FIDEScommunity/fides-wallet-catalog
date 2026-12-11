@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-11T05:35:05+00:00",
+    "generatedAt": "2026-12-11T06:35:36+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -855,6 +855,15 @@
                             "iOS",
                             "Android"
                         ],
+                        "media": {
+                            "images": [
+                                "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/41/3c/86/413c8657-1053-ed91-57e8-a95124c360db/image-1788352098437.jpg/320x480bb.jpg"
+                            ]
+                        },
+                        "appStoreLinks": {
+                            "iOS": "https://apps.apple.com/app/nzika-wallet/id6800632943",
+                            "android": "https://play.google.com/store/apps/details?id=mw.gov.nrb.nzikawallet"
+                        },
                         "status": "production",
                         "capabilities": [
                             "holder"
@@ -862,10 +871,10 @@
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-11-11T14:15:38+00:00"
+                "lastUpdated": "2026-12-11T06:35:36+00:00"
             },
-            "publishedAt": "2026-11-11 14:15:38",
-            "updatedAt": "2026-11-11 14:15:38"
+            "publishedAt": "2026-12-11 06:35:36",
+            "updatedAt": "2026-12-11 06:35:36"
         },
         {
             "itemId": "peru-pass",
