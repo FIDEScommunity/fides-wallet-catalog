@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-11T06:35:36+00:00",
+    "generatedAt": "2026-12-11T10:42:34+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -24,6 +24,11 @@
                             "Android"
                         ],
                         "pricing": "Free for all user",
+                        "media": {
+                            "images": [
+                                "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/70/3d/8a/703d8a67-3404-51a4-a72b-6b4988ebe6e3/App_Showcase_iOS_1_1242x2688__U00281_U0029.png/320x480bb.jpg"
+                            ]
+                        },
                         "recognitions": {
                             "awardsAndRecognitions": [
                                 {
@@ -84,10 +89,10 @@
                         "catalogListingDepth": "full"
                     }
                 ],
-                "lastUpdated": "2026-09-04T20:15:34+00:00"
+                "lastUpdated": "2026-12-11T06:35:42+00:00"
             },
-            "publishedAt": "2026-09-04 20:15:34",
-            "updatedAt": "2026-09-04 20:15:34"
+            "publishedAt": "2026-12-11 06:35:42",
+            "updatedAt": "2026-12-11 06:35:42"
         },
         {
             "itemId": "carteira-digital-da-empresa",
@@ -568,6 +573,9 @@
                         "media": {
                             "videos": [
                                 "https://s3.eu-west-1.amazonaws.com/gataca.io/assets/videos/Gataca+-+Demo+Video+Onboarding+.mp4"
+                            ],
+                            "images": [
+                                "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b9/71/fb/b971fb7e-ec58-89b3-a64b-270e991cdd90/04_Screenshots_1242x2208.png/392x696bb.png"
                             ]
                         },
                         "recognitions": {
@@ -664,10 +672,10 @@
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-12-09T15:36:42+00:00"
+                "lastUpdated": "2026-12-11T06:36:00+00:00"
             },
-            "publishedAt": "2026-12-09 15:36:42",
-            "updatedAt": "2026-12-09 15:36:42"
+            "publishedAt": "2026-12-11 06:36:00",
+            "updatedAt": "2026-12-11 06:36:00"
         },
         {
             "itemId": "heidi-wallet",
@@ -820,6 +828,23 @@
                             "iOS",
                             "Android"
                         ],
+                        "media": {
+                            "images": [
+                                "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/31/b5/f1/31b5f129-e30e-4fb1-a129-96e3f345d0b5/02_AppStore_Messaggi_e_SEND.jpg/320x480bb.jpg"
+                            ]
+                        },
+                        "additionalDocumentation": [
+                            {
+                                "title": "Official IT-Wallet Programme",
+                                "url": "https://innovazione.gov.it/progetti/sistema-it-wallet/"
+                            }
+                        ],
+                        "features": [
+                            "Digital Driving Licence",
+                            "European Health Insurance Card",
+                            "European Disability Card"
+                        ],
+                        "documentation": "https://italia.github.io/eid-wallet-it-docs/versione-corrente/en/index.html",
                         "appStoreLinks": {
                             "iOS": "https://apps.apple.com/us/app/io/id1501681835",
                             "android": "https://play.google.com/store/apps/details?id=it.pagopa.io.app"
@@ -832,10 +857,10 @@
                         "catalogListingDepth": "full"
                     }
                 ],
-                "lastUpdated": "2026-08-24T11:19:55+00:00"
+                "lastUpdated": "2026-12-11T06:35:56+00:00"
             },
-            "publishedAt": "2026-08-24 11:19:55",
-            "updatedAt": "2026-08-24 11:19:55"
+            "publishedAt": "2026-12-11 06:35:56",
+            "updatedAt": "2026-12-11 06:35:56"
         },
         {
             "itemId": "nzika-wallet",
@@ -897,6 +922,11 @@
                             "Android"
                         ],
                         "pricing": "Free",
+                        "media": {
+                            "images": [
+                                "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d5/78/5c/d5785cb9-f465-b987-4737-a12bdd4b011f/Screenshot_01.png/320x480bb.jpg"
+                            ]
+                        },
                         "vcFormat": [
                             "sd_jwt_vc"
                         ],
@@ -918,10 +948,10 @@
                         "catalogTier": "Community"
                     }
                 ],
-                "lastUpdated": "2026-11-23T14:04:53+00:00"
+                "lastUpdated": "2026-12-11T06:35:53+00:00"
             },
-            "publishedAt": "2026-11-23 14:04:53",
-            "updatedAt": "2026-11-23 14:04:53"
+            "publishedAt": "2026-12-11 06:35:53",
+            "updatedAt": "2026-12-11 06:35:53"
         },
         {
             "itemId": "procivis-one",
@@ -997,6 +1027,48 @@
             },
             "publishedAt": "2026-12-10 13:38:02",
             "updatedAt": "2026-12-10 13:38:02"
+        },
+        {
+            "itemId": "roeudiw",
+            "slug": "romania",
+            "filename": "wallet-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+                "orgId": "org:romania",
+                "wallets": [
+                    {
+                        "id": "roeudiw",
+                        "name": "RO Wallet",
+                        "description": "Romania's national European Digital Identity Wallet, led by the Ministry of Internal Affairs as Wallet provider and PID provider. Romania has formally adopted Germany's open-source EUDI Wallet solution. A closed beta testing is scheduled for 22 December 2026, and the official launch of the first version for 14 January 2027. These dates are planned milestones. \nSandbox is available at: https://rowallet.gov.ro/ecosistem/sandbox",
+                        "logo": "https://flagcdn.com/w80/ro.png",
+                        "website": "https://rowallet.gov.ro/",
+                        "type": "personal",
+                        "platforms": [
+                            "iOS",
+                            "Android"
+                        ],
+                        "pricing": "Free for citizens",
+                        "media": {
+                            "images": [
+                                "https://rowallet.gov.ro/images/homepage/hero.webp"
+                            ]
+                        },
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "documentation": "https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/",
+                        "status": "development",
+                        "capabilities": [
+                            "holder"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2026-12-11T10:42:33+00:00"
+            },
+            "publishedAt": "2026-12-11 10:42:33",
+            "updatedAt": "2026-12-11 10:42:33"
         },
         {
             "itemId": "sphereon-business-wallet",
@@ -1360,7 +1432,7 @@
                         "documentation": "https://docs.sphereon.com/idk/guides/getting-started/#mobile-wallets-and-credential-holders",
                         "appStoreLinks": {
                             "iOS": "https://apps.apple.com/app/sphereon-wallet/id1661096796",
-                            "android": "https://play.google.com/store/apps/details?id=com.sphereon.wallet"
+                            "android": "https://play.google.com/store/apps/details?id=com.sphereon.ssi.wallet"
                         },
                         "status": "production",
                         "capabilities": [
@@ -1369,10 +1441,10 @@
                         "catalogTier": "Pro"
                     }
                 ],
-                "lastUpdated": "2026-07-20T12:40:36+00:00"
+                "lastUpdated": "2026-12-11T06:36:05+00:00"
             },
-            "publishedAt": "2026-07-20 12:40:36",
-            "updatedAt": "2026-07-20 12:40:36"
+            "publishedAt": "2026-12-11 06:36:05",
+            "updatedAt": "2026-12-11 06:36:05"
         },
         {
             "itemId": "spherity-business-wallet",
@@ -1513,6 +1585,9 @@
                         "media": {
                             "videos": [
                                 "https://youtu.be/FG1kx0huPvc?si=gncJf4f4Ut8q7DjW"
+                            ],
+                            "images": [
+                                "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5e/a6/aa/5ea6aac6-72fb-b8a7-42fc-f503b569ce50/261001.swiyu_appstore_iOS_EN_6.9inch_2.jpg/320x480bb.jpg"
                             ]
                         },
                         "recognitions": {
@@ -1564,10 +1639,10 @@
                         "catalogTier": "Pro"
                     }
                 ],
-                "lastUpdated": "2026-08-31T07:49:49+00:00"
+                "lastUpdated": "2026-12-11T06:35:49+00:00"
             },
-            "publishedAt": "2026-08-31 07:49:49",
-            "updatedAt": "2026-08-31 07:49:49"
+            "publishedAt": "2026-12-11 06:35:49",
+            "updatedAt": "2026-12-11 06:35:49"
         },
         {
             "itemId": "tsg-business-wallet",
