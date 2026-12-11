@@ -59,7 +59,12 @@
       ],
       "openSource": true,
       "repository": "https://github.com/procivis",
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/39/54/91/395491c6-62ba-6c03-e06c-5a7823cad65e/fe1b61b2-dd5f-474e-82c3-dcaca0a07ce3_5.5__Display__U2013_1.png/392x696bb.png"
+        ]
+      }
     },
     {
       "id": "procivis-one",

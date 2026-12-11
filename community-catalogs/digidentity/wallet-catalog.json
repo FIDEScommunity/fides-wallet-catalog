@@ -31,7 +31,12 @@
         "android": "https://play.google.com/store/apps/details?id=com.digidentity"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e4/22/bd/e422bd30-cfbf-9e8f-fc4c-abff0840559c/01-one-wallet-en.jpg/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2025-01-06T12:00:00Z",

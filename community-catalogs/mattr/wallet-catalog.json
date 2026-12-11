@@ -17,7 +17,12 @@
         "iOS": "https://apps.apple.com/au/app/mattr-go-hold/id1518660243",
         "android": "https://play.google.com/store/apps/details?id=global.mattr.wallet"
       },
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/30/84/07/30840706-1c96-1bb4-6d9e-8e0b13e2e788/1.png/392x696bb.png"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-01-06T12:00:00Z",

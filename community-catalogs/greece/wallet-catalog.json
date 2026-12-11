@@ -17,7 +17,12 @@
         "android": "https://play.google.com/store/apps/details?id=gr.gov.wallet"
       },
       "logo": "https://www.google.com/s2/favicons?domain=wallet.gov.gr&sz=128",
-      "releaseDate": "2022-01-01"
+      "releaseDate": "2022-01-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/38/c1/2e/38c12e45-87cf-d519-79d2-a0ec433dbe5c/0fc0e523-56c6-4a46-8069-788082592a14_iPhone_8__U2013_1.png/392x696bb.png"
+        ]
+      }
     },
     {
       "id": "national-eudi-wallet-greece",

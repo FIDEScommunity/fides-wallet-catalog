@@ -66,7 +66,12 @@
         "android": "https://play.google.com/store/apps/details?id=droidwallet.hovi.id&hl=en"
       },
       "status": "production",
-      "releaseDate": "2024-10-01"
+      "releaseDate": "2024-10-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/cf/9b/5ccf9bb4-dd37-860d-8488-b5420c50b712/01.png/320x480bb.jpg"
+        ]
+      }
     },
     {
       "id": "hovi-business-wallet",

@@ -17,7 +17,12 @@
         "android": "https://play.google.com/store/apps/details?id=et.fayda.nidfaydaApp&hl=en",
         "iOS": "https://apps.apple.com/nl/app/fayda-id/id6740314990"
       },
-      "documentation": "https://id.gov.et/"
+      "documentation": "https://id.gov.et/",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c6/3d/2e/c63d2e0f-538d-dd75-744e-528b56a45070/fayda-pass-biometrics-1242x2688.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-02-18T09:00:00Z",

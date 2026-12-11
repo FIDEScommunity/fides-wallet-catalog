@@ -24,7 +24,12 @@
         "android": "https://play.google.com/store/apps/details?id=id.gov.pt"
       },
       "logo": "https://www.google.com/s2/favicons?domain=eportugal.gov.pt&sz=128",
-      "releaseDate": "2019-01-01"
+      "releaseDate": "2019-01-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f7/64/36/f7643605-a4af-2e65-5427-6f64a7d7b2c9/image-20260326-182121.png/320x480bb.jpg"
+        ]
+      }
     },
     {
       "id": "carteira-digital-da-empresa",

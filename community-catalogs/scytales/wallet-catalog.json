@@ -27,7 +27,12 @@
         "android": "https://play.google.com/store/apps/details?id=com.scytales.wallet"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/43/3a/b8/433ab856-2d93-1393-feaa-39b70b1e41ea/iPhone_17_Pro_Max-01-Launch_framed.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-01-06T12:00:00Z",

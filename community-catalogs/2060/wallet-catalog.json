@@ -17,7 +17,12 @@
         "iOS": "https://apps.apple.com/my/app/hologram-messaging/id6474701855",
         "android": "https://play.google.com/store/apps/details?id=io.twentysixty.mobileagent.m"
       },
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/88/0e/17/880e171f-829e-d2d2-47b7-7f3df772ab9a/3687df88-c95f-416c-add1-a0c1ffeec862_3._Verifiable_Credentials.png/392x696bb.png"
+        ]
+      }
     }
   ],
   "orgId": "org:2060"

@@ -20,7 +20,12 @@
         "iOS": "https://apps.apple.com/au/app/ixo-portal/id6444948058",
         "android": "https://play.google.com/store/apps/details?id=com.ixo.mobile"
       },
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ac/dc/cb/acdccb61-071d-809d-9491-cd2fdcdfbebc/6-9_01.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "orgId": "org:ixo"

@@ -17,7 +17,12 @@
         "iOS": "https://apps.apple.com/us/app/trustme-your-digital-identity/id1634176820",
         "android": "https://play.google.com/store/apps/details?id=org.a3bc.trustme"
       },
-      "releaseDate": "2022-06-01"
+      "releaseDate": "2022-06-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b9/bd/72/b9bd7227-d87e-128e-6fd1-90f6d0be8e33/slide2.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "orgId": "org:a3bc"

@@ -17,7 +17,12 @@
         "android": "https://play.google.com/store/apps/details?id=com.bhutanndi"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/94/93/63/94936392-7ad5-1862-52b7-7225222598dc/1290_x_2796_-_2.jpg/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "orgId": "org:buthan"

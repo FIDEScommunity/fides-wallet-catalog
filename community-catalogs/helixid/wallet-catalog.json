@@ -61,7 +61,12 @@
         "SIOPv2",
         "ISO 18013-5"
       ],
-      "releaseDate": "2020-01-01"
+      "releaseDate": "2020-01-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/12/b6/87/12b6871c-feca-034e-9caa-74db7ad1bd7e/51bad8ef-fe0f-4c31-9fee-4ab5d44e3837_02_EN_helix_id_Wallet.png/392x696bb.png"
+        ]
+      }
     }
   ],
   "orgId": "org:helixid"

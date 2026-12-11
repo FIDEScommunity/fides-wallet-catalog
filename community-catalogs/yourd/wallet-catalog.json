@@ -35,7 +35,12 @@
         "iOS": "https://apps.apple.com/app/id6745907268"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/38/1c/90/381c90b8-e9ef-49ff-f8ca-39fc7b071b1c/Frame_21.png/320x480bb.jpg"
+        ]
+      }
     },
     {
       "id": "yourd-business-wallet",

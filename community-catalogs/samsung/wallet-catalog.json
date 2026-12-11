@@ -15,7 +15,12 @@
       "appStoreLinks": {
         "android": "https://play.google.com/store/apps/details?id=com.samsung.android.spay"
       },
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://play-lh.googleusercontent.com/Z35C1S16bZ7QPf9Z2tslyymmaIxdNRWzr4CSCkTUHIkU60_YXsPDoyWcoJpcUvmiLsLCoHgERA8e1e2xqpNoqA=w1052-h592-rw"
+        ]
+      }
     }
   ],
   "orgId": "org:samsung"

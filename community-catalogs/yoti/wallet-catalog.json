@@ -17,7 +17,12 @@
         "iOS": "https://apps.apple.com/gb/app/yoti-your-digital-identity/id983980808",
         "android": "https://play.google.com/store/apps/details?id=com.yoti.mobile.android.live"
       },
-      "releaseDate": "2014-01-01"
+      "releaseDate": "2014-01-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fd/72/da/fd72da73-8eb1-a50b-cce2-3868ad935a24/Yoti_iOS_Global_6.9_U00281290x2796_U0029-01.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "orgId": "org:yoti"

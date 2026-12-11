@@ -19,7 +19,12 @@
         "iOS": "https://apps.apple.com/us/app/apple-wallet/id1160481993"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d1/fa/10/d1fa105a-6ff6-84c6-47ab-258e40094da9/pr_source.png/406x228bb.png"
+        ]
+      }
     }
   ],
   "lastUpdated": "2025-01-06T12:00:00Z",

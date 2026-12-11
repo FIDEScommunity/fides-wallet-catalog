@@ -28,7 +28,12 @@
         "android": "https://play.google.com/store/apps/details?id=com.azure.authenticator"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/82/df/6e/82df6e41-b39b-c03c-060f-eea73af5a0f2/iOS_AS_iPhone_5.5_Hero_1.png/392x696bb.png"
+        ]
+      }
     }
   ],
   "lastUpdated": "2025-01-06T12:00:00Z",

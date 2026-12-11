@@ -17,7 +17,12 @@
         "android": "https://play.google.com/store/apps/details?id=cz.gov.edoklady"
       },
       "logo": "https://www.google.com/s2/favicons?domain=edoklady.cz&sz=128",
-      "releaseDate": "2022-01-01"
+      "releaseDate": "2022-01-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4a/f8/35/4af835b3-1fef-7b71-1da9-aa03078c0d7e/996ea163-4f61-4166-939e-f4468d7dc443_App_Preview_C3.jpg/392x696bb.jpg"
+        ]
+      }
     }
   ],
   "orgId": "org:czechia"
