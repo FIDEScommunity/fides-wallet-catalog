@@ -4,8 +4,8 @@
   "wallets": [
     {
       "id": "roeudiw",
-      "name": "RoEUDIW",
-      "description": "Romania's national European Digital Identity Wallet (RoEUDIW), led by the Authority for the Digitalization of Romania (ADR) with implementation involving MEDAT, MAI, and STS. Romania has formally adopted Germany's open-source EUDI Wallet solution. The official roadmap schedules a RO Wallet test version, an interoperability test bed and a sandbox for 31 October 2026, a restricted beta for 22 December 2026, and the official v1 launch for 14 January 2027. These dates are planned milestones; the public test environment is not open yet. QTSP partners include certSIGN and Trans Sped.",
+      "name": "RO Wallet",
+      "description": "Romania's national European Digital Identity Wallet, led by the Ministry of Internal Affairs as Wallet provider and PID provider. Romania has formally adopted Germany's open-source EUDI Wallet solution. A closed beta testing is scheduled for 22 December 2026, and the official launch of the first version for 14 January 2027. These dates are planned milestones. \nSandbox is available at: https://rowallet.gov.ro/ecosistem/sandbox",
       "type": "personal",
       "status": "development",
       "website": "https://rowallet.gov.ro/",
@@ -22,7 +22,13 @@
         "images": [
           "https://rowallet.gov.ro/images/homepage/hero.webp"
         ]
-      }
+      },
+      "pricing": "Free for citizens",
+      "capabilities": [
+        "holder"
+      ],
+      "catalogTier": "Community"
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-11T10:42:33+00:00"
 }

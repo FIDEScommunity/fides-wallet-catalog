@@ -84,6 +84,9 @@
       "media": {
         "videos": [
           "https://s3.eu-west-1.amazonaws.com/gataca.io/assets/videos/Gataca+-+Demo+Video+Onboarding+.mp4"
+        ],
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b9/71/fb/b971fb7e-ec58-89b3-a64b-270e991cdd90/04_Screenshots_1242x2208.png/392x696bb.png"
         ]
       },
       "pricing": "Free for users",
@@ -114,5 +117,5 @@
       "catalogTier": "Community"
     }
   ],
-  "lastUpdated": "2026-12-09T15:36:42+00:00"
+  "lastUpdated": "2026-12-11T06:36:00+00:00"
 }
