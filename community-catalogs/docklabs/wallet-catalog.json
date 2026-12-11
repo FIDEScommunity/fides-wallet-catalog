@@ -32,7 +32,12 @@
       "appStoreLinks": {
         "iOS": "https://apps.apple.com/nl/app/truvera-wallet/id6739359697"
       },
-      "documentation": "https://docs.truvera.io/"
+      "documentation": "https://docs.truvera.io/",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/32/c9/a0/32c9a020-0a42-fbbf-d5e2-f5baaf08c07a/IMG_2BE59143B492-1.jpeg/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-01-10T12:00:00Z",

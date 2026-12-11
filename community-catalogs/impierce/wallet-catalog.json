@@ -34,7 +34,12 @@
         "iOS": "https://apps.apple.com/app/unime-identity-wallet/id6451394321",
         "android": "https://play.google.com/store/apps/details?id=com.impierce.identity_wallet"
       },
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/b0/22/1db022ab-e9bb-102b-6f60-ea72910749c2/Frame_3.png/320x480bb.jpg"
+        ]
+      }
     },
     {
       "id": "impierce-unitrust",

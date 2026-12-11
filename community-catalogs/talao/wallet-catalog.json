@@ -44,7 +44,12 @@
       ],
       "openSource": true,
       "repository": "https://github.com/TalaoDAO/AltMe",
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/80/7b/59/807b59d4-60e5-65a7-955d-0efa738ba959/0e1d580b-a4c4-4802-9b00-ff91553fe89e_Screen_2.png/392x696bb.png"
+        ]
+      }
     },
     {
       "id": "talao-wallet",
@@ -89,7 +94,12 @@
         "Multi-language support"
       ],
       "repository": "https://github.com/TalaoDAO/AltMe/tree/TALAO",
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/30/ad/90/30ad90c5-9b8c-0e9b-dbd1-25668e142e30/86564584-f85c-4ac9-b81b-689675683b79_Screen_3.jpg/392x696bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-03-26T12:00:00Z",

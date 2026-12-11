@@ -33,7 +33,12 @@
         "android": "https://play.google.com/store/apps/details?id=com.toppansecurity.superapp"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dd/0a/24/dd0a24e1-465d-8401-33f0-47d3fa00adb3/Apple_iPhone_14_Plus_Screenshot_2.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2025-01-06T12:00:00Z",

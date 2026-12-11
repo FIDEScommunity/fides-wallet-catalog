@@ -16,7 +16,12 @@
         "iOS": "https://apps.apple.com/pk/app/meeco-wallet/id1570355469"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/a5/3f/7b/a53f7b92-095e-8103-1efc-c8d4aa14a0de/3765b7ab-3567-4066-833f-24a6fa130c4a_01.png/392x696bb.png"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-01-06T12:00:00Z",

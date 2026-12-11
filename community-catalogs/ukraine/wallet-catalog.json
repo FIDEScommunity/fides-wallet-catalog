@@ -17,7 +17,12 @@
         "android": "https://play.google.com/store/apps/details?id=ua.gov.diia.app"
       },
       "logo": "https://www.google.com/s2/favicons?domain=diia.gov.ua&sz=128",
-      "releaseDate": "2020-01-01"
+      "releaseDate": "2020-01-01",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/53/97/13/5397137d-23a7-fd26-927d-f41937f37129/33887315-75d7-4251-82e9-6bee50699a71_5.5_--_2.jpg/392x696bb.jpg"
+        ]
+      }
     }
   ],
   "orgId": "org:ukraine"

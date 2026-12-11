@@ -17,7 +17,12 @@
         "iOS": "https://apps.apple.com/au/app/neoke/id6462846673",
         "android": "https://play.google.com/store/apps/details?id=neoke.cloud.wallet"
       },
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1f/ad/48/1fad4878-83a3-d774-5fe9-ef28a11ea57c/b9b154fd-233b-42b0-9bfe-08d7ed1ab6e3__U005b5.5_U005d_Screenshot_1.png/392x696bb.png"
+        ]
+      }
     }
   ],
   "orgId": "org:neoke"

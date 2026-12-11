@@ -27,7 +27,9 @@
       },
       "website": "https://id.siros.org/",
       "appStoreLinks": {
-        "web": "https://id.siros.org/"
+        "web": "https://id.siros.org/",
+        "iOS": "https://apps.apple.com/app/siros-id-digital-wallet/id6759721557",
+        "android": "https://play.google.com/store/apps/details?id=org.siros.id"
       },
       "openSource": true,
       "repository": "https://github.com/sirosfoundation/wallet-frontend",
@@ -37,7 +39,12 @@
       "capabilities": [
         "holder"
       ],
-      "catalogTier": "Community"
+      "catalogTier": "Community",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8d/0c/a6/8d0ca6de-3ed2-8e73-c3d6-ef34bd5f3fe4/0_APP_IPHONE_65_0.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-08-26T13:47:29+00:00"

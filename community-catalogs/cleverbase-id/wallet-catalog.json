@@ -29,7 +29,12 @@
         "iOS": "https://apps.apple.com/app/cleverbase/id6443842104",
         "android": "https://play.google.com/store/apps/details?id=nl.vidua.wallet"
       },
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9d/4d/7f/9d4d7f57-1772-8e33-59ad-cc9430a1a5b5/ip_1320x2868_EN_1.png/320x480bb.jpg"
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-12-04T17:00:00Z"

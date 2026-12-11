@@ -23,7 +23,12 @@
       "standards": [
         "ISO/IEC 18013-5"
       ],
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/b9/41/71/b94171fa-995b-850c-88f3-8b35f788b9c5/bfad0492-8a9c-4a6b-ac8b-00253ae5e3a4_iPhone8plus_1.png/392x696bb.png"
+        ]
+      }
     }
   ],
   "orgId": "org:intercede"

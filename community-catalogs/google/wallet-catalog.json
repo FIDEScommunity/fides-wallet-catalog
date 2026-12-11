@@ -19,7 +19,12 @@
         "android": "https://play.google.com/store/apps/details?id=com.google.android.apps.walletnfcrel"
       },
       "openSource": false,
-      "status": "production"
+      "status": "production",
+      "media": {
+        "images": [
+          "https://play-lh.googleusercontent.com/avZAJo9VrazHCJYFn8oNzX4gekKxrpOHVrl2gAtesnhNrF65PzWNMPgYf-I8UcPdX388R2QkycausorRFT6J=w1052-h592-rw"
+        ]
+      }
     }
   ],
   "lastUpdated": "2025-01-06T12:00:00Z",
