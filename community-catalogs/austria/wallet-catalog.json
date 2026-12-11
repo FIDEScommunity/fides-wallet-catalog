@@ -47,7 +47,13 @@
         "iOS": "https://apps.apple.com/de/app/eausweise/id1641458335",
         "android": "https://play.google.com/store/apps/details?id=at.gv.oe.awp.eausweise"
       },
-      "releaseDate": "2024-01-01"
+      "releaseDate": "2024-01-01",
+      "media": {
+        "images": [
+          "https://www.id-austria.gv.at/dam/jcr:781cd347-8a5b-4932-a7d8-4512b0351f71/eausweise_screens_identitaet.png",
+          "https://www.id-austria.gv.at/dam/jcr:22bf5706-986d-4f45-8c51-cfc56ce0a90c/eausweise_screens_studierendenausweis.png"
+        ]
+      }
     }
   ]
 }
