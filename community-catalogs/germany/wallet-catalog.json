@@ -41,7 +41,12 @@
       "interoperabilityProfiles": [
         "EUDI Wallet ARF"
       ],
-      "logo": "https://www.google.com/s2/favicons?domain=eudi-wallet.gov.de&sz=128"
+      "logo": "https://www.google.com/s2/favicons?domain=eudi-wallet.gov.de&sz=128",
+      "media": {
+        "images": [
+          "https://d-you.gov.de/studio/uploads/PID_issuance_ef3bc81068.png"
+        ]
+      }
     }
   ],
   "orgId": "org:germany"
