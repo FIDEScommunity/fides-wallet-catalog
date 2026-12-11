@@ -15,8 +15,17 @@
       "capabilities": [
         "holder"
       ],
-      "catalogTier": "Community"
+      "catalogTier": "Community",
+      "media": {
+        "images": [
+          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/41/3c/86/413c8657-1053-ed91-57e8-a95124c360db/image-1788352098437.jpg/320x480bb.jpg"
+        ]
+      },
+      "appStoreLinks": {
+        "iOS": "https://apps.apple.com/app/nzika-wallet/id6800632943",
+        "android": "https://play.google.com/store/apps/details?id=mw.gov.nrb.nzikawallet"
+      }
     }
   ],
-  "lastUpdated": "2026-11-11T14:15:38+00:00"
+  "lastUpdated": "2026-12-11T06:35:36+00:00"
 }
