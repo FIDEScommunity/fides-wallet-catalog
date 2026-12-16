@@ -36,7 +36,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/2060/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:12.672Z",
+      "fetchedAt": "2026-12-16T16:29:06.236Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-13T19:28:00.000Z",
       "source": "github"
@@ -84,7 +84,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/CA/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:12.787Z",
+      "fetchedAt": "2026-12-16T16:29:06.325Z",
       "updatedAt": "2026-02-18T00:00:00.000Z",
       "firstSeenAt": "2026-02-18T00:00:00.000Z",
       "source": "github"
@@ -120,7 +120,7 @@
         "country": "FR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/a3bc/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:12.919Z",
+      "fetchedAt": "2026-12-16T16:29:06.436Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2022-06-01T00:00:00.000Z",
       "source": "github"
@@ -145,14 +145,14 @@
         "country": "AL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/albania/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.035Z",
+      "fetchedAt": "2026-12-16T16:29:06.527Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T16:03:07.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Albania",
         "isoAlpha2": "AL",
         "trackerPageSlug": "albania",
@@ -291,7 +291,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/aloaha-limited/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.172Z",
+      "fetchedAt": "2026-12-16T16:29:06.628Z",
       "updatedAt": "2026-12-12T14:32:13.000Z",
       "firstSeenAt": "2026-12-04T19:00:07.000Z",
       "source": "github"
@@ -382,7 +382,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/animo/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.286Z",
+      "fetchedAt": "2026-12-16T16:29:06.726Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2023-06-01T00:00:00.000Z",
       "source": "github"
@@ -421,7 +421,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/apple/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.397Z",
+      "fetchedAt": "2026-12-16T16:29:06.812Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -489,14 +489,14 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/austria/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.505Z",
+      "fetchedAt": "2026-12-16T16:29:06.911Z",
       "updatedAt": "2026-12-11T05:39:27.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Austria",
         "isoAlpha2": "AT",
         "trackerPageSlug": "austria",
@@ -629,7 +629,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/authbound/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.627Z",
+      "fetchedAt": "2026-12-16T16:29:07.009Z",
       "updatedAt": "2026-02-17T12:00:00.000Z",
       "firstSeenAt": "2026-02-17T12:00:00.000Z",
       "source": "github"
@@ -679,7 +679,7 @@
         "country": "IN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ayanworks/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.747Z",
+      "fetchedAt": "2026-12-16T16:29:07.087Z",
       "updatedAt": "2026-12-10T14:42:00.696Z",
       "firstSeenAt": "2026-01-19T00:00:00.000Z",
       "source": "github"
@@ -718,7 +718,7 @@
         "country": "CA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/bcgov/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.866Z",
+      "fetchedAt": "2026-12-16T16:29:07.177Z",
       "updatedAt": "2026-12-10T14:44:49.846Z",
       "firstSeenAt": "2026-01-12T00:00:00.000Z",
       "source": "github"
@@ -749,14 +749,14 @@
         "country": "BE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/belgium/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:13.977Z",
+      "fetchedAt": "2026-12-16T16:29:07.255Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2025-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Belgium",
         "isoAlpha2": "BE",
         "trackerPageSlug": "belgium",
@@ -838,14 +838,14 @@
         "country": "BA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/bosnia-herzegovina/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.085Z",
+      "fetchedAt": "2026-12-16T16:29:07.338Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Bosnia and Herzegovina",
         "isoAlpha2": "BA",
         "trackerPageSlug": "bosnia-and-herzegovina",
@@ -904,14 +904,14 @@
         "country": "BG"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/bulgaria/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.199Z",
+      "fetchedAt": "2026-12-16T16:29:07.415Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Bulgaria",
         "isoAlpha2": "BG",
         "trackerPageSlug": "bulgaria",
@@ -1022,7 +1022,7 @@
         "country": "BT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/buthan/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.318Z",
+      "fetchedAt": "2026-12-16T16:29:07.501Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-13T19:56:51.000Z",
       "source": "github"
@@ -1070,7 +1070,7 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/cleverbase-id/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.448Z",
+      "fetchedAt": "2026-12-16T16:29:07.584Z",
       "updatedAt": "2026-12-04T17:00:00.000Z",
       "firstSeenAt": "2026-12-04T17:00:00.000Z",
       "source": "github"
@@ -1169,7 +1169,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/credenco/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.550Z",
+      "fetchedAt": "2026-12-16T16:29:07.667Z",
       "updatedAt": "2026-09-09T07:30:18.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -1258,7 +1258,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/credenco/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.550Z",
+      "fetchedAt": "2026-12-16T16:29:07.667Z",
       "updatedAt": "2026-09-09T07:30:18.000Z",
       "firstSeenAt": "2026-07-12T15:44:53.685Z",
       "source": "github"
@@ -1298,14 +1298,14 @@
         "country": "HR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/croatia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.659Z",
+      "fetchedAt": "2026-12-16T16:29:07.741Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Croatia",
         "isoAlpha2": "HR",
         "trackerPageSlug": "croatia",
@@ -1389,14 +1389,14 @@
         "country": "CY"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/cyprus/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.771Z",
+      "fetchedAt": "2026-12-16T16:29:07.819Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Cyprus",
         "isoAlpha2": "CY",
         "trackerPageSlug": "cyprus",
@@ -1466,14 +1466,14 @@
         "country": "CZ"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/czechia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:14.879Z",
+      "fetchedAt": "2026-12-16T16:29:07.894Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2022-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Czechia",
         "isoAlpha2": "CZ",
         "trackerPageSlug": "czechia",
@@ -1574,7 +1574,7 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/datakeeper/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.015Z",
+      "fetchedAt": "2026-12-16T16:29:07.979Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-12T19:50:41.000Z",
       "source": "github"
@@ -1626,7 +1626,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/digidentity/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.124Z",
+      "fetchedAt": "2026-12-16T16:29:08.076Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -1682,14 +1682,14 @@
         "country": "DK"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/digitaliseringsstyrelsen/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.239Z",
+      "fetchedAt": "2026-12-16T16:29:08.149Z",
       "updatedAt": "2026-06-05T00:00:00.000Z",
       "firstSeenAt": "2026-06-03T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Denmark",
         "isoAlpha2": "DK",
         "trackerPageSlug": "denmark",
@@ -1807,7 +1807,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/digiyatra/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.345Z",
+      "fetchedAt": "2026-12-16T16:29:08.257Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-04-22T13:33:59.000Z",
       "source": "github"
@@ -1859,7 +1859,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/docklabs/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.456Z",
+      "fetchedAt": "2026-12-16T16:29:08.347Z",
       "updatedAt": "2026-01-10T12:00:00.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -1889,14 +1889,14 @@
         "country": "EE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/estonia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.558Z",
+      "fetchedAt": "2026-12-16T16:29:08.434Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T15:59:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Estonia",
         "isoAlpha2": "EE",
         "trackerPageSlug": "estonia",
@@ -1994,7 +1994,7 @@
         "country": "ET"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ethiopia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.678Z",
+      "fetchedAt": "2026-12-16T16:29:08.532Z",
       "updatedAt": "2026-02-18T09:00:00.000Z",
       "firstSeenAt": "2026-02-18T09:00:00.000Z",
       "source": "github"
@@ -2034,7 +2034,7 @@
         "country": "EU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eu/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.795Z",
+      "fetchedAt": "2026-12-16T16:29:08.609Z",
       "updatedAt": "2026-12-10T14:19:37.000Z",
       "firstSeenAt": "2026-01-13T19:41:01.000Z",
       "source": "github"
@@ -2072,7 +2072,7 @@
         "country": "EU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eu/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.795Z",
+      "fetchedAt": "2026-12-16T16:29:08.609Z",
       "updatedAt": "2026-12-10T14:19:37.000Z",
       "firstSeenAt": "2026-01-13T19:41:01.000Z",
       "source": "github"
@@ -2117,7 +2117,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/eudi-dev/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:15.908Z",
+      "fetchedAt": "2026-12-16T16:29:08.704Z",
       "updatedAt": "2026-10-25T10:22:04.000Z",
       "firstSeenAt": "2026-10-25T10:22:04.000Z",
       "source": "github"
@@ -2149,14 +2149,14 @@
         "country": "FI"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/finland/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.022Z",
+      "fetchedAt": "2026-12-16T16:29:08.786Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Finland",
         "isoAlpha2": "FI",
         "trackerPageSlug": "finland",
@@ -2235,7 +2235,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/forkbomb/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.131Z",
+      "fetchedAt": "2026-12-16T16:29:08.871Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -2326,14 +2326,14 @@
         "country": "FR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/france/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.258Z",
+      "fetchedAt": "2026-12-16T16:29:08.948Z",
       "updatedAt": "2026-12-11T05:35:04.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "France",
         "isoAlpha2": "FR",
         "trackerPageSlug": "france",
@@ -2501,16 +2501,16 @@
       "orgId": "org:gataca",
       "provider": {
         "orgId": "org:gataca",
-        "name": "Gataca Labs",
+        "name": "Gataca",
         "website": "https://gataca.io",
         "logo": "https://www.google.com/s2/favicons?domain=gataca.io&sz=128",
         "country": "ES",
         "contact": {
-          "email": "samuel@gataca.io"
+          "email": "irene@gataca.io"
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/gataca/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.370Z",
+      "fetchedAt": "2026-12-16T16:29:09.031Z",
       "updatedAt": "2026-12-11T06:36:00.000Z",
       "firstSeenAt": "2026-01-15T12:00:00.000Z",
       "source": "github"
@@ -2541,14 +2541,14 @@
         "country": "GE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/georgia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.505Z",
+      "fetchedAt": "2026-12-16T16:29:09.122Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Georgia",
         "isoAlpha2": "GE",
         "trackerPageSlug": "georgia",
@@ -2624,14 +2624,14 @@
         "country": "DE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/germany/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.618Z",
+      "fetchedAt": "2026-12-16T16:29:09.208Z",
       "updatedAt": "2026-12-11T05:39:21.000Z",
       "firstSeenAt": "2026-01-11T10:29:32.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Germany",
         "isoAlpha2": "DE",
         "trackerPageSlug": "germany",
@@ -2767,7 +2767,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/google/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.730Z",
+      "fetchedAt": "2026-12-16T16:29:09.320Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -2805,7 +2805,7 @@
         "country": "GR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/greece/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.837Z",
+      "fetchedAt": "2026-12-16T16:29:09.393Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2022-01-01T00:00:00.000Z",
       "source": "github"
@@ -2836,14 +2836,14 @@
         "country": "GR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/greece/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.837Z",
+      "fetchedAt": "2026-12-16T16:29:09.393Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Greece",
         "isoAlpha2": "GR",
         "trackerPageSlug": "greece",
@@ -2979,7 +2979,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/helixid/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:16.952Z",
+      "fetchedAt": "2026-12-16T16:29:09.492Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2020-01-01T00:00:00.000Z",
       "source": "github"
@@ -3015,7 +3015,7 @@
         "country": "HN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/honduras/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.057Z",
+      "fetchedAt": "2026-12-16T16:29:09.592Z",
       "updatedAt": "2026-02-18T10:15:00.000Z",
       "firstSeenAt": "2026-02-18T10:15:00.000Z",
       "source": "github"
@@ -3105,7 +3105,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/hovi/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.171Z",
+      "fetchedAt": "2026-12-16T16:29:09.685Z",
       "updatedAt": "2026-03-31T12:00:00.000Z",
       "firstSeenAt": "2024-10-01T00:00:00.000Z",
       "source": "github"
@@ -3191,7 +3191,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/hovi/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.171Z",
+      "fetchedAt": "2026-12-16T16:29:09.685Z",
       "updatedAt": "2026-03-31T12:00:00.000Z",
       "firstSeenAt": "2024-10-01T00:00:00.000Z",
       "source": "github"
@@ -3231,14 +3231,14 @@
         "country": "HU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/hungary/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.275Z",
+      "fetchedAt": "2026-12-16T16:29:09.762Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Hungary",
         "isoAlpha2": "HU",
         "trackerPageSlug": "hungary",
@@ -3299,14 +3299,14 @@
         "country": "IS"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/iceland/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.394Z",
+      "fetchedAt": "2026-12-16T16:29:09.854Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2027-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Iceland",
         "isoAlpha2": "IS",
         "trackerPageSlug": "iceland",
@@ -3412,7 +3412,7 @@
         "country": "FR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/idakto/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.503Z",
+      "fetchedAt": "2026-12-16T16:29:09.932Z",
       "updatedAt": "2026-11-13T13:50:30.000Z",
       "firstSeenAt": "2026-11-13T12:36:37.000Z",
       "source": "github"
@@ -3518,7 +3518,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/igrant/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.615Z",
+      "fetchedAt": "2026-12-16T16:29:10.012Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2021-06-01T00:00:00.000Z",
       "source": "github"
@@ -3616,7 +3616,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/igrant/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.615Z",
+      "fetchedAt": "2026-12-16T16:29:10.012Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -3671,7 +3671,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/impierce/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.723Z",
+      "fetchedAt": "2026-12-16T16:29:10.085Z",
       "updatedAt": "2026-02-16T12:00:00.000Z",
       "firstSeenAt": "2026-02-16T12:00:00.000Z",
       "source": "github"
@@ -3723,7 +3723,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/impierce/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.723Z",
+      "fetchedAt": "2026-12-16T16:29:10.085Z",
       "updatedAt": "2026-02-16T12:00:00.000Z",
       "firstSeenAt": "2026-02-16T12:00:00.000Z",
       "source": "github"
@@ -3763,7 +3763,7 @@
         "country": "IN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/india/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.836Z",
+      "fetchedAt": "2026-12-16T16:29:10.154Z",
       "updatedAt": "2026-02-18T08:15:00.000Z",
       "firstSeenAt": "2026-02-18T08:15:00.000Z",
       "source": "github"
@@ -3805,7 +3805,7 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/inetum/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:17.949Z",
+      "fetchedAt": "2026-12-16T16:29:10.226Z",
       "updatedAt": "2026-03-05T12:00:00.000Z",
       "firstSeenAt": "2026-03-05T12:00:00.000Z",
       "source": "github"
@@ -3848,7 +3848,7 @@
         "country": "GB"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/intercede/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.072Z",
+      "fetchedAt": "2026-12-16T16:29:10.319Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-19T11:32:53.000Z",
       "source": "github"
@@ -3880,14 +3880,14 @@
         "country": "IE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ireland/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.201Z",
+      "fetchedAt": "2026-12-16T16:29:10.398Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2026-01-12T15:28:59.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Ireland",
         "isoAlpha2": "IE",
         "trackerPageSlug": "ireland",
@@ -3983,14 +3983,14 @@
         "country": "IT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/italy/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.312Z",
+      "fetchedAt": "2026-12-16T16:29:10.502Z",
       "updatedAt": "2026-12-11T06:35:56.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Italy",
         "isoAlpha2": "IT",
         "trackerPageSlug": "italy",
@@ -4116,7 +4116,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ixo/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.409Z",
+      "fetchedAt": "2026-12-16T16:29:10.582Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-13T19:07:51.000Z",
       "source": "github"
@@ -4202,7 +4202,7 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/izertis/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.525Z",
+      "fetchedAt": "2026-12-16T16:29:10.680Z",
       "updatedAt": "2026-05-18T12:00:00.000Z",
       "firstSeenAt": "2026-03-16T12:00:00.000Z",
       "source": "github"
@@ -4282,7 +4282,7 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/izertis/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.525Z",
+      "fetchedAt": "2026-12-16T16:29:10.680Z",
       "updatedAt": "2026-05-18T12:00:00.000Z",
       "firstSeenAt": "2026-03-16T12:00:00.000Z",
       "source": "github"
@@ -4337,7 +4337,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/k4security/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.636Z",
+      "fetchedAt": "2026-12-16T16:29:10.776Z",
       "updatedAt": "2026-03-03T00:00:00.000Z",
       "firstSeenAt": "2026-03-03T00:00:00.000Z",
       "source": "github"
@@ -4367,14 +4367,14 @@
         "country": "LV"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/latvia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.742Z",
+      "fetchedAt": "2026-12-16T16:29:10.848Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T16:00:02.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Latvia",
         "isoAlpha2": "LV",
         "trackerPageSlug": "latvia",
@@ -4455,14 +4455,14 @@
         "country": "LI"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/liechtenstein/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.857Z",
+      "fetchedAt": "2026-12-16T16:29:10.918Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Liechtenstein",
         "isoAlpha2": "LI",
         "trackerPageSlug": "liechtenstein",
@@ -4579,7 +4579,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/lissi/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:18.964Z",
+      "fetchedAt": "2026-12-16T16:29:11.007Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2021-01-15T00:00:00.000Z",
       "source": "github"
@@ -4610,14 +4610,14 @@
         "country": "LT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/lithuania/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.066Z",
+      "fetchedAt": "2026-12-16T16:29:11.099Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Lithuania",
         "isoAlpha2": "LT",
         "trackerPageSlug": "lithuania",
@@ -4687,14 +4687,14 @@
         "country": "LU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/luxembourg/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.176Z",
+      "fetchedAt": "2026-12-16T16:29:11.169Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Luxembourg",
         "isoAlpha2": "LU",
         "trackerPageSlug": "luxembourg",
@@ -4760,14 +4760,14 @@
         "country": "MT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/malta/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.299Z",
+      "fetchedAt": "2026-12-16T16:29:11.261Z",
       "updatedAt": "2026-07-08T19:38:11.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Malta",
         "isoAlpha2": "MT",
         "trackerPageSlug": "malta",
@@ -4849,7 +4849,7 @@
         "country": "NZ"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mattr/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.415Z",
+      "fetchedAt": "2026-12-16T16:29:11.336Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -4885,7 +4885,7 @@
         "country": "AU"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/meeco/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.557Z",
+      "fetchedAt": "2026-12-16T16:29:11.399Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -4933,7 +4933,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/microsoft/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.661Z",
+      "fetchedAt": "2026-12-16T16:29:11.483Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -5003,14 +5003,14 @@
         "country": "MD"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/moldova/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.791Z",
+      "fetchedAt": "2026-12-16T16:29:11.566Z",
       "updatedAt": "2026-03-23T00:00:00.000Z",
       "firstSeenAt": "2026-03-23T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Moldova",
         "isoAlpha2": "MD",
         "trackerPageSlug": "moldova",
@@ -5114,7 +5114,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mosip/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:19.893Z",
+      "fetchedAt": "2026-12-16T16:29:11.650Z",
       "updatedAt": "2026-02-18T07:45:00.000Z",
       "firstSeenAt": "2026-02-18T07:45:00.000Z",
       "source": "github"
@@ -5142,7 +5142,7 @@
         }
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/mycheck/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.017Z",
+      "fetchedAt": "2026-12-16T16:29:11.743Z",
       "updatedAt": "2026-12-15T19:31:56.000Z",
       "firstSeenAt": "2026-12-15T19:31:56.000Z",
       "source": "github"
@@ -5214,7 +5214,7 @@
         "country": "IT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/namirial/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.144Z",
+      "fetchedAt": "2026-12-16T16:29:11.817Z",
       "updatedAt": "2026-03-10T19:00:00.000Z",
       "firstSeenAt": "2026-03-10T19:00:00.000Z",
       "source": "github"
@@ -5250,7 +5250,7 @@
         "country": "MW"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/national-registration-bureau-malawi/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.254Z",
+      "fetchedAt": "2026-12-16T16:29:11.892Z",
       "updatedAt": "2026-12-11T06:35:36.000Z",
       "firstSeenAt": "2026-11-11T14:15:38.000Z",
       "source": "github"
@@ -5287,7 +5287,7 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/neoke/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.375Z",
+      "fetchedAt": "2026-12-16T16:29:11.970Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-13T19:11:36.000Z",
       "source": "github"
@@ -5358,14 +5358,14 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/netherlands/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.486Z",
+      "fetchedAt": "2026-12-16T16:29:12.044Z",
       "updatedAt": "2026-12-16T12:21:52.000Z",
       "firstSeenAt": "2026-01-13T16:28:39.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Netherlands",
         "isoAlpha2": "NL",
         "trackerPageSlug": "netherlands",
@@ -5458,7 +5458,7 @@
         "country": "CA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/northernblock/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.602Z",
+      "fetchedAt": "2026-12-16T16:29:12.110Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -5519,14 +5519,14 @@
         "country": "NO"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/norway/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.712Z",
+      "fetchedAt": "2026-12-16T16:29:12.197Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2027-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Norway",
         "isoAlpha2": "NO",
         "trackerPageSlug": "norway",
@@ -5606,7 +5606,7 @@
         "country": "SN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/oumou/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.813Z",
+      "fetchedAt": "2026-12-16T16:29:12.274Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-04-06T19:44:12.000Z",
       "source": "github"
@@ -5641,7 +5641,7 @@
         "country": "PG"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/png/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:20.918Z",
+      "fetchedAt": "2026-12-16T16:29:12.360Z",
       "updatedAt": "2026-02-18T12:00:00.000Z",
       "firstSeenAt": "2026-02-18T12:00:00.000Z",
       "source": "github"
@@ -5699,14 +5699,14 @@
         "country": "PL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/poland/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.026Z",
+      "fetchedAt": "2026-12-16T16:29:12.443Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2018-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Poland",
         "isoAlpha2": "PL",
         "trackerPageSlug": "poland",
@@ -5822,14 +5822,14 @@
         "country": "PT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/portugal/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.123Z",
+      "fetchedAt": "2026-12-16T16:29:12.514Z",
       "updatedAt": "2026-08-11T15:36:14.000Z",
       "firstSeenAt": "2019-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Portugal",
         "isoAlpha2": "PT",
         "trackerPageSlug": "portugal",
@@ -5895,7 +5895,7 @@
         "country": "PT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/portugal/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.123Z",
+      "fetchedAt": "2026-12-16T16:29:12.514Z",
       "updatedAt": "2026-08-11T15:36:14.000Z",
       "firstSeenAt": "2026-08-11T15:36:14.000Z",
       "source": "github"
@@ -5973,7 +5973,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/procivis/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.229Z",
+      "fetchedAt": "2026-12-16T16:29:12.590Z",
       "updatedAt": "2026-12-10T13:38:02.000Z",
       "firstSeenAt": "2026-02-04T12:00:00.000Z",
       "source": "github"
@@ -6047,7 +6047,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/procivis/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.229Z",
+      "fetchedAt": "2026-12-16T16:29:12.590Z",
       "updatedAt": "2026-12-10T13:38:02.000Z",
       "firstSeenAt": "2026-02-04T12:00:00.000Z",
       "source": "github"
@@ -6097,7 +6097,7 @@
         "country": "PE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/reniec/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.329Z",
+      "fetchedAt": "2026-12-16T16:29:12.690Z",
       "updatedAt": "2026-12-11T06:35:53.000Z",
       "firstSeenAt": "2026-11-23T14:04:53.000Z",
       "source": "github"
@@ -6136,14 +6136,14 @@
         "country": "RO"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/romania/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.457Z",
+      "fetchedAt": "2026-12-16T16:29:12.772Z",
       "updatedAt": "2026-12-11T10:42:33.000Z",
       "firstSeenAt": "2026-07-08T19:38:11.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Romania",
         "isoAlpha2": "RO",
         "trackerPageSlug": "romania",
@@ -6255,7 +6255,7 @@
         "country": "KR"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/samsung/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.584Z",
+      "fetchedAt": "2026-12-16T16:29:12.860Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2026-01-13T18:47:53.000Z",
       "source": "github"
@@ -6302,7 +6302,7 @@
         "country": "SE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/scytales/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.710Z",
+      "fetchedAt": "2026-12-16T16:29:12.938Z",
       "updatedAt": "2026-01-06T12:00:00.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -6357,7 +6357,7 @@
         "country": "SE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/siros-foundation/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.827Z",
+      "fetchedAt": "2026-12-16T16:29:13.017Z",
       "updatedAt": "2026-08-26T13:47:29.000Z",
       "firstSeenAt": "2026-08-26T13:47:29.000Z",
       "source": "github"
@@ -6387,14 +6387,14 @@
         "country": "SK"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/slovakia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:21.944Z",
+      "fetchedAt": "2026-12-16T16:29:13.101Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T15:31:16.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Slovakia",
         "isoAlpha2": "SK",
         "trackerPageSlug": "slovakia",
@@ -6467,14 +6467,14 @@
         "country": "SI"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/slovenia/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.071Z",
+      "fetchedAt": "2026-12-16T16:29:13.183Z",
       "updatedAt": "2026-07-02T04:41:11.000Z",
       "firstSeenAt": "2026-01-12T15:31:42.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Slovenia",
         "isoAlpha2": "SI",
         "trackerPageSlug": "slovenia",
@@ -6536,14 +6536,14 @@
         "country": "ES"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/spain/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.188Z",
+      "fetchedAt": "2026-12-16T16:29:13.256Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2024-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Spain",
         "isoAlpha2": "ES",
         "trackerPageSlug": "spain",
@@ -6709,7 +6709,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sphereon/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.297Z",
+      "fetchedAt": "2026-12-16T16:29:13.327Z",
       "updatedAt": "2026-12-11T06:36:05.000Z",
       "firstSeenAt": "2022-03-15T00:00:00.000Z",
       "source": "github"
@@ -6845,7 +6845,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sphereon/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.297Z",
+      "fetchedAt": "2026-12-16T16:29:13.327Z",
       "updatedAt": "2026-12-11T06:36:05.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -6981,7 +6981,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sphereon/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.297Z",
+      "fetchedAt": "2026-12-16T16:29:13.327Z",
       "updatedAt": "2026-12-11T06:36:05.000Z",
       "firstSeenAt": "2026-07-17T21:33:43.105Z",
       "source": "github"
@@ -7092,7 +7092,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/spherity/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.406Z",
+      "fetchedAt": "2026-12-16T16:29:13.403Z",
       "updatedAt": "2026-07-20T16:26:37.000Z",
       "firstSeenAt": "2026-01-06T12:00:00.000Z",
       "source": "github"
@@ -7149,7 +7149,7 @@
         "country": "US"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/spruce/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.506Z",
+      "fetchedAt": "2026-12-16T16:29:13.482Z",
       "updatedAt": "2026-01-10T12:00:00.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -7181,14 +7181,14 @@
         "country": "SE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/sweden/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.620Z",
+      "fetchedAt": "2026-12-16T16:29:13.564Z",
       "updatedAt": "2026-11-09T13:00:24.000Z",
       "firstSeenAt": "2026-01-12T16:02:03.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Sweden",
         "isoAlpha2": "SE",
         "trackerPageSlug": "sweden",
@@ -7336,7 +7336,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/swiyu/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.722Z",
+      "fetchedAt": "2026-12-16T16:29:13.639Z",
       "updatedAt": "2026-12-11T06:35:49.000Z",
       "firstSeenAt": "2026-01-10T12:00:00.000Z",
       "source": "github"
@@ -7400,7 +7400,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/talao/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.824Z",
+      "fetchedAt": "2026-12-16T16:29:13.746Z",
       "updatedAt": "2026-03-26T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -7464,7 +7464,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/talao/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.824Z",
+      "fetchedAt": "2026-12-16T16:29:13.746Z",
       "updatedAt": "2026-03-26T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -7533,7 +7533,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/tno/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.933Z",
+      "fetchedAt": "2026-12-16T16:29:13.834Z",
       "updatedAt": "2026-12-03T10:30:49.000Z",
       "firstSeenAt": "2026-12-03T10:30:49.000Z",
       "source": "github"
@@ -7575,7 +7575,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/tno/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:22.933Z",
+      "fetchedAt": "2026-12-16T16:29:13.834Z",
       "updatedAt": "2026-12-03T10:30:49.000Z",
       "firstSeenAt": "2025-06-06T00:00:00.000Z",
       "source": "github"
@@ -7628,7 +7628,7 @@
         "country": "JP"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/toppan/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:23.042Z",
+      "fetchedAt": "2026-12-16T16:29:13.911Z",
       "updatedAt": "2025-01-06T12:00:00.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -7695,7 +7695,7 @@
         "country": "CH"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ubique/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:23.149Z",
+      "fetchedAt": "2026-12-16T16:29:13.984Z",
       "updatedAt": "2026-08-21T15:32:48.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -7784,7 +7784,7 @@
         "country": "IN"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/uidai/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:23.272Z",
+      "fetchedAt": "2026-12-16T16:29:14.058Z",
       "updatedAt": "2026-12-11T06:35:42.000Z",
       "firstSeenAt": "2026-02-18T08:15:00.000Z",
       "source": "github"
@@ -7822,14 +7822,14 @@
         "country": "UA"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/ukraine/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:23.475Z",
+      "fetchedAt": "2026-12-16T16:29:14.135Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2020-01-01T00:00:00.000Z",
       "source": "github",
       "eudiTracker": {
         "source": "https://github.com/L3-iGrant/eudi-wallet-tracker",
         "sourceLastUpdated": "2026-12-11",
-        "fetchedAt": "2026-12-16T12:22:24.374Z",
+        "fetchedAt": "2026-12-16T16:29:14.841Z",
         "countryName": "Ukraine",
         "isoAlpha2": "UA",
         "trackerPageSlug": "ukraine",
@@ -7925,7 +7925,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/verana/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:23.704Z",
+      "fetchedAt": "2026-12-16T16:29:14.287Z",
       "updatedAt": "2026-08-06T15:45:01.000Z",
       "firstSeenAt": "2026-08-06T13:28:22.000Z",
       "source": "github"
@@ -7954,7 +7954,7 @@
         "country": "DE"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/verimi/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:23.805Z",
+      "fetchedAt": "2026-12-16T16:29:14.377Z",
       "updatedAt": "2026-09-21T17:27:57.000Z",
       "firstSeenAt": "2017-01-01T00:00:00.000Z",
       "source": "github"
@@ -8014,7 +8014,7 @@
         "country": "AT"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/waltid/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:23.914Z",
+      "fetchedAt": "2026-12-16T16:29:14.456Z",
       "updatedAt": "2026-11-09T00:00:00.000Z",
       "firstSeenAt": "2026-11-09T00:00:00.000Z",
       "source": "github"
@@ -8059,7 +8059,7 @@
         "country": "NL"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yivi/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:24.023Z",
+      "fetchedAt": "2026-12-16T16:29:14.538Z",
       "updatedAt": "2026-07-02T12:00:00.000Z",
       "firstSeenAt": "2026-07-02T12:00:00.000Z",
       "source": "github"
@@ -8096,7 +8096,7 @@
         "country": "GB"
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yoti/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:24.123Z",
+      "fetchedAt": "2026-12-16T16:29:14.613Z",
       "updatedAt": "2026-12-11T06:35:15.000Z",
       "firstSeenAt": "2014-01-01T00:00:00.000Z",
       "source": "github"
@@ -8151,7 +8151,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yourd/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:24.230Z",
+      "fetchedAt": "2026-12-16T16:29:14.684Z",
       "updatedAt": "2026-12-10T14:54:20.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -8202,7 +8202,7 @@
         "fidesManifestoSupporter": true
       },
       "catalogUrl": "https://github.com/FIDEScommunity/fides-wallet-catalog/blob/main/community-catalogs/yourd/wallet-catalog.json",
-      "fetchedAt": "2026-12-16T12:22:24.230Z",
+      "fetchedAt": "2026-12-16T16:29:14.684Z",
       "updatedAt": "2026-12-10T14:54:20.000Z",
       "firstSeenAt": "2025-01-06T12:00:00.000Z",
       "source": "github"
@@ -8451,12 +8451,12 @@
     },
     {
       "orgId": "org:gataca",
-      "name": "Gataca Labs",
+      "name": "Gataca",
       "website": "https://gataca.io",
       "logo": "https://www.google.com/s2/favicons?domain=gataca.io&sz=128",
       "country": "ES",
       "contact": {
-        "email": "samuel@gataca.io"
+        "email": "irene@gataca.io"
       }
     },
     {
@@ -8960,7 +8960,7 @@
       "fidesManifestoSupporter": true
     }
   ],
-  "lastUpdated": "2026-12-16T12:22:24.375Z",
+  "lastUpdated": "2026-12-16T16:29:14.842Z",
   "stats": {
     "totalWallets": 115,
     "totalProviders": 101,
