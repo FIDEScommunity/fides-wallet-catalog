@@ -105,6 +105,46 @@ function parseArgs(argv: string[]) {
   return { apply, wpUrl, secret };
 }
 
+const HTTP_URL = /^https?:\/\/\S+$/i;
+
+function containsNonAscii(value: string): boolean {
+  for (const char of value) {
+    if ((char.codePointAt(0) ?? 0) > 0x7f) return true;
+  }
+  return false;
+}
+
+/**
+ * JSON Schema `format: uri` is ASCII (RFC 3986). WordPress keeps Unicode in
+ * uploaded filenames, which fails catalog validation and stops the sync.
+ * Percent-encode those characters only. ASCII URLs stay byte-for-byte.
+ */
+export function encodeNonAsciiHttpUrl(value: string): string {
+  if (!HTTP_URL.test(value) || !containsNonAscii(value)) return value;
+  try {
+    return new URL(value).href;
+  } catch {
+    return value;
+  }
+}
+
+function encodeHttpUrls(value: unknown): void {
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      const item = value[i];
+      if (typeof item === 'string') value[i] = encodeNonAsciiHttpUrl(item);
+      else encodeHttpUrls(item);
+    }
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+  const record = value as Record<string, unknown>;
+  for (const [key, item] of Object.entries(record)) {
+    if (typeof item === 'string') record[key] = encodeNonAsciiHttpUrl(item);
+    else encodeHttpUrls(item);
+  }
+}
+
 function isSafeSlug(slug: string): boolean {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug);
 }
@@ -141,7 +181,9 @@ export function walletFromEntry(entry: WpExportEntry): WalletRecord | null {
   if (!wallet || typeof wallet !== 'object') return null;
   const id = String((wallet as WalletRecord).id || entry.itemId || '').trim();
   if (!id) return null;
-  return { ...(wallet as WalletRecord), id };
+  const record = { ...(wallet as WalletRecord), id };
+  encodeHttpUrls(record);
+  return record;
 }
 
 export function mergeWalletIntoCatalog(
