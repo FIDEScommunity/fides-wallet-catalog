@@ -1,0 +1,57 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:reeco",
+  "wallets": [
+    {
+      "id": "reeco-wallet",
+      "name": "Reeco Wallet",
+      "description": "Reeco Wallet is the business web wallet of the Reeco® Textile Digital Product Passport (DPP) platform, built for fashion brands and supply-chain operators to hold, issue, verify, and present cryptographically signed product and supply-chain credentials independently of internal brand ERP systems.\n\nIntegrated with the Reeco DPP Issuer (did:web:ia.reeco.eco), Reeco Wallet manages W3C Verifiable Credentials (VCDM 2.0 and SD-JWT VC) for textile supply-chain traceability from raw material (Tier 4) to finished garment (Tier 1), supporting quantity reconciliation, independent third-party certificate verification, and GS1 Digital Link QR codes for consumer and auditor verification.\n\nReeco participates in the Italian IT-Wallet Federation (IPZS pre-production Trust Anchor, https://ia.reeco.eco) with valid OpenID Federation Trust Marks as both Credential Issuer and Credential Verifier, and has completed EU DPP Registry 2.0.0 ACC end-to-end validation (ITEM_COMPLIANT registration with Unique Registration Identifier).",
+      "logo": "https://ia.reeco.eco/static/varie/Reeco%20Vuota.png",
+      "website": "https://reeco.eco",
+      "type": "organizational",
+      "openSource": false,
+      "license": "proprietary",
+      "vcFormat": [
+        "sd_jwt_vc",
+        "vcdm_2_0"
+      ],
+      "issuanceProtocols": [
+        "OpenID4VCI"
+      ],
+      "presentationProtocols": [
+        "OpenID4VP"
+      ],
+      "supportedIdentifiers": [
+        "did:web"
+      ],
+      "signingAlgorithms": [
+        "ES256",
+        "ES384"
+      ],
+      "interoperabilityProfiles": [
+        "EUDI Wallet ARF"
+      ],
+      "standards": [
+        "W3C VCDM 2.0",
+        "SD-JWT VC",
+        "OpenID4VCI",
+        "OpenID4VP",
+        "OpenID Federation",
+        "GS1 Digital Link",
+        "EUDI Wallet ARF",
+        "IT-Wallet"
+      ],
+      "features": [
+        "Digital Product Passport (DPP)",
+        "Textile Supply Chain Traceability",
+        "Quantity Reconciliation",
+        "Third-Party Certificate Verification",
+        "GS1 Digital Link QR",
+        "EU DPP Registry 2.0.0"
+      ],
+      "status": "production",
+      "catalogTier": "Community"
+    }
+  ],
+  "lastUpdated": "2026-12-19T16:04:04+00:00"
+}
