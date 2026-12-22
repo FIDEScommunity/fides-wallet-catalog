@@ -1,0 +1,246 @@
+/*
+ * Wallet pilot: only what is specific to wallets. The shared shell (overview, record page, cards, specification cards,
+ * Share, likes, Edit) is fides-community-tools-tiles/assets/cx-shell.css.
+ */
+
+/* Plain lists inside a specification row (features) */
+.fides-cx-plainlist { margin: 0; padding-left: 1.1em; }
+.fides-cx-plainlist li + li { margin-top: 2px; }
+
+/*
+ * EUDI landscape status (Paper · RoEUDIW): bordered panel, meta column left, tracker notes right.
+ * Status pill colours follow the iGrant landscape legend (closed pilot = warm amber).
+ */
+.fides-cx-wallet-detail .fides-cx-eudi {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--cx-line, #d6e0ed);
+  border-radius: 8px;
+}
+.fides-cx-wallet-detail .fides-cx-eudi .fides-cx-h2 { margin: 0 0 20px; }
+.fides-cx-wallet-detail .fides-cx-eudi__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: stretch;
+}
+@media (min-width: 900px) {
+  .fides-cx-wallet-detail .fides-cx-eudi__body {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+}
+.fides-cx-wallet-detail .fides-cx-eudi__meta {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 270px;
+  padding: 18px;
+  border-radius: 6px;
+  background: #f2f6fb;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__label {
+  color: #425873;
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+  font-weight: 400;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__value {
+  color: var(--cx-ink, #14233d);
+  font-size: 1rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__value a.fides-cx-eudi__org {
+  color: var(--cx-link, #075dcc) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__value a.fides-cx-eudi__org:hover {
+  text-decoration-thickness: 2px;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__badge--prod-notified,
+.fides-cx-wallet-detail .fides-cx-eudi__badge--prod-pending {
+  background: #e4f6ea;
+  color: #176b38;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__badge--public-pilot {
+  background: #e8f0fb;
+  color: #0b4f9c;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__badge--closed-pilot {
+  background: #f9ebdd;
+  color: #8a3c08;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__badge--planned,
+.fides-cx-wallet-detail .fides-cx-eudi__badge--unknown {
+  background: #e8edf4;
+  color: #425873;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__badge--no-plans {
+  background: #e6e9ef;
+  color: #5a6b82;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__source {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--cx-line, #d6e0ed);
+}
+.fides-cx-wallet-detail .fides-cx-eudi__updated {
+  margin: 0;
+  color: #425873;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__tracker {
+  color: #075dcc !important;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__tracker:hover { text-decoration-thickness: 2px; }
+.fides-cx-wallet-detail .fides-cx-eudi__notes {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #344258;
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__notes p { margin: 0; }
+
+/* Recognitions: group headings sit tight on their list */
+.fides-cx-recognitions { margin-bottom: 16px; }
+
+/* Specifications from 1024px: Product | Formats; Keys | (Standards + Pricing stacked to Keys height); eIDAS full width */
+@media (min-width: 1024px) {
+  .fides-cx-wallet-detail .fides-cx-specs {
+    align-items: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fides-cx-wallet-detail .fides-cx-spec-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    min-height: 100%;
+  }
+  .fides-cx-wallet-detail .fides-cx-spec-stack .fides-cx-spec--standards { flex: 1 1 auto; }
+  .fides-cx-wallet-detail .fides-cx-spec-stack .fides-cx-spec--pricing { flex: 0 0 auto; }
+  .fides-cx-wallet-detail .fides-cx-spec--eidas { grid-column: 1 / -1; }
+}
+.fides-cx-wallet-detail .fides-cx-spec-stack { display: grid; gap: 14px; }
+
+/* eIDAS: short abbreviations only, tight row so they stay on one line from tablet width up */
+.fides-cx-wallet-detail .fides-cx-checks--eidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--cx-line, #d6dde8);
+}
+.fides-cx-wallet-detail .fides-cx-checks--eidas li {
+  flex: 0 0 auto;
+  gap: 5px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (min-width: 900px) {
+  .fides-cx-wallet-detail .fides-cx-checks--eidas { flex-wrap: nowrap; gap: 4px 10px; }
+  .fides-cx-wallet-detail .fides-cx-checks--eidas li { font-size: 0.8125rem; }
+}
+
+/* Use-case relation thumbs are often landscape photos — fill the tile, letter fallback if broken. */
+.fides-cx-wallet-detail .fides-cx-wallet__logo--media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+}
+
+/* App Store / Google Play badges (classic modal look) — not FIDES primary/outline CTAs. */
+.fides-cx-wallet-detail .fides-cx-store-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 148px;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem 0.5rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-decoration: none !important;
+  color: #fff !important;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn--ios {
+  background: #000;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn--android {
+  background: #01875f;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn:hover {
+  filter: brightness(1.12);
+  color: #fff !important;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn:focus-visible {
+  outline: 2px solid var(--fides-ds-brand, #0a6ef3);
+  outline-offset: 2px;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn svg {
+  flex: 0 0 auto;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn > span:not(.fides-ds-visually-hidden) {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn small {
+  font-size: 0.625rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.fides-cx-wallet-detail .fides-cx-store-btn strong {
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+/* Keep full badge text on narrow viewports (do not collapse to icon-only like FIDES CTAs). */
+@media (max-width: 639.98px) {
+  .fides-cx-wallet-detail .fides-cx-hero__actions {
+    flex-wrap: wrap;
+  }
+  .fides-cx-wallet-detail .fides-cx-store-btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 148px);
+  }
+}

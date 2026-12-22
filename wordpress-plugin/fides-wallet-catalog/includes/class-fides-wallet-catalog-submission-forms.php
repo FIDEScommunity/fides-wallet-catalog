@@ -13,7 +13,7 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
 
     class Fides_Wallet_Catalog_Submission_Forms {
 
-        const VERSION = '2.9.8';
+        const VERSION = '2.10.0';
 
         /**
          * @param string $mode create|update.
@@ -34,7 +34,7 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
             'type'                  => 'Personal wallets are for individuals; business wallets serve business use cases.',
             'status'                => 'Deployment maturity of the wallet.',
             'description'           => 'Short description of the wallet and its purpose.',
-            'platforms'             => 'Where the wallet is available.',
+            'platforms'             => 'Where the wallet is available. For personal wallets, iOS / Android / Web are turned on automatically when you paste the matching store or web URL; you can still add other platforms.',
             'website'               => 'Official landing page where visitors can learn about the product, sign up, or download the wallet.',
             'logo'                  => 'Direct URL to a logo image (PNG, SVG, or JPG) shown on catalog cards and the wallet detail page.',
             'mediaVideos'           => 'Short product demos embedded on your public listing. Paste YouTube or Vimeo links — one per row (max 3).',
@@ -64,8 +64,10 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
             'standards'             => 'Standards or frameworks the wallet complies with (comma-separated), e.g. ARF 1.4 or eIDAS.',
             'features'              => 'Stand-out product capabilities not covered elsewhere (comma-separated), e.g. biometric unlock or offline presentation.',
             'capabilities'          => 'Roles this business wallet can perform: store credentials (holder), issue them (issuer), or verify them (verifier).',
-            'appStoreLinks'         => 'Links to download native apps or open the web wallet in a browser.',
-            'appStoreWeb'           => 'URL where users access this wallet in a browser — for personal or business web wallets. Use Website for your general product or marketing page.',
+            'appStoreLinks'         => 'Links to download native apps or open the web wallet in a browser. An Apple App Store URL can import description, logo and screenshots.',
+            'appStoreIos'           => 'Apple App Store URL (apps.apple.com/…/id…). When set, turns on the iOS platform and can import description, logo and screenshots.',
+            'appStoreAndroid'       => 'Google Play Store URL. Turns on the Android platform. There is no public Play API for third-party import — paste the link only.',
+            'appStoreWeb'           => 'URL where users access this wallet in a browser. Turns on the Web platform. Use Website for your general product or marketing page.',
             'contactEmail'          => 'Taken from your FIDES account; used for submission review only, not published as the wallet contact.',
         );
 
@@ -173,6 +175,15 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
             wp_enqueue_script('fides-wallet-form');
 
             $plugin_url = plugin_dir_url(dirname(__FILE__));
+            $personal_overview = class_exists('Fides_Wallet_Design')
+                ? Fides_Wallet_Design::overview_url('personal')
+                : home_url('/fides-design-pilot/personal-wallets/');
+            $business_overview = class_exists('Fides_Wallet_Design')
+                ? Fides_Wallet_Design::overview_url('organizational')
+                : home_url('/fides-design-pilot/business-wallets/');
+            $explorer_url      = class_exists('Fides_DS_Site_Shell')
+                ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
+                : home_url('/ecosystem-explorer/');
             $config = array_merge(
                 array(
                     'mode'                  => $mode === 'update' ? 'update' : 'create',
@@ -181,6 +192,22 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
                     'vocabularyUrl'         => 'https://raw.githubusercontent.com/FIDEScommunity/fides-interop-profiles/main/data/vocabulary.json',
                     'vocabularyFallbackUrl' => $plugin_url . 'assets/vocabulary.json',
                     'contactEmail'          => sanitize_email((string) $user->user_email),
+                    'explorerUrl'           => esc_url_raw($explorer_url),
+                    'personalOverviewUrl'   => esc_url_raw($personal_overview),
+                    'businessOverviewUrl'   => esc_url_raw($business_overview),
+                    'overviewUrl'           => esc_url_raw($personal_overview),
+                    'listingUrlBase'        => esc_url_raw(
+                        class_exists('Fides_DS_Site_Shell')
+                            ? trailingslashit(Fides_DS_Site_Shell::url('/wallet/'))
+                            : trailingslashit(home_url('/wallet/'))
+                    ),
+                    'backHref'              => esc_url_raw($personal_overview),
+                    'pageTitle'             => $mode === 'update'
+                        ? __('Update wallet', 'fides-wallet-catalog')
+                        : __('Add a wallet', 'fides-wallet-catalog'),
+                    'pageLead'              => $mode === 'update'
+                        ? __('Propose changes to an existing catalog listing. Every change is reviewed before publication.', 'fides-wallet-catalog')
+                        : __('Submit a new wallet for review before it appears in the catalog.', 'fides-wallet-catalog'),
                     'enums'             => class_exists('Fides_Wallet_Catalog_Submission_Adapter')
                         ? Fides_Wallet_Catalog_Submission_Adapter::form_enums()
                         : array(),
