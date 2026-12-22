@@ -402,7 +402,13 @@ final class Fides_Wallet_Detail_Page {
     private static function values_html(array $values, string $group): string {
         $out = array();
         foreach ($values as $value) {
-            $out[] = Fides_Wallet_Design::term_html($group, $value['raw'], $value['label']);
+            // Interop profile names link to the comparison when the Interop Profiles plugin knows them.
+            $linked = '';
+            if ($group === 'interopProfile' && function_exists('fides_interop_profile_value_html')) {
+                $match  = Fides_Wallet_Design::vocabulary_entry($group, $value['raw']);
+                $linked = fides_interop_profile_value_html($value['raw'], $value['label'], (string) ($match['key'] ?? ''), (array) ($match['entry'] ?? array()));
+            }
+            $out[] = $linked !== '' ? $linked : Fides_Wallet_Design::term_html($group, $value['raw'], $value['label']);
         }
         return implode(', ', $out);
     }
