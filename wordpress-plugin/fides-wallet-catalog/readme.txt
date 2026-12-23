@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.16.12
+Stable tag: 2.16.13
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,9 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.16.13 =
+* Wallet overviews, records and forms use the 1440px frame of the design instead of the theme content width.
 
 = 2.16.12 =
 * White content area between header and footer on wallet pages; the header area keeps the theme colour.

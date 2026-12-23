@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Wallet Catalog
  * Plugin URI: https://fides.community
  * Description: Displays the FIDES Wallet Catalog with search and filter functionality. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.0) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and a SoftwareApplication JSON-LD payload so wallet detail URLs become indexable by search engines.
- * Version: 2.16.12
+ * Version: 2.16.13
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CATALOG_VERSION', '2.16.12');
+define('FIDES_WALLET_CATALOG_VERSION', '2.16.13');
 define('FIDES_WALLET_CATALOG_PATH', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Bump this when share rewrite rules change so existing sites flush once. */
@@ -671,5 +671,8 @@ add_action('wp_head', static function (): void {
         . 'body.fides-wallet-view main#main{display:flow-root;background:var(--theme-palette-color-5,#fff)}'
         . 'body.fides-wallet-view main#main .entry-content>.wp-block-stackable-spacer:first-child{margin-top:0;margin-bottom:0;'
         . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
+        // The theme limits page content to its content width; the wallet views use the 1440px frame of the design.
+        . 'body.fides-wallet-view .entry-content>:is(.fides-ds.fides-cx,.fides-wallet-submission-root,.fides-wallet-form-intro)'
+        . '{max-width:none!important;margin-inline:0!important}'
         . "</style>\n";
 }, 100);

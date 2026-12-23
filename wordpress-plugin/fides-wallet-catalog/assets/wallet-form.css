@@ -1660,7 +1660,9 @@ span.fides-pro-plan-badge:hover {
 .fides-cxf .fides-media-col > .fides-media-rows { margin: 0; }
 
 /* Heading and introduction above the sign-in and "not available" cards. */
-.fides-wallet-form-intro { margin: 32px 0 20px; }
+.fides-wallet-form-intro { max-width: 1440px; margin: 0 auto; padding: 28px var(--fides-ds-space-6, 32px) 20px; }
+@media (min-width: 1100px) { .fides-wallet-form-intro { padding-inline: var(--fides-ds-space-7, 48px); } }
+@media (max-width: 1023.98px) { .fides-wallet-form-intro { padding-inline: 16px; } }
 .fides-wallet-form-intro h1 { margin: 0 0 8px; color: #14243D; font-size: 2.25rem; font-weight: 750; line-height: 2.625rem; letter-spacing: 0; }
 .fides-wallet-form-intro p { margin: 0; color: #51647C; font-size: 1rem; line-height: 1.5; }
 
