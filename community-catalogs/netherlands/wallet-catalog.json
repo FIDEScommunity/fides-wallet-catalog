@@ -4,13 +4,35 @@
     {
       "id": "national-eudi-wallet-netherlands",
       "name": "NL Wallet (Netherlands)",
-      "description": "Netherlands' public NL wallet EUDI implementation developed by Ministry of Interior and Kingdom Relations (BZK) aims to offer inclusive and dependable digital solution prioritizing user-friendliness, accessibility, privacy, and security by late 2026, with various sectors preparing to accept wallets by 2027. The Dutch government creates nationwide version maintaining user control over data where citizens decide what information to keep, when to use it, and whom to share it with, preventing sharing more details than needed for services, building on existing DigiD national eID and eHerkenning business authentication schemes with several public service providers already testing wallet functionality in real-world scenarios, positioning Netherlands among EU countries advancing toward voluntary adoption of European Digital Identity Wallet framework ahead of December 2026 mandatory availability deadline.",
+      "description": "Netherlands' public NL wallet EUDI implementation developed by Ministry of Interior and Kingdom Relations (BZK) aims to offer inclusive and dependable digital solution prioritizing user-friendliness, accessibility, privacy, and security by late 2026, with various sectors preparing to accept wallets by 2027. The Dutch government creates nationwide version maintaining user control over data where citizens decide what information to keep, when to use it, and whom to share it with, preventing sharing more details than needed for services, building on existing DigiD national eID and eHerkenning business authentication schemes with several public service providers already testing wallet functionality in real-world scenarios, positioning Netherlands among EU countries advancing toward voluntary adoption of European Digital Identity Wallet framework ahead of December 2026 mandatory availability deadline. A public demo can be installed on iOS through TestFlight and on Android through a Play Store testing track. The demo scenarios illustrate possible future uses, including signing in, receiving a driving licence and opening a bank account.",
       "type": "personal",
       "openSource": true,
       "repository": "https://github.com/MinBZK/nl-wallet",
       "status": "development",
       "website": "https://edi.pleio.nl/",
       "documentation": "https://minbzk.github.io/nl-wallet/",
+      "additionalDocumentation": [
+        {
+          "title": "NL Wallet public demo (English)",
+          "url": "https://edi.pleio.nl/page/view/1f612830-d590-43cb-ab38-543a79fc53cb/nl-wallet-public-demo-page"
+        },
+        {
+          "title": "NL Wallet public demo",
+          "url": "https://edi.pleio.nl/page/view/3783e3c0-260a-4ebd-95b6-379a6c3ac061/publieke-demo-nl-wallet"
+        },
+        {
+          "title": "NL Wallet demo scenarios",
+          "url": "https://pub.voorbeeldwallet.nl/75a7ed0d346d873f19685341bc3d4c3e/"
+        },
+        {
+          "title": "iOS TestFlight invite for the public demo",
+          "url": "https://testflight.apple.com/join/4UGr5Jvx"
+        },
+        {
+          "title": "Android Play Store testing track for the public demo",
+          "url": "https://play.google.com/apps/testing/nl.ictu.edi.wallet.pub"
+        }
+      ],
       "platforms": [
         "iOS",
         "Android"

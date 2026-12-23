@@ -1,0 +1,18 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "orgId": "org:mycheck",
+  "wallets": [
+    {
+      "id": "mycheck",
+      "name": "MyCheck",
+      "description": "Personal identity wallet in development by a coalition of Dutch organizations (ABN AMRO, Achmea, ASN Bank, Deloitte, KPN and Rabobank). It is intended for signing in, proving age, sharing selected personal data and signing agreements. The app is not available yet.",
+      "logo": "https://mycheck.id/apple-touch-icon.png",
+      "website": "https://mycheck.id/",
+      "type": "personal",
+      "capabilities": [
+        "holder"
+      ],
+      "status": "development"
+    }
+  ]
+}

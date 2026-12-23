@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-12-12T14:32:33.175Z",
+  "lastImportAt": "2026-12-20T06:45:32.666Z",
   "managedWallets": [
     {
       "slug": "aloaha-limited",
@@ -46,6 +46,10 @@
     {
       "slug": "procivis",
       "walletId": "procivis-one"
+    },
+    {
+      "slug": "reeco",
+      "walletId": "reeco-wallet"
     },
     {
       "slug": "reniec",
