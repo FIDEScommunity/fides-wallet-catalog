@@ -180,6 +180,10 @@ final class Fides_Wallet_Design {
     private static ?array $vocabulary = null;
     /** @var array<string, list<array<string, mixed>>>|null */
     private static ?array $use_cases = null;
+    /** True only after the use case source returned a readable catalog. */
+    private static bool $use_cases_available = false;
+    /** @var array<string, int>|null */
+    private static ?array $use_case_likes = null;
     private static string $scope = '';
 
     public static function bootstrap(): void {
@@ -198,6 +202,8 @@ final class Fides_Wallet_Design {
         self::$likes      = null;
         self::$vocabulary = null;
         self::$use_cases  = null;
+        self::$use_cases_available = false;
+        self::$use_case_likes = null;
         self::$scope      = '';
     }
 
@@ -713,10 +719,79 @@ final class Fides_Wallet_Design {
     /** Organization profile URL when the provider is in the loaded organization catalog, else ''. */
     public static function organization_url(array $wallet): string {
         $org_id = self::org_id($wallet);
-        if ($org_id === '' || ! class_exists('Fides_Organization_Design') || ! method_exists('Fides_Organization_Design', 'find') || Fides_Organization_Design::find($org_id) === null) {
+        if ($org_id === '' || self::organization_record($org_id) === null) {
             return '';
         }
-        return Fides_Organization_Design::detail_url($org_id);
+        return self::organization_detail_url($org_id);
+    }
+
+    /**
+     * Organization record from the pilot design class when that class is loaded, otherwise from the
+     * organization catalog source registered by the installed organization plugin. Null when the id is absent.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function organization_record(string $org_id): ?array {
+        if (class_exists('Fides_Organization_Design') && method_exists('Fides_Organization_Design', 'find')) {
+            $found = Fides_Organization_Design::find($org_id);
+            return is_array($found) ? $found : null;
+        }
+        foreach (self::loaded_catalog_items('organization') ?? array() as $item) {
+            if ((string) ($item['id'] ?? '') === $org_id) {
+                return $item;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Pilot detail URL when the organization design class is loaded, otherwise the existing share route
+     * /organization/{id}/ (org:credenco becomes /organization/org%3Acredenco/). Empty when the destination is not on this site.
+     */
+    private static function organization_detail_url(string $org_id): string {
+        if (! preg_match('/^org:[^\s\/]+$/', $org_id)) {
+            return '';
+        }
+        if (class_exists('Fides_Organization_Design') && method_exists('Fides_Organization_Design', 'detail_url')) {
+            return self::same_site_url((string) Fides_Organization_Design::detail_url($org_id));
+        }
+        $path = function_exists('fides_org_catalog_share_path') ? fides_org_catalog_share_path() : '/organization/';
+        return self::same_site_url(home_url(rtrim($path, '/') . '/' . rawurlencode($org_id) . '/'));
+    }
+
+    /** Absolute URL on this site, or '' when the destination is missing or points elsewhere. */
+    private static function same_site_url(string $url): string {
+        $url = trim($url);
+        if ($url === '' || ! preg_match('#^https?://#i', $url)) {
+            return '';
+        }
+        $host = strtolower((string) wp_parse_url($url, PHP_URL_HOST));
+        $home = strtolower((string) wp_parse_url(home_url('/'), PHP_URL_HOST));
+        return ($host !== '' && $home !== '' && $host === $home) ? $url : '';
+    }
+
+    /**
+     * Items of a registered catalog source. Null when the type is not registered or no payload is available.
+     * An empty list means the source answered and contains no items.
+     *
+     * @return list<array<string, mixed>>|null
+     */
+    private static function loaded_catalog_items(string $type): ?array {
+        if (! class_exists('Fides_Catalog_Source')) {
+            return null;
+        }
+        $source = Fides_Catalog_Source::for($type);
+        if (! $source) {
+            return null;
+        }
+        $items = $source->all();
+        if (is_array($items) && $items !== array()) {
+            return array_values(array_filter($items, 'is_array'));
+        }
+        if (method_exists($source, 'last_known_payload') && is_array($source->last_known_payload())) {
+            return array();
+        }
+        return null;
     }
 
     /**
@@ -749,10 +824,10 @@ final class Fides_Wallet_Design {
     /** Organization detail URL by display / legal name (case-insensitive, punctuation-insensitive), else ''. */
     public static function organization_url_for_name(string $name): string {
         $org = self::organization_by_name($name);
-        if ($org === null || ! class_exists('Fides_Organization_Design') || ! method_exists('Fides_Organization_Design', 'detail_url')) {
+        if ($org === null) {
             return '';
         }
-        return Fides_Organization_Design::detail_url((string) $org['id']);
+        return self::organization_detail_url((string) ($org['id'] ?? ''));
     }
 
     /**
@@ -760,12 +835,20 @@ final class Fides_Wallet_Design {
      */
     public static function organization_by_name(string $name): ?array {
         $key = self::org_name_key($name);
-        if ($key === '' || ! class_exists('Fides_Organization_Design') || ! method_exists('Fides_Organization_Design', 'items')) {
+        if ($key === '') {
+            return null;
+        }
+        if (class_exists('Fides_Organization_Design') && method_exists('Fides_Organization_Design', 'items')) {
+            $items = Fides_Organization_Design::items();
+        } else {
+            $items = self::loaded_catalog_items('organization');
+        }
+        if (! is_array($items)) {
             return null;
         }
         $exact = null;
         $legal = null;
-        foreach (Fides_Organization_Design::items() as $item) {
+        foreach ($items as $item) {
             if (! is_array($item)) {
                 continue;
             }
@@ -899,10 +982,40 @@ final class Fides_Wallet_Design {
     }
 
     public static function country_label(string $code): string {
+        $code = trim($code);
         if ($code === '') {
             return '';
         }
-        return class_exists('Fides_Organization_Design') ? Fides_Organization_Design::country_label($code) : $code;
+        if (class_exists('Fides_Organization_Design') && method_exists('Fides_Organization_Design', 'country_label')) {
+            $label = Fides_Organization_Design::country_label($code);
+            // The pilot class returns "Unknown Region" for a code it cannot name. Keep the original value instead.
+            return ($label !== '' && strcasecmp($label, 'Unknown Region') !== 0) ? $label : $code;
+        }
+        $upper = strtoupper($code);
+        $names = array(
+            'CZ' => 'Czech Republic',
+            'EU' => 'European Union',
+            'KR' => 'South Korea',
+            'XK' => 'Kosovo',
+            'TR' => 'Turkey',
+            'VA' => 'Vatican City',
+            'US' => 'United States',
+            'GB' => 'United Kingdom',
+        );
+        if (isset($names[ $upper ])) {
+            return $names[ $upper ];
+        }
+        if (function_exists('locale_get_display_region') && preg_match('/^[A-Z]{2}$/', $upper)) {
+            $locale = function_exists('determine_locale') ? (string) determine_locale() : 'en';
+            $lang   = strtolower(substr($locale, 0, 2));
+            foreach (array_unique(array($lang !== '' ? $lang : 'en', 'en')) as $try) {
+                $name = trim((string) locale_get_display_region('-' . $upper, $try));
+                if ($name !== '' && strtoupper($name) !== $upper && strcasecmp($name, 'Unknown Region') !== 0) {
+                    return $name;
+                }
+            }
+        }
+        return $code;
     }
 
     public static function logo(array $wallet): string {
@@ -1220,43 +1333,104 @@ final class Fides_Wallet_Design {
 
     /**
      * Published use cases that link this wallet (links.personalWallets or links.businessWallets refId), alphabetical.
+     * Reads the pilot design class when it is loaded, otherwise the use case catalog source of the installed plugin.
      *
      * @return list<array<string, mixed>>
      */
     public static function use_cases_for(string $wallet_id): array {
-        if (! class_exists('Fides_Use_Case_Design')) {
-            return array();
+        self::index_use_cases();
+        return self::$use_cases[ $wallet_id ] ?? array();
+    }
+
+    /** True when the use case catalog was read. False means the empty state must not claim there are no relations. */
+    public static function use_cases_available(): bool {
+        self::index_use_cases();
+        return self::$use_cases_available;
+    }
+
+    /** Detail URL of a linked use case. Pilot route when that design class is loaded, otherwise /use-case/{id}/. */
+    public static function use_case_url(string $id): string {
+        $id = trim($id);
+        if ($id === '' || ! preg_match('/^[A-Za-z0-9][A-Za-z0-9._~-]*$/', $id)) {
+            return '';
         }
-        if (self::$use_cases === null) {
-            self::$use_cases = array();
-            foreach (Fides_Use_Case_Design::items() as $use_case) {
-                $links = isset($use_case['links']) && is_array($use_case['links']) ? $use_case['links'] : array();
-                $refs  = array_merge(
-                    is_array($links['personalWallets'] ?? null) ? $links['personalWallets'] : array(),
-                    is_array($links['businessWallets'] ?? null) ? $links['businessWallets'] : array()
-                );
-                foreach ($refs as $link) {
-                    $ref = is_array($link) ? trim((string) ($link['refId'] ?? '')) : '';
-                    if ($ref !== '') {
-                        self::$use_cases[ $ref ][ (string) $use_case['id'] ] = $use_case;
-                    }
+        if (class_exists('Fides_Use_Case_Design') && method_exists('Fides_Use_Case_Design', 'detail_url')) {
+            return self::same_site_url((string) Fides_Use_Case_Design::detail_url($id));
+        }
+        $path = function_exists('fides_use_case_catalog_share_path') ? fides_use_case_catalog_share_path() : '/use-case/';
+        return self::same_site_url(home_url(trailingslashit($path) . rawurlencode($id) . '/'));
+    }
+
+    public static function use_case_likes(string $id): int {
+        if (class_exists('Fides_Use_Case_Design') && method_exists('Fides_Use_Case_Design', 'like_count')) {
+            return (int) Fides_Use_Case_Design::like_count($id);
+        }
+        if (self::$use_case_likes === null) {
+            self::$use_case_likes = array();
+            $ids = array();
+            foreach (self::$use_cases ?? array() as $list) {
+                foreach ($list as $use_case) {
+                    $ids[] = (string) ($use_case['id'] ?? '');
                 }
             }
-            $collator = class_exists('Collator') ? new Collator('en') : null;
-            if ($collator) {
-                $collator->setStrength(Collator::PRIMARY);
-            }
-            foreach (self::$use_cases as $ref => $list) {
-                $list = array_values($list);
-                usort($list, static function ($a, $b) use ($collator) {
-                    $x = (string) ($a['title'] ?? $a['id']);
-                    $y = (string) ($b['title'] ?? $b['id']);
-                    return $collator ? (int) $collator->compare($x, $y) : strcasecmp($x, $y);
-                });
-                self::$use_cases[ $ref ] = $list;
+            $ids = array_values(array_unique(array_filter($ids)));
+            if ($ids && class_exists('Fides_Catalog_Ratings') && method_exists('Fides_Catalog_Ratings', 'like_counts_for_ids')) {
+                $counts = Fides_Catalog_Ratings::like_counts_for_ids('usecase', $ids);
+                self::$use_case_likes = is_array($counts) ? array_map('intval', $counts) : array();
             }
         }
-        return self::$use_cases[ $wallet_id ] ?? array();
+        return (int) (self::$use_case_likes[ $id ] ?? 0);
+    }
+
+    private static function index_use_cases(): void {
+        if (self::$use_cases !== null) {
+            return;
+        }
+        self::$use_cases = array();
+        self::$use_cases_available = false;
+        $items = null;
+        if (class_exists('Fides_Use_Case_Design') && method_exists('Fides_Use_Case_Design', 'items')) {
+            $loaded = Fides_Use_Case_Design::items();
+            $items  = is_array($loaded) ? $loaded : array();
+            // The design class falls back to its own export. An empty result is only reliable when that export answered.
+            self::$use_cases_available = $items !== array() || self::loaded_catalog_items('usecase') !== null;
+        } else {
+            $loaded = self::loaded_catalog_items('usecase');
+            if ($loaded === null) {
+                return;
+            }
+            $items = $loaded;
+            self::$use_cases_available = true;
+        }
+        foreach ($items as $use_case) {
+            if (! is_array($use_case) || empty($use_case['id'])) {
+                continue;
+            }
+            $links = isset($use_case['links']) && is_array($use_case['links']) ? $use_case['links'] : array();
+            $refs  = array_merge(
+                is_array($links['personalWallets'] ?? null) ? $links['personalWallets'] : array(),
+                is_array($links['businessWallets'] ?? null) ? $links['businessWallets'] : array()
+            );
+            foreach ($refs as $link) {
+                $ref = is_array($link) ? trim((string) ($link['refId'] ?? '')) : '';
+                if ($ref !== '') {
+                    self::$use_cases[ $ref ][ (string) $use_case['id'] ] = $use_case;
+                }
+            }
+        }
+        $collator = class_exists('Collator') ? new Collator('en') : null;
+        if ($collator) {
+            $collator->setStrength(Collator::PRIMARY);
+        }
+        foreach (self::$use_cases as $ref => $list) {
+            $list = array_values($list);
+            usort($list, static function ($a, $b) use ($collator) {
+                $x = (string) ($a['title'] ?? $a['id']);
+                $y = (string) ($b['title'] ?? $b['id']);
+                return $collator ? (int) $collator->compare($x, $y) : strcasecmp($x, $y);
+            });
+            self::$use_cases[ $ref ] = $list;
+        }
     }
 
     // ---------- Derived facets ----------

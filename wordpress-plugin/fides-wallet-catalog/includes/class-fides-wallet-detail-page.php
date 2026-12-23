@@ -210,10 +210,15 @@ final class Fides_Wallet_Detail_Page {
           </button>
         <?php endif; ?>
       </section>
-      <?php else : ?>
+      <?php elseif (Fides_Wallet_Design::use_cases_available()) : ?>
       <section class="fides-cx-section" id="use-cases" aria-labelledby="use-cases-title">
         <h2 class="fides-cx-h2" id="use-cases-title">Use cases</h2>
         <p class="fides-cx-wallets-empty">No use cases have been linked to this wallet yet.</p>
+      </section>
+      <?php else : ?>
+      <section class="fides-cx-section" id="use-cases" aria-labelledby="use-cases-title">
+        <h2 class="fides-cx-h2" id="use-cases-title">Use cases</h2>
+        <p class="fides-cx-wallets-empty">Use cases could not be loaded.</p>
       </section>
       <?php endif; ?>
 
@@ -642,9 +647,13 @@ final class Fides_Wallet_Detail_Page {
             ? '<img src="' . esc_url($image) . '" alt="" loading="lazy" decoding="async" data-cx-logo><span class="fides-cx-logo-fallback" aria-hidden="true" hidden>' . esc_html($initial) . '</span>'
             : '<span class="fides-cx-logo-fallback" aria-hidden="true">' . esc_html($initial) . '</span>';
         $logo_class = 'fides-cx-wallet__logo' . ($image !== '' ? ' fides-cx-wallet__logo--media' : '');
-        $likes = class_exists('Fides_Use_Case_Design') ? (int) Fides_Use_Case_Design::like_count($id) : 0;
+        $likes = Fides_Wallet_Design::use_case_likes($id);
         $like  = class_exists('Fides_CX_Shell') ? Fides_CX_Shell::relation_likes($likes) : '';
-        return '<a class="fides-cx-wallet fides-relation-card" href="' . esc_url(Fides_Use_Case_Design::detail_url($id)) . '">'
+        $url   = Fides_Wallet_Design::use_case_url($id);
+        if ($url === '') {
+            return '';
+        }
+        return '<a class="fides-cx-wallet fides-relation-card" href="' . esc_url($url) . '">'
             . '<span class="' . esc_attr($logo_class) . '">' . $mark . '</span>'
             . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($title) . '</span>'
             . ($owner !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($owner) . '</span>' : '')

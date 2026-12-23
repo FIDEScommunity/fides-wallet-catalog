@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.16.13
+Stable tag: 2.16.14
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,10 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.16.14 =
+* Wallet records link the provider and list linked use cases from the installed organization and use case catalogs, also when those catalogs still run their previous version.
+* Country codes are shown as country names without the new organization catalog. An unreadable use case source no longer says that no use cases are linked.
 
 = 2.16.13 =
 * Wallet overviews, records and forms use the 1440px frame of the design instead of the theme content width.
