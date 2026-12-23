@@ -1663,3 +1663,8 @@ span.fides-pro-plan-badge:hover {
 .fides-wallet-form-intro { margin: 32px 0 20px; }
 .fides-wallet-form-intro h1 { margin: 0 0 8px; color: #14243D; font-size: 2.25rem; font-weight: 750; line-height: 2.625rem; letter-spacing: 0; }
 .fides-wallet-form-intro p { margin: 0; color: #51647C; font-size: 1rem; line-height: 1.5; }
+
+/* Breadcrumb: one line, without the theme's list numbering. */
+.fides-cxf .fides-cxf-crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cxf .fides-cxf-crumbs li { margin: 0; padding: 0; }
+.fides-cxf .fides-cxf-crumbs li + li::before { content: "/"; margin: 0 8px; color: #51647C; }
