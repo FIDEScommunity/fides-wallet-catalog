@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Wallet Catalog
  * Plugin URI: https://fides.community
  * Description: Displays the FIDES Wallet Catalog with search and filter functionality. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.0) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and a SoftwareApplication JSON-LD payload so wallet detail URLs become indexable by search engines.
- * Version: 2.16.11
+ * Version: 2.16.12
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CATALOG_VERSION', '2.16.11');
+define('FIDES_WALLET_CATALOG_VERSION', '2.16.12');
 define('FIDES_WALLET_CATALOG_PATH', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Bump this when share rewrite rules change so existing sites flush once. */
@@ -642,3 +642,34 @@ add_action('template_redirect', 'fides_wallet_catalog_redirect_query_share_urls'
 
 // Initialize plugin
 FIDES_Wallet_Catalog::get_instance();
+
+/**
+ * The theme paints the body blue for its header. On wallet pages the content area is white, as on the other
+ * catalog pages; the spacer behind the transparent header stays blue.
+ */
+function fides_wallet_catalog_is_wallet_view(string $content): bool {
+    return (class_exists('Fides_Wallet_Design') && Fides_Wallet_Design::is_pilot_content($content))
+        || has_shortcode($content, 'fides_wallet_submit_form')
+        || has_shortcode($content, 'fides_wallet_update_form')
+        || has_shortcode($content, 'fides_wallet_catalog_update_form');
+}
+
+add_filter('body_class', static function (array $classes): array {
+    $post = is_singular() ? get_post() : null;
+    if ($post instanceof WP_Post && fides_wallet_catalog_is_wallet_view((string) $post->post_content)) {
+        $classes[] = 'fides-wallet-view';
+    }
+    return $classes;
+});
+
+add_action('wp_head', static function (): void {
+    $post = is_singular() ? get_post() : null;
+    if (! $post instanceof WP_Post || ! fides_wallet_catalog_is_wallet_view((string) $post->post_content)) {
+        return;
+    }
+    echo '<style id="fides-wallet-view">'
+        . 'body.fides-wallet-view main#main{display:flow-root;background:var(--theme-palette-color-5,#fff)}'
+        . 'body.fides-wallet-view main#main .entry-content>.wp-block-stackable-spacer:first-child{margin-top:0;margin-bottom:0;'
+        . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
+        . "</style>\n";
+}, 100);

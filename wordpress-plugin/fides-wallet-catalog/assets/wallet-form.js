@@ -564,10 +564,10 @@
     return `
       <details class="fides-form-section fides-form-accordion fides-cxf-section${opts.extraClass ? ` ${opts.extraClass}` : ""}" id="fides-cxf-section-${key}" data-cxf-section="${key}"${opts.open ? " open" : ""}>
         <summary class="fides-form-accordion-summary fides-cxf-section__summary">
-          <span class="fides-cxf-section__heading">
-            <span class="fides-form-section-title fides-cxf-section__title" id="fides-cxf-section-${key}-title"${opts.proLabel ? ` data-pro-label="${escapeHtml(title)}"` : ""}>${opts.proLabel ? labelWithProIfNeeded(title, true) : escapeHtml(title)}</span>
+          <div class="fides-cxf-section__heading">
+            <h2 class="fides-form-section-title fides-cxf-section__title" id="fides-cxf-section-${key}-title"${opts.proLabel ? ` data-pro-label="${escapeHtml(title)}"` : ""}>${opts.proLabel ? labelWithProIfNeeded(title, true) : escapeHtml(title)}</h2>
             <span class="fides-cxf-section__summary-text">${escapeHtml(summary)}</span>
-          </span>
+          </div>
           <span class="fides-form-accordion-chevron" aria-hidden="true"></span>
         </summary>
         <div class="fides-form-accordion-panel fides-cxf-section__panel">
@@ -1008,7 +1008,7 @@
 
   root.innerHTML = `
     <div class="fides-cxf-small" role="note">
-      <h2 class="fides-cxf-small__title">${escapeHtml(pageTitle)}</h2>
+      <h1 class="fides-cxf-small__title">${escapeHtml(pageTitle)}</h1>
       <p>Adding and updating a wallet works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.</p>
       ${backHref ? `<p><a href="${escapeHtml(backHref)}">${escapeHtml(backLabel)}</a></p>` : ""}
     </div>
@@ -1018,12 +1018,12 @@
         ${crumbsHtml}
       </div>
       <header class="fides-cxf-intro">
-        <h2 class="fides-cxf-intro__title">${escapeHtml(pageTitle)}</h2>
+        <h1 class="fides-cxf-intro__title">${escapeHtml(pageTitle)}</h1>
         <p class="fides-cxf-intro__lead">${escapeHtml(pageLead)}</p>
       </header>
       <section id="fides-cxf-done" class="fides-cxf-done" tabindex="-1" aria-labelledby="fides-cxf-done-title" hidden>
         <span class="fides-cxf-done__icon" aria-hidden="true">&#10003;</span>
-        <h2 class="fides-cxf-done__title" id="fides-cxf-done-title"></h2>
+        <h1 class="fides-cxf-done__title" id="fides-cxf-done-title"></h1>
         <p class="fides-cxf-done__text" id="fides-cxf-done-text"></p>
         <div class="fides-cxf-done__actions">
           ${overviewUrl ? `<a class="fides-cxf-done__primary" id="fides-cxf-done-overview" href="${escapeHtml(overviewUrl)}">Back to Personal Wallets</a>` : ""}
@@ -1035,7 +1035,7 @@
           mode === "update"
             ? `<div id="fides-wallet-update-picker" class="fides-cxf-picker fides-org-update-picker-body">
           <div id="fides-wallet-search-block" class="fides-linked-field">
-            <h3 class="fides-cxf-picker__title">Find a wallet</h3>
+            <h2 class="fides-cxf-picker__title">Find a wallet</h2>
             ${sectionIntro ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>` : ""}
             <label for="fides-wallet-search">Find wallet *</label>
             ${helpHtml("walletSearch")}
@@ -1070,7 +1070,7 @@
           </nav>
           <div class="fides-cxf-main">
             <section class="fides-form-section fides-cxf-section fides-cxf-section--static" id="fides-cxf-section-overview" data-cxf-section="overview" aria-labelledby="fides-cxf-section-overview-title">
-              <h3 class="fides-form-section-title fides-cxf-section__title fides-cxf-overview__title" id="fides-cxf-section-overview-title" tabindex="-1">Overview</h3>
+              <h2 class="fides-form-section-title fides-cxf-section__title fides-cxf-overview__title" id="fides-cxf-section-overview-title" tabindex="-1">Overview</h2>
               <p class="fides-cxf-required">Fields marked * are required.</p>
               ${mode === "update" ? "" : `${sectionIntro ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>` : ""}${formOrgPickerHtml()}`}${formCoreFieldsHtml()}
             </section>

@@ -643,6 +643,7 @@
 }
 
 .fides-org-submission-root .fides-form-section-title,
+.fides-org-submission-root .fides-form-section h2,
 .fides-org-submission-root .fides-form-section h3,
 .fides-org-submission-root .fides-use-case-card h3 {
   color: #0f172a !important;
@@ -1462,7 +1463,7 @@ span.fides-pro-plan-badge:hover {
 .fides-cxf .fides-cxf-section__summary:hover { background: #EEF3FA; }
 .fides-cxf .fides-cxf-section__summary:focus-visible { outline: 2px solid var(--cxf-focus); outline-offset: 2px; }
 .fides-cxf-section__heading { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.fides-cxf .fides-cxf-section__title { margin: 0; color: #14243D; font-size: 1.0625rem; font-weight: 650; line-height: 1.4375rem; }
+.fides-cxf .fides-cxf-section__title { margin: 0; letter-spacing: 0; color: #14243D; font-size: 1.0625rem; font-weight: 650; line-height: 1.4375rem; }
 .fides-cxf-section__summary-text { color: #51647C; font-size: 0.875rem; font-weight: 400; line-height: 1.25rem; }
 .fides-cxf .fides-form-accordion-chevron { border-color: var(--cxf-muted); }
 .fides-cxf .fides-cxf-section__panel { padding: 4px 18px 24px; border-top: 0; }
@@ -1657,3 +1658,8 @@ span.fides-pro-plan-badge:hover {
 .fides-cxf .fides-media-col > label,
 .fides-cxf .fides-media-col > .fides-media-col-help { display: block; margin: 0; }
 .fides-cxf .fides-media-col > .fides-media-rows { margin: 0; }
+
+/* Heading and introduction above the sign-in and "not available" cards. */
+.fides-wallet-form-intro { margin: 32px 0 20px; }
+.fides-wallet-form-intro h1 { margin: 0 0 8px; color: #14243D; font-size: 2.25rem; font-weight: 750; line-height: 2.625rem; letter-spacing: 0; }
+.fides-wallet-form-intro p { margin: 0; color: #51647C; font-size: 1rem; line-height: 1.5; }

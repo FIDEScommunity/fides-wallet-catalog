@@ -134,7 +134,7 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
         private static function render_form_shortcode($mode, array $extra = array()): string {
             if (! class_exists('Fides_Catalog_Submission_Registry')
                 || ! Fides_Catalog_Submission_Registry::exists('wallet')) {
-                return '<div class="fides-use-case-card"><p>' . esc_html__(
+                return self::state_intro($mode) . '<div class="fides-use-case-card"><p>' . esc_html__(
                     'Wallet submissions are unavailable (missing submission core or adapter).',
                     'fides-wallet-catalog'
                 ) . '</p></div>';
@@ -143,7 +143,7 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
             if (! is_user_logged_in()) {
                 wp_enqueue_style('fides-wallet-form');
                 $login_url = self::form_login_url();
-                return sprintf(
+                return self::state_intro($mode) . sprintf(
                     '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-org-form-login-link" href="%s">%s</a></p></div>',
                     esc_html__('You must be signed in to submit wallet catalog changes.', 'fides-wallet-catalog'),
                     esc_url($login_url),
@@ -164,7 +164,7 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
                     (int) $user->ID,
                     is_array($existing) ? $existing : null
                 )) {
-                    return '<div class="fides-use-case-card"><p>' . esc_html__(
+                    return self::state_intro($mode) . '<div class="fides-use-case-card"><p>' . esc_html__(
                         'This wallet belongs to a Pro organization. Only the linked owner or a site administrator can suggest updates.',
                         'fides-wallet-catalog'
                     ) . '</p></div>';
@@ -202,12 +202,8 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
                             : trailingslashit(home_url('/wallet/'))
                     ),
                     'backHref'              => esc_url_raw($personal_overview),
-                    'pageTitle'             => $mode === 'update'
-                        ? __('Update wallet', 'fides-wallet-catalog')
-                        : __('Add a wallet', 'fides-wallet-catalog'),
-                    'pageLead'              => $mode === 'update'
-                        ? __('Propose changes to an existing catalog listing. Every change is reviewed before publication.', 'fides-wallet-catalog')
-                        : __('Submit a new wallet for review before it appears in the catalog.', 'fides-wallet-catalog'),
+                    'pageTitle'             => self::page_title($mode),
+                    'pageLead'              => self::page_lead($mode),
                     'enums'             => class_exists('Fides_Wallet_Catalog_Submission_Adapter')
                         ? Fides_Wallet_Catalog_Submission_Adapter::form_enums()
                         : array(),
@@ -249,6 +245,24 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
 
             $root_id = $mode === 'update' ? 'fides-wallet-update-form-root' : 'fides-wallet-submit-form-root';
             return '<div id="' . esc_attr($root_id) . '" class="fides-wallet-submission-root fides-org-submission-root"></div>';
+        }
+
+        private static function page_title(string $mode): string {
+            return $mode === 'update' ? __('Update wallet', 'fides-wallet-catalog') : __('Add a wallet', 'fides-wallet-catalog');
+        }
+
+        /** The one introduction of the form pages. */
+        private static function page_lead(string $mode): string {
+            return $mode === 'update'
+                ? __('Propose changes to a personal or business wallet listing. Every change is reviewed before publication and helps the community discover existing solutions from all over the world.', 'fides-wallet-catalog')
+                : __('Submit a personal or business wallet for review before it appears in the catalog. Your submission helps the community discover existing solutions from all over the world.', 'fides-wallet-catalog');
+        }
+
+        /** Heading and introduction for the states without a form (signed out, not allowed, unavailable). */
+        private static function state_intro(string $mode): string {
+            wp_enqueue_style('fides-wallet-form');
+            return '<header class="fides-wallet-form-intro"><h1>' . esc_html(self::page_title($mode)) . '</h1><p>'
+                . esc_html(self::page_lead($mode)) . '</p></header>';
         }
 
         public static function form_login_url(): string {
