@@ -112,6 +112,7 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 = 2.16.12 =
 * White content area between header and footer on wallet pages; the header area keeps the theme colour.
 * Add and update forms: one introduction and one H1 in every state; form sections use H2.
+* A corrected form field is no longer marked invalid for screen readers.
 
 = 2.16.11 =
 * New overview: existing ?profile= and ?eudi=1 deeplinks filter again.

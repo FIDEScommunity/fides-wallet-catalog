@@ -2535,6 +2535,7 @@
       const target = event.target;
       if (!(target instanceof HTMLElement)) return;
       target.classList.remove("fides-form-field-invalid");
+      target.removeAttribute("aria-invalid");
       const row = target.closest(
         ".fides-form-row--invalid, .fides-form-choices--invalid, .fides-linked-field--invalid, .fides-consent--invalid"
       );
