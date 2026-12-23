@@ -673,6 +673,6 @@ add_action('wp_head', static function (): void {
         . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
         // The theme limits page content to its content width; the wallet views use the 1440px frame of the design.
         . 'body.fides-wallet-view .entry-content>:is(.fides-ds.fides-cx,.fides-wallet-submission-root,.fides-wallet-form-intro)'
-        . '{max-width:none!important;margin-inline:0!important}'
+        . '{max-width:none!important;width:auto!important;margin-inline:0!important}'
         . "</style>\n";
 }, 100);
