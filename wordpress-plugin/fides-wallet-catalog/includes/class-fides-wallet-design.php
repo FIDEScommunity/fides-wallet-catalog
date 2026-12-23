@@ -1360,6 +1360,16 @@ final class Fides_Wallet_Design {
         // phpcs:disable WordPress.Security.NonceVerification.Recommended
         $get = wp_unslash($_GET);
         // phpcs:enable
+        // Deeplink forms of the production listing that other pages still use.
+        if (isset($get['profile']) && is_string($get['profile']) && ! isset($get['interop'])) {
+            $get['interop'] = array($get['profile']);
+        }
+        if (isset($get['eudi']) && $get['eudi'] === '1') {
+            $get['eudi'] = 'national';
+        }
+        if (isset($get['country']) && is_string($get['country'])) {
+            $get['country'] = strtoupper($get['country']);
+        }
         $state['q']    = isset($get['q']) && is_string($get['q']) ? trim($get['q']) : '';
         $sort          = isset($get['sort']) && is_string($get['sort']) ? $get['sort'] : '';
         $state['sort'] = isset(self::SORTS[ $sort ]) ? $sort : 'explore';
