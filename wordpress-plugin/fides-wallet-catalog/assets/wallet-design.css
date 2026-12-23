@@ -160,7 +160,7 @@
 }
 .fides-cx-wallet-detail .fides-cx-spec-stack { display: grid; gap: 14px; }
 
-/* eIDAS: short abbreviations only, tight row so they stay on one line from tablet width up */
+/* eIDAS: short abbreviations only; the row wraps when the specification block is too narrow. */
 .fides-cx-wallet-detail .fides-cx-checks--eidas {
   display: flex;
   flex-wrap: wrap;
@@ -175,9 +175,12 @@
   overflow-wrap: normal;
 }
 @media (min-width: 900px) {
-  .fides-cx-wallet-detail .fides-cx-checks--eidas { flex-wrap: nowrap; gap: 4px 10px; }
+  .fides-cx-wallet-detail .fides-cx-checks--eidas { gap: 4px 10px; }
   .fides-cx-wallet-detail .fides-cx-checks--eidas li { font-size: 0.8125rem; }
 }
+
+/* Keeps the screen reader text of a screenshot inside its own frame, not at its offset in the scrolling track. */
+.fides-cx-wallet-detail .fides-cx-phone { position: relative; }
 
 /* Use-case relation thumbs are often landscape photos — fill the tile, letter fallback if broken. */
 .fides-cx-wallet-detail .fides-cx-wallet__logo--media img {
