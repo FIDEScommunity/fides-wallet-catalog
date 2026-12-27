@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.16.15
+Stable tag: 2.16.16
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,9 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.16.16 =
+* The overview hides its generated Add or update card and About this catalog when the page has [fides_catalog_contribute] or [fides_catalog_about]. Without those shortcodes the previous closing stays.
 
 = 2.16.15 =
 * The overview Learn more link can be set with the shortcode attribute learn, on desktop and mobile. Without that attribute the existing Learn destination stays in use.

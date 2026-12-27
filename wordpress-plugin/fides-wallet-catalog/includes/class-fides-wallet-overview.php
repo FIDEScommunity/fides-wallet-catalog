@@ -69,6 +69,24 @@ final class Fides_Wallet_Overview {
         $cross      = $cross_attr !== '' ? Fides_Wallet_Design::local_url($cross_attr) : '';
         $orgs  = Fides_Wallet_Design::organization_catalog_url();
         $learn = esc_url_raw(trim((string) ($atts['learn'] ?? ''))) ?: Fides_Wallet_Design::learn_url();
+        $closing = $type === 'organizational' ? 'business-wallets' : 'personal-wallets';
+        if (class_exists('Fides_Catalog_Closing')) {
+            Fides_Catalog_Closing::register($closing, array(
+                'title'       => 'Add or update a listing',
+                'about_title' => 'About this catalog',
+            ));
+            $closing_actions = array();
+            if ($add !== '') {
+                $closing_actions[] = array('url' => $add, 'label' => 'Add a wallet');
+            }
+            if ($upd !== '') {
+                $closing_actions[] = array('url' => $upd, 'label' => 'Update a wallet');
+            }
+            if ($orgs !== '') {
+                $closing_actions[] = array('url' => $orgs, 'label' => 'Organizations catalog');
+            }
+            Fides_Catalog_Closing::set_actions($closing, $closing_actions);
+        }
 
         $filtered    = Fides_Wallet_Design::sort_items(Fides_Wallet_Design::filter_items($items, $state), $state);
         $total       = count($filtered);
@@ -297,7 +315,7 @@ final class Fides_Wallet_Overview {
 
     <?php echo Fides_Wallet_Design::learn_block(false); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
-    <?php if ($add !== '' || $upd !== '') : ?>
+    <?php if (($add !== '' || $upd !== '') && ! (class_exists('Fides_Catalog_Closing') && Fides_Catalog_Closing::replaces('contribute', $closing))) : ?>
       <section class="fides-cx-contribute" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title">Add or update a listing</h2>
         <p>Help keep the Wallet Catalog up to date. You can submit a wallet or suggest changes to an existing listing. If your organisation is not yet listed, add it to the Organizations catalog first. You need a FIDES Community account to submit a wallet or an update. Submissions are reviewed before publication.</p>
@@ -309,7 +327,7 @@ final class Fides_Wallet_Overview {
       </section>
     <?php endif; ?>
 
-    <?php if ($body !== '') : ?>
+    <?php if ($body !== '' && ! (class_exists('Fides_Catalog_Closing') && Fides_Catalog_Closing::replaces('about', $closing))) : ?>
     <details class="fides-cx-tiers"><summary>About this catalog<?php echo self::ICON_CHEVRON; // phpcs:ignore WordPress.Security.EscapeOutput ?></summary>
       <p>Data comes from public sources, including the OpenWallet Foundation wallet overview and the EU Digital Identity Landscape, providers’ own submissions, and community contributions. FIDES Labs BV does not guarantee completeness, accuracy, or timeliness.</p>
     </details>
