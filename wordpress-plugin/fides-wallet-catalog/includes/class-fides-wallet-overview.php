@@ -48,7 +48,7 @@ final class Fides_Wallet_Overview {
     }
 
     /**
-     * @param array<string, string> $atts type, title, intro, add_url, update_url, cross_url, content (enclosed shortcode content)
+     * @param array<string, string> $atts type, title, intro, learn, add_url, update_url, cross_url, content (enclosed shortcode content)
      */
     public static function render(array $atts): string {
         $type  = ($atts['type'] ?? 'personal') === 'organizational' ? 'organizational' : 'personal';
@@ -68,7 +68,7 @@ final class Fides_Wallet_Overview {
         $cross_attr = trim((string) ($atts['cross_url'] ?? ''));
         $cross      = $cross_attr !== '' ? Fides_Wallet_Design::local_url($cross_attr) : '';
         $orgs  = Fides_Wallet_Design::organization_catalog_url();
-        $learn = Fides_Wallet_Design::learn_url();
+        $learn = esc_url_raw(trim((string) ($atts['learn'] ?? ''))) ?: Fides_Wallet_Design::learn_url();
 
         $filtered    = Fides_Wallet_Design::sort_items(Fides_Wallet_Design::filter_items($items, $state), $state);
         $total       = count($filtered);
@@ -125,14 +125,14 @@ final class Fides_Wallet_Overview {
           <p class="fides-cx-intro__lead fides-cx-narrow-only"><?php echo esc_html($words['intro']); ?></p>
         <?php endif; ?>
         <?php if ($learn !== '') : ?>
-          <a class="fides-cx-intro__more fides-cx-narrow-only" href="<?php echo esc_url($learn); ?>"><span>Learn more</span><span class="fides-ds-visually-hidden"> about digital wallets</span><?php echo self::ICON_RIGHT; // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+          <a class="fides-cx-intro__more fides-cx-narrow-only" href="<?php echo esc_url($learn); ?>"><span>Learn more</span><span class="fides-ds-visually-hidden"> about <?php echo $type === 'personal' ? 'digital wallets' : 'business wallets'; ?></span><?php echo self::ICON_RIGHT; // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
         <?php elseif ($cross !== '') : ?>
           <a class="fides-cx-intro__more fides-cx-narrow-only" href="<?php echo esc_url($cross); ?>"><span><?php echo $type === 'personal' ? 'Business wallets' : 'Personal wallets'; ?></span><?php echo self::ICON_RIGHT; // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
         <?php endif; ?>
       </div>
       <div class="fides-cx-intro__actions fides-cx-wide-only">
         <?php if ($learn !== '') : ?>
-          <a class="fides-cx-btn fides-cx-btn--outline fides-cx-learn-link" href="<?php echo esc_url($learn); ?>"><span>Learn more</span><span class="fides-ds-visually-hidden"> about digital wallets</span> <span aria-hidden="true">→</span></a>
+          <a class="fides-cx-btn fides-cx-btn--outline fides-cx-learn-link" href="<?php echo esc_url($learn); ?>"><span>Learn more</span><span class="fides-ds-visually-hidden"> about <?php echo $type === 'personal' ? 'digital wallets' : 'business wallets'; ?></span> <span aria-hidden="true">→</span></a>
         <?php endif; ?>
         <?php if ($cross !== '') : ?>
           <a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($cross); ?>"><span><?php echo $type === 'personal' ? 'Business wallets' : 'Personal wallets'; ?></span> <span aria-hidden="true">→</span></a>
@@ -309,6 +309,11 @@ final class Fides_Wallet_Overview {
       </section>
     <?php endif; ?>
 
+    <?php if ($body !== '') : ?>
+    <details class="fides-cx-tiers"><summary>About this catalog<?php echo self::ICON_CHEVRON; // phpcs:ignore WordPress.Security.EscapeOutput ?></summary>
+      <p>Data comes from public sources, including the OpenWallet Foundation wallet overview and the EU Digital Identity Landscape, providers’ own submissions, and community contributions. FIDES Labs BV does not guarantee completeness, accuracy, or timeliness.</p>
+    </details>
+    <?php endif; ?>
     <p class="fides-ds-visually-hidden" aria-live="polite" data-cx-live></p>
     <span hidden data-cx-text-results>results</span><span hidden data-cx-text-result>result</span><span hidden data-cx-text-filters-applied>Filters applied.</span>
     <?php if ($items) : ?>

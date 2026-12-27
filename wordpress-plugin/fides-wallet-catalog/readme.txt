@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.16.14
+Stable tag: 2.16.15
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,11 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.16.15 =
+* The overview Learn more link can be set with the shortcode attribute learn, on desktop and mobile. Without that attribute the existing Learn destination stays in use.
+* When the overview has editorial text between the shortcode tags, the catalog disclaimer stays available under About this catalog.
+* cross_url stays optional and empty by default, so the other wallet catalog is linked only when that attribute is set.
 
 = 2.16.14 =
 * Wallet records link the provider and list linked use cases from the installed organization and use case catalogs, also when those catalogs still run their previous version.

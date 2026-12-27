@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Wallet Catalog
  * Plugin URI: https://fides.community
  * Description: Displays the FIDES Wallet Catalog with search and filter functionality. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.0) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and a SoftwareApplication JSON-LD payload so wallet detail URLs become indexable by search engines.
- * Version: 2.16.14
+ * Version: 2.16.15
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CATALOG_VERSION', '2.16.14');
+define('FIDES_WALLET_CATALOG_VERSION', '2.16.15');
 define('FIDES_WALLET_CATALOG_PATH', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Bump this when share rewrite rules change so existing sites flush once. */
@@ -220,6 +220,7 @@ class FIDES_Wallet_Catalog {
             'design' => '',
             'title' => '',
             'intro' => '',
+            'learn' => '',
             'add_url' => '',
             'update_url' => '',
             'cross_url' => '',
@@ -237,6 +238,7 @@ class FIDES_Wallet_Catalog {
                 'type' => (string) $atts['type'],
                 'title' => (string) $atts['title'],
                 'intro' => (string) $atts['intro'],
+                'learn' => (string) $atts['learn'],
                 'add_url' => (string) $atts['add_url'],
                 'update_url' => (string) ($atts['update_url'] !== '' ? $atts['update_url'] : $atts['update_form_url']),
                 'cross_url' => (string) $atts['cross_url'],
