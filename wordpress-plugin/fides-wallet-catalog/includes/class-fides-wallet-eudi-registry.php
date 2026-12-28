@@ -83,12 +83,12 @@ final class Fides_Wallet_EUDI_Registry {
         );
     }
 
-    /** Certified before candidate, active before the rest, then the highest version number. @return list<array<string, mixed>> */
+    /** Certified before candidate (a suspended certification stays in view), active before the rest, then the highest version. @return list<array<string, mixed>> */
     private static function versions(array $data): array {
         $versions = array_values(array_filter((array) ($data['versions'] ?? array()), 'is_array'));
         usort($versions, static function (array $a, array $b): int {
             $rank = static function (array $v): int {
-                return (($v['statusCode'] ?? '') === 'active' ? 0 : 2) + (($v['register'] ?? '') === 'certified' ? 0 : 1);
+                return (($v['register'] ?? '') === 'certified' ? 0 : 2) + (($v['statusCode'] ?? '') === 'active' ? 0 : 1);
             };
             $number = static function (array $v): string {
                 return ltrim((string) ($v['version'] ?? ''), 'vV');
@@ -111,6 +111,23 @@ final class Fides_Wallet_EUDI_Registry {
         }
         $uri = rtrim((string) ($version['upstreamStatus'] ?? ''), '/');
         return (string) preg_replace('~^.*[/:]~', '', $uri);
+    }
+
+    /** Status on the list named by listingStatus: active wins, then suspended, withdrawn, else the first status found. */
+    private static function listing_state(array $data): string {
+        $listing = (string) ($data['listingStatus'] ?? '');
+        $codes   = array();
+        foreach (self::versions($data) as $version) {
+            if (($version['register'] ?? '') === $listing) {
+                $codes[] = (string) ($version['statusCode'] ?? '');
+            }
+        }
+        foreach (array('active', 'suspended', 'withdrawn') as $code) {
+            if (in_array($code, $codes, true)) {
+                return $code;
+            }
+        }
+        return $codes[0] ?? '';
     }
 
     private static function register_label(string $register): string {
@@ -242,18 +259,35 @@ final class Fides_Wallet_EUDI_Registry {
         $listing  = (string) ($data['listingStatus'] ?? 'unknown');
         $check    = (string) ($data['certifiedListCheck'] ?? 'unknown');
 
+        // The state of the list the wallet is on: an active candidate version must not hide a suspended certification.
+        $state = self::listing_state($data);
         if ($badge !== '') {
             $status = self::badge_html($wallet);
         } else {
-            $text   = $listing === 'not_listed'
+            $text = $listing === 'not_listed'
                 ? __('No longer on the official lists', $d)
-                : ($versions ? self::status_label($versions[0]) : __('Not verified', $d));
+                : ($state === '' ? __('Not verified', $d) : self::status_label(array('statusCode' => $state, 'upstreamStatus' => $state)));
             $status = '<span class="fides-cx-eudireg-badge">' . esc_html($text) . '</span>';
         }
 
         $explain = '';
         if ($listing === 'candidate') {
             $explain = __('Candidate wallets are registered with the European Commission. This registration does not demonstrate eIDAS certification. On the candidate list, "Active" covers versions that hold a valid certification or are still undergoing certification.', $d);
+            if ($state === 'suspended') {
+                $explain = __('This registration is suspended on the candidate wallet list, so no EUDI badge is shown.', $d) . ' ' . $explain;
+            } elseif ($state === 'withdrawn') {
+                $explain = __('This registration is withdrawn on the candidate wallet list, so no EUDI badge is shown.', $d) . ' ' . $explain;
+            }
+        } elseif ($listing === 'certified') {
+            if ($state === 'active') {
+                $explain = __('This wallet solution is on the European Commission list of certified wallets. The certification applies to the registered versions marked "Certified wallet list: Active" below.', $d);
+            } elseif ($state === 'suspended') {
+                $explain = __('The certification of this wallet solution is suspended on the certified wallet list, so no EUDI badge is shown.', $d);
+            } elseif ($state === 'withdrawn') {
+                $explain = __('The certification of this wallet solution is withdrawn on the certified wallet list, so no EUDI badge is shown.', $d);
+            } else {
+                $explain = __('This wallet solution is on the certified wallet list with a status this catalog does not recognise, so no EUDI badge is shown.', $d);
+            }
         } elseif ($listing === 'not_listed') {
             $explain = __('This solution was registered before and is no longer on the candidate or certified wallet list. The details below are the last published ones.', $d);
         }
@@ -263,7 +297,11 @@ final class Fides_Wallet_EUDI_Registry {
             'not_listed' => __('Not on the certified wallet list', $d),
             'unknown'    => __('Not verified', $d),
         );
-        $head = self::row(__('Certification', $d), esc_html($certification[ $check ] ?? $certification['unknown']));
+        $certified_text = $certification[ $check ] ?? $certification['unknown'];
+        if ($check === 'listed' && ($state === 'suspended' || $state === 'withdrawn')) {
+            $certified_text .= ': ' . self::status_label(array('statusCode' => $state));
+        }
+        $head = self::row(__('Certification', $d), esc_html($certified_text));
         if (! empty($data['officialName'])) {
             $head .= self::row(__('Official solution name', $d), '<span data-no-translation>' . esc_html((string) $data['officialName']) . '</span>');
         }

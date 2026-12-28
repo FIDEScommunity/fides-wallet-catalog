@@ -178,11 +178,29 @@ msgstr "Ondersteunde functionaliteiten"
 msgid "Suspended"
 msgstr "Geschorst"
 
+msgid "The certification of this wallet solution is suspended on the certified wallet list, so no EUDI badge is shown."
+msgstr "De certificering van deze walletoplossing is geschorst op de lijst van gecertificeerde wallets; daarom wordt geen EUDI-badge getoond."
+
+msgid "The certification of this wallet solution is withdrawn on the certified wallet list, so no EUDI badge is shown."
+msgstr "De certificering van deze walletoplossing is ingetrokken op de lijst van gecertificeerde wallets; daarom wordt geen EUDI-badge getoond."
+
 msgid "The official register could not be refreshed. Showing the data checked on %s."
 msgstr "Het officiële register kon niet worden vernieuwd. Getoond worden de gegevens die op %s zijn gecontroleerd."
 
+msgid "This registration is suspended on the candidate wallet list, so no EUDI badge is shown."
+msgstr "Deze registratie is geschorst op de lijst van kandidaatwallets; daarom wordt geen EUDI-badge getoond."
+
+msgid "This registration is withdrawn on the candidate wallet list, so no EUDI badge is shown."
+msgstr "Deze registratie is ingetrokken op de lijst van kandidaatwallets; daarom wordt geen EUDI-badge getoond."
+
 msgid "This solution was registered before and is no longer on the candidate or certified wallet list. The details below are the last published ones."
 msgstr "Deze oplossing stond eerder geregistreerd en staat niet meer op de lijst van kandidaatwallets of gecertificeerde wallets. Hieronder staan de laatst gepubliceerde gegevens."
+
+msgid "This wallet solution is on the European Commission list of certified wallets. The certification applies to the registered versions marked \"Certified wallet list: Active\" below."
+msgstr "Deze walletoplossing staat op de lijst van gecertificeerde wallets van de Europese Commissie. De certificering geldt voor de geregistreerde versies die hieronder zijn gemarkeerd als \"Lijst van gecertificeerde wallets: Actief\"."
+
+msgid "This wallet solution is on the certified wallet list with a status this catalog does not recognise, so no EUDI badge is shown."
+msgstr "Deze walletoplossing staat op de lijst van gecertificeerde wallets met een status die deze catalogus niet herkent; daarom wordt geen EUDI-badge getoond."
 
 msgid "Transaction log and dashboard (5a(4)(d)(i))"
 msgstr "Transactielogboek en dashboard (5a(4)(d)(i))"
