@@ -48,6 +48,8 @@ final class Fides_Wallet_Design {
         // quick: flat checkboxes under “Quick filters” (Paper), not expandable groups.
         'added'        => array('label' => 'Added last 30 days', 'kind' => 'flags', 'vocab' => '', 'quick' => true),
         'eudi'         => array('label' => 'National EUDI wallets', 'kind' => 'flags', 'vocab' => 'EUDI Wallet', 'only' => 'personal', 'quick' => true),
+        // European Commission registers (candidate / certified), separate from the iGrant national-wallet overlay.
+        'eudiregistry' => array('label' => 'EUDI register', 'kind' => 'list', 'vocab' => '', 'only' => 'personal', 'quick' => true),
         'availability' => array('label' => 'Availability', 'kind' => 'list', 'vocab' => '', 'only' => 'personal'),
         'provider'     => array('label' => 'Provider', 'kind' => 'list', 'vocab' => '', 'only' => 'personal'),
         'platform'     => array('label' => 'Platform', 'kind' => 'list', 'vocab' => 'platform', 'only' => 'personal'),
@@ -161,6 +163,7 @@ final class Fides_Wallet_Design {
     private const OPTION_LABELS = array(
         'added'        => array('30' => 'Added last 30 days'),
         'eudi'         => array('national' => 'National EUDI wallets'),
+        'eudiregistry' => array('candidate' => 'EUDI Candidate', 'certified' => 'EUDI Certified'),
         'availability' => array('available' => 'Publicly available', 'development' => 'Not publicly available'),
         'provider'     => array('government' => 'Government', 'private' => 'Non-government'),
         'license'      => array('open' => 'Open Source', 'proprietary' => 'Proprietary'),
@@ -746,6 +749,11 @@ final class Fides_Wallet_Design {
             return '';
         }
         return self::organization_detail_url($org_id);
+    }
+
+    /** Organization page for an organization id, '' when the record is not in the loaded catalog. */
+    public static function organization_url_by_id(string $org_id): string {
+        return $org_id !== '' && self::organization_record($org_id) !== null ? self::organization_detail_url($org_id) : '';
     }
 
     /**
@@ -1459,6 +1467,10 @@ final class Fides_Wallet_Design {
     // ---------- Derived facets ----------
 
     public static function is_government(array $wallet): bool {
+        // A solution registered by a Member State, whatever the product is called.
+        if (Fides_Wallet_EUDI_Registry::data($wallet) !== null) {
+            return true;
+        }
         $haystack = strtolower(self::provider_name($wallet) . ' ' . (string) ($wallet['name'] ?? ''));
         foreach (self::GOVERNMENT_KEYWORDS as $keyword) {
             if (strpos($haystack, $keyword) !== false) {
@@ -1500,6 +1512,9 @@ final class Fides_Wallet_Design {
                 return self::added_recently($wallet) ? array('30') : array();
             case 'eudi':
                 return self::has_eudi_landscape($wallet) ? array('national') : array();
+            case 'eudiregistry':
+                $badge = Fides_Wallet_EUDI_Registry::badge($wallet);
+                return $badge !== '' ? array($badge) : array();
             case 'availability':
                 return array(self::is_available($wallet) ? 'available' : 'development');
             case 'provider':
@@ -1534,6 +1549,9 @@ final class Fides_Wallet_Design {
     }
 
     public static function option_label(string $group, string $value): string {
+        if ($group === 'eudiregistry' && Fides_Wallet_EUDI_Registry::badge_label($value) !== '') {
+            return Fides_Wallet_EUDI_Registry::badge_label($value);
+        }
         if (isset(self::OPTION_LABELS[ $group ][ $value ])) {
             return self::OPTION_LABELS[ $group ][ $value ];
         }
@@ -1637,7 +1655,8 @@ final class Fides_Wallet_Design {
             self::strings($wallet['interoperabilityProfiles'] ?? array()),
             self::strings($wallet['vcFormat'] ?? array()),
             self::issuance_protocols($wallet),
-            self::presentation_protocols($wallet)
+            self::presentation_protocols($wallet),
+            self::strings($wallet['eudiRegistry']['alternativeNames'] ?? array())
         ));
         return mb_stripos($haystack, $q) !== false;
     }
@@ -1693,6 +1712,10 @@ final class Fides_Wallet_Design {
                 foreach ($values as $value) {
                     $counts[ $value ] = ($counts[ $value ] ?? 0) + 1;
                 }
+            }
+            // No register data at all (catalog not yet enriched): leave the options out.
+            if ($group === 'eudiregistry' && ! $all) {
+                continue;
             }
             if (isset(self::OPTION_LABELS[ $group ]) && $group !== 'license') {
                 $all = array_fill_keys(array_keys(self::OPTION_LABELS[ $group ]), true);

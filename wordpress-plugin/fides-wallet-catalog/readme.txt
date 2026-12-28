@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.16.18
+Stable tag: 2.17.0
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,10 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.17.0 =
+* European Commission EUDI Wallet registers: "European Digital Identity Wallet" section on the wallet page, EUDI Candidate and EUDI Certified badges and quick filters. Shown only for wallets with `eudiRegistry` data in the catalog. English and Dutch strings.
+* Fix: selecting a quick filter no longer stops the filter chips from updating.
 
 = 2.16.18 =
 * Logged-out Add and Update forms show a compact sign-in card. The Organizations catalog button opens /organizations/ on this site.

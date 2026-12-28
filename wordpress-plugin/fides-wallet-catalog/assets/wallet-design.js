@@ -435,13 +435,16 @@
         sel[group].forEach(function (value) {
           var box = form.querySelector('input[data-cx-filter="' + group + '"][value="' + value.replace(/"/g, "") + '"]');
           var label = box ? box.closest(".fides-cx-option").querySelector(".fides-cx-option__label").textContent : value;
-          var legend = box ? box.closest("fieldset").querySelector("legend").textContent : group;
+          // Quick filters are not inside a fieldset; their chip shows the option label only, as the server renders it.
+          var fieldset = box ? box.closest("fieldset") : null;
+          var quick = !!(box && box.closest("[data-cx-quick]"));
+          var legend = fieldset ? fieldset.querySelector("legend").textContent : group;
           var next = { q: st.q, sel: {}, ids: "", sort: sort, view: st.view, page: 1 };
           Object.keys(sel).forEach(function (g) {
             next.sel[g] = g === group ? sel[g].filter(function (v) { return v !== value; }) : sel[g];
           });
           chips += '<li><a class="fides-cx-chip" href="' + esc(urlFor(next)) + '" data-cx-chip="' + esc(group + ":" + value) + '"><span>'
-            + (group === "eudi" ? esc(label) : "<span>" + esc(legend) + "</span>: <span>" + esc(label) + "</span>")
+            + (quick || group === "eudi" ? esc(label) : "<span>" + esc(legend) + "</span>: <span>" + esc(label) + "</span>")
             + '</span><span aria-hidden="true" class="fides-cx-chip__x">×</span><span class="fides-ds-visually-hidden">' + esc(part("remove").textContent) + "</span></a></li>";
         });
       });

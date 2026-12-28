@@ -97,6 +97,9 @@ final class Fides_Wallet_Detail_Page {
         $sections = array(
             'overview' => array('Overview'),
         );
+        if (Fides_Wallet_EUDI_Registry::data($item) !== null) {
+            $sections['eudi-wallet'] = array(Fides_Wallet_EUDI_Registry::section_title());
+        }
         if ($tracker !== null) {
             $sections['eudi-landscape'] = array('EUDI landscape status');
         }
@@ -131,6 +134,9 @@ final class Fides_Wallet_Detail_Page {
           ?></p>
         <?php endif; ?>
         <?php echo self::tier_html($item, 'fides-cx-hero__tier'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+        <?php if (Fides_Wallet_EUDI_Registry::badge($item) !== '') : ?>
+          <p class="fides-cx-hero__eudireg"><a href="#eudi-wallet"><?php echo Fides_Wallet_EUDI_Registry::badge_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></p>
+        <?php endif; ?>
       </div>
       <div class="fides-cx-hero__side">
         <div class="fides-cx-hero__logo"><?php echo Fides_Wallet_Overview::logo_html($item, true); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
@@ -191,6 +197,8 @@ final class Fides_Wallet_Detail_Page {
           </aside>
         <?php endif; ?>
       </section>
+
+      <?php echo Fides_Wallet_EUDI_Registry::section_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
       <?php echo self::eudi_html($tracker); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 

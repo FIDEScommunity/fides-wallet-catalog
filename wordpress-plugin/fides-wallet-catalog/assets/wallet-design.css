@@ -247,3 +247,35 @@
     min-width: min(100%, 148px);
   }
 }
+
+/* European Commission EUDI Wallet registers: badges (text carries the status, colour only supports it) */
+.fides-cx-eudireg-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid #b7c6de; border-radius: 999px; background: #f2f6fb; color: #14233d; font-size: 0.6875rem; line-height: 1.125rem; font-weight: 700; white-space: nowrap; vertical-align: middle; }
+.fides-cx-eudireg-badge--candidate { border-color: #9dbdf0; background: #eaf2ff; color: #0a4fae; }
+.fides-cx-eudireg-badge--certified { border-color: #94cfae; background: #e7f6ee; color: #0f6b3c; }
+.fides-cx-hero__eudireg { margin: 8px 0 0; }
+.fides-cx-hero__eudireg .fides-cx-eudireg-badge, .fides-cx-eudireg__status .fides-cx-eudireg-badge { margin-left: 0; font-size: 0.8125rem; }
+
+/* Record page section */
+.fides-cx-wallet-detail .fides-cx-eudireg { box-sizing: border-box; padding: 24px; border: 1px solid var(--cx-line, #d6e0ed); border-radius: 8px; }
+.fides-cx-wallet-detail .fides-cx-eudireg .fides-cx-h2 { margin: 0 0 12px; }
+.fides-cx-eudireg__status { margin: 0 0 8px; }
+.fides-cx-eudireg__explain { margin: 0 0 16px; max-width: 72ch; color: #425873; }
+.fides-cx-eudireg__stale { margin: 0 0 16px; padding: 10px 12px; border: 1px solid #e3b866; border-radius: 6px; background: #fff7e8; color: #6b4a06; }
+.fides-cx-wallet-detail .fides-cx-eudireg .fides-cx-spec__row dd { overflow-wrap: anywhere; }
+.fides-cx-eudireg__sub { display: block; color: #425873; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; }
+.fides-cx-eudireg__list { margin: 0; padding: 0; list-style: none; }
+.fides-cx-eudireg__list li + li { margin-top: 8px; }
+.fides-cx-eudireg__functions, .fides-cx-eudireg__version { margin-top: 16px; }
+.fides-cx-eudireg summary { cursor: pointer; font-weight: 700; color: var(--cx-link, #075dcc); }
+.fides-cx-eudireg summary:focus-visible { outline: 2px solid var(--fides-ds-brand, #0a6ef3); outline-offset: 2px; }
+.fides-cx-eudireg__functions table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 0.875rem; }
+.fides-cx-eudireg__functions th, .fides-cx-eudireg__functions td { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--cx-line, #d6e0ed); background: transparent; text-align: left; vertical-align: top; }
+.fides-cx-eudireg__functions tbody th { font-weight: 500; }
+.fides-cx-eudireg__sources { margin-top: 20px; }
+@media (max-width: 599.98px) {
+  .fides-cx-wallet-detail .fides-cx-eudireg { padding: 16px; }
+  .fides-cx-eudireg__functions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fides-cx-eudireg__functions tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--cx-line, #d6e0ed); }
+  .fides-cx-wallet-detail .fides-cx-eudireg__functions th, .fides-cx-wallet-detail .fides-cx-eudireg__functions td { display: block; padding: 2px 0; border: 0; }
+  .fides-cx-eudireg__functions td::before { content: attr(data-label) ": "; color: #425873; }
+}

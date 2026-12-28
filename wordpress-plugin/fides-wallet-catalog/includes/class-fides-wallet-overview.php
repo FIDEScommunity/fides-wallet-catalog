@@ -382,7 +382,7 @@ final class Fides_Wallet_Overview {
         return '<article class="fides-cx-card" data-wallet-id="' . esc_attr($id) . '"' . Fides_Wallet_Design::analytics_attrs($item) . '>'
             . '<div class="fides-cx-card__logo">' . self::logo_html($item, $eager) . '</div>'
             . '<div class="fides-cx-card__body">'
-            . '<h3 class="fides-cx-card__title"><a class="fides-cx-card__link" href="' . esc_url(Fides_Wallet_Design::detail_url($id)) . '">' . esc_html($name) . '</a></h3>'
+            . '<h3 class="fides-cx-card__title"><a class="fides-cx-card__link" href="' . esc_url(Fides_Wallet_Design::detail_url($id)) . '">' . esc_html($name) . '</a>' . Fides_Wallet_EUDI_Registry::badge_html($item) . '</h3>'
             . ($provider !== '' || $country !== '' ? '<p class="fides-cx-card__provider">' . Fides_Wallet_Design::provider_line_html($provider, $country) . '</p>' : '')
             . ($meta ? '<p class="fides-cx-card__meta">' . esc_html(implode(' · ', $meta)) . '</p>' : '')
             . '</div>'
