@@ -141,14 +141,7 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
             }
 
             if (! is_user_logged_in()) {
-                wp_enqueue_style('fides-wallet-form');
-                $login_url = self::form_login_url();
-                return self::state_intro($mode) . sprintf(
-                    '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-org-form-login-link" href="%s">%s</a></p></div>',
-                    esc_html__('You must be signed in to submit wallet catalog changes.', 'fides-wallet-catalog'),
-                    esc_url($login_url),
-                    esc_html__('Sign in to continue', 'fides-wallet-catalog')
-                );
+                return self::signin_notice($mode);
             }
 
             $user = wp_get_current_user();
@@ -256,6 +249,22 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
             return $mode === 'update'
                 ? __('Propose changes to a personal or business wallet listing. Every change is reviewed before publication and helps the community discover existing solutions from all over the world.', 'fides-wallet-catalog')
                 : __('Submit a personal or business wallet for review before it appears in the catalog. Your submission helps the community discover existing solutions from all over the world.', 'fides-wallet-catalog');
+        }
+
+        private static function signin_notice(string $mode): string {
+            $account = $mode === 'update'
+                ? __('You need a FIDES Community account to suggest a wallet update.', 'fides-wallet-catalog')
+                : __('You need a FIDES Community account to submit a wallet.', 'fides-wallet-catalog');
+            $args = array(
+                'title'     => self::page_title($mode),
+                'account'   => $account,
+                'login_url' => self::form_login_url(),
+                'narrow'    => __('Adding and updating a wallet works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.', 'fides-wallet-catalog'),
+            );
+            if (class_exists('Fides_CX_Shell')) {
+                return Fides_CX_Shell::signin_notice($args);
+            }
+            return self::state_intro($mode) . '<div class="fides-use-case-card"><p>' . esc_html($account) . '</p><p><a class="fides-org-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-wallet-catalog') . '</a></p></div>';
         }
 
         /** Heading and introduction for the states without a form (signed out, not allowed, unavailable). */

@@ -713,7 +713,30 @@ final class Fides_Wallet_Design {
     }
 
     public static function organization_catalog_url(): string {
-        return self::http_url((string) get_option('fides_wallet_organization_url', 'https://fides.community/ecosystem-explorer/organization-catalog/'));
+        $candidates = array(
+            (string) get_option('fides_wallet_organization_url', ''),
+            (string) get_option('fides_wallet_catalog_organization_catalog_url', ''),
+        );
+        foreach ($candidates as $candidate) {
+            $url = self::http_url($candidate);
+            if ($url === '' || self::legacy_organization_catalog_url($url)) {
+                continue;
+            }
+            return $url;
+        }
+        if (class_exists('Fides_DS_Site_Shell')) {
+            $url = Fides_DS_Site_Shell::url('/organizations/');
+            if ($url !== '') {
+                return $url;
+            }
+        }
+        return home_url('/organizations/');
+    }
+
+    /** The former catalog path redirects to /organizations/. */
+    private static function legacy_organization_catalog_url(string $url): bool {
+        $path = (string) wp_parse_url($url, PHP_URL_PATH);
+        return untrailingslashit($path) === '/ecosystem-explorer/organization-catalog';
     }
 
     /** Organization profile URL when the provider is in the loaded organization catalog, else ''. */
