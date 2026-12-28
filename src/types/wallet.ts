@@ -1,3 +1,4 @@
+import type { EudiRegistryEnrichment, EudiRegistrySource } from './eudiRegistry.js';
 // Types for the FIDES Wallet Catalog
 
 import type {
@@ -209,6 +210,8 @@ export interface NormalizedWallet extends Wallet {
   source?: 'local' | 'github' | 'did'; // Where the catalog was fetched from
   /** Present only in aggregated.json when matched to iGrant tracker. */
   eudiTracker?: EudiTrackerEnrichment;
+  /** European Commission register data (aggregated output only). */
+  eudiRegistry?: EudiRegistryEnrichment;
 }
 
 // Registry entry for registered providers
@@ -226,6 +229,7 @@ export interface RegistryEntry {
 export interface AggregatedCatalog {
   wallets: NormalizedWallet[];
   providers: WalletProvider[];
+  eudiRegistrySources?: EudiRegistrySource[];
   lastUpdated: string;
   stats: {
     totalWallets: number;

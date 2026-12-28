@@ -25,6 +25,7 @@ import type {
   WalletProvider
 } from '../types/wallet.js';
 import { enrichWalletsWithEudiTracker } from './eudiTrackerEnrichment.js';
+import { enrichWalletsWithEudiRegistry } from './eudiRegistryEnrichment.js';
 
 // Load schema
 const schemaPath = path.join(process.cwd(), 'schemas/wallet-catalog.schema.json');
@@ -994,13 +995,19 @@ async function crawl(): Promise<void> {
 
   // Deduplicate (prefer DID > GitHub > EU Landscape > Local)
   const dedupedWallets = deduplicateWallets(allWallets);
-  const enrichedWallets = await enrichWalletsWithEudiTracker(dedupedWallets);
+  const trackedWallets = await enrichWalletsWithEudiTracker(dedupedWallets);
+  // Reads the committed aggregated.json first, so a failing register keeps its last validated data.
+  const { wallets: enrichedWallets, sources: eudiRegistrySources } = await enrichWalletsWithEudiRegistry(
+    trackedWallets,
+    CONFIG.aggregatedPath
+  );
   const proWalletCount = enrichedWallets.filter((w) => w.catalogTier === 'Pro').length;
   
   // Create aggregated data
   const aggregated: AggregatedCatalog = {
     wallets: enrichedWallets,
     providers: Array.from(allProviders.values()),
+    eudiRegistrySources,
     lastUpdated: new Date().toISOString(),
     stats: calculateStats(enrichedWallets)
   };
