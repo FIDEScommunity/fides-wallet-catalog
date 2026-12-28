@@ -20,18 +20,18 @@ for (const wallet of wallets) {
   if (wallet.eudiRegistry) overlay[`${wallet.orgId}:${wallet.id}`] = { eudiRegistry: wallet.eudiRegistry };
 }
 
-// Text corrections from the community files that the next crawl will publish.
-for (const slug of ['luxembourg', 'finland', 'croatia']) {
+// Only the text a reviewer needs to see the record under its registered name. Websites and records without a register
+// link (Croatia, Spain) are left as published; those corrections go through the normal catalog pull requests.
+const PREVIEW_FIELDS: Record<string, string[]> = {
+  luxembourg: ['name', 'description'],
+  finland: ['name', 'description'],
+};
+for (const [slug, fields] of Object.entries(PREVIEW_FIELDS)) {
   const file = JSON.parse(await fs.readFile(path.join(root, `community-catalogs/${slug}/wallet-catalog.json`), 'utf-8'));
   for (const wallet of file.wallets) {
     const key = `${file.orgId}:${wallet.id}`;
-    overlay[key] = {
-      ...overlay[key],
-      name: wallet.name,
-      description: wallet.description,
-      website: wallet.website,
-      releaseDate: wallet.releaseDate ?? null,
-    };
+    if (!overlay[key]) continue;
+    for (const field of fields) overlay[key][field] = wallet[field] ?? null;
   }
 }
 
