@@ -591,13 +591,13 @@ final class Fides_Wallet_Detail_Page {
         return $map[ $status ] ?? 'fides-cx-eudi__badge--unknown';
     }
 
-    /** ISO date → "11 December 2026"; empty or unparseable input returns ''. */
+    /** ISO date → "11 Dec 2026", the same short form as the registry check date. */
     private static function tracker_date_label(string $iso): string {
         if ($iso === '') {
             return '';
         }
         $ts = strtotime($iso . (preg_match('/^\d{4}-\d{2}-\d{2}$/', $iso) ? ' UTC' : ''));
-        return $ts ? gmdate('j F Y', $ts) : $iso;
+        return $ts ? date_i18n('j M Y', $ts, true) : $iso;
     }
 
     /**

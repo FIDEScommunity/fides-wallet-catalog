@@ -249,18 +249,40 @@ final class Fides_Wallet_EUDI_Registry {
         return $rows;
     }
 
+    /**
+     * Same 18px status marks as Interop Profiles. Copied here so the wallet page
+     * does not depend on that plugin at runtime.
+     * Yes and No use the colours named for this registry matrix. Not provided
+     * keeps the existing neutral Interop colours.
+     */
+    private static function mark_icon(string $status): string {
+        $icons = array(
+            'yes'     => array('#DDF5EA', '#117550', 'M4.7 9.2L7.6 12L13.3 6'),
+            'no'      => array('#E9EFF6', '#415979', 'M5.2 9H12.8'),
+            'unknown' => array('#F3F5F8', '#475F79', 'M6.5 6.7a2.5 2.5 0 1 1 4.1 1.8Q9 9.4 9 10.5M9 13h.01'),
+        );
+        list($fill, $stroke, $path) = $icons[ $status ];
+        return '<svg class="fides-cx-eudireg__icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">'
+            . '<circle cx="9" cy="9" r="9" fill="' . $fill . '"/>'
+            . '<path d="' . $path . '" fill="none" stroke="' . $stroke . '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+            . '</svg>';
+    }
+
     private static function mark($value, string $kind): string {
         $d = 'fides-wallet-catalog';
         if ($value === true) {
-            $text = __('Yes', $d);
-            return '<span class="fides-cx-mark fides-cx-mark--yes"><span aria-hidden="true">✓</span><span class="fides-cx-eudireg__marktext">' . esc_html($text) . '</span><span class="fides-ds-visually-hidden"> ' . esc_html($kind . ': ' . $text) . '</span></span>';
+            $status = 'yes';
+            $text   = __('Yes', $d);
+        } elseif ($value === false) {
+            $status = 'no';
+            $text   = __('No', $d);
+        } else {
+            $status = 'unknown';
+            $text   = __('Not provided', $d);
         }
-        if ($value === false) {
-            $text = __('No', $d);
-            return '<span class="fides-cx-mark fides-cx-mark--no"><span aria-hidden="true">−</span><span class="fides-cx-eudireg__marktext">' . esc_html($text) . '</span><span class="fides-ds-visually-hidden"> ' . esc_html($kind . ': ' . $text) . '</span></span>';
-        }
-        $text = __('Not provided', $d);
-        return '<span class="fides-cx-mark fides-cx-mark--unknown"><span aria-hidden="true">?</span><span class="fides-cx-eudireg__marktext">' . esc_html($text) . '</span><span class="fides-ds-visually-hidden"> ' . esc_html($kind . ': ' . $text) . '</span></span>';
+        return '<span class="fides-cx-mark fides-cx-mark--' . $status . '">' . self::mark_icon($status)
+            . '<span class="fides-cx-eudireg__marktext">' . esc_html($text) . '</span>'
+            . '<span class="fides-ds-visually-hidden"> ' . esc_html($kind . ': ' . $text) . '</span></span>';
     }
 
     private static function list_value(?array $version): string {
@@ -603,7 +625,7 @@ final class Fides_Wallet_EUDI_Registry {
         $source  = '<p class="fides-cx-eudireg__source">' . self::link((string) ($data['dashboardUrl'] ?? ''), __('European Commission', $d));
         if ($checked !== '') {
             /* translators: %s: date of the last successful check. */
-            $source .= ' <span>' . esc_html(sprintf(__('Checked %s', $d), $checked)) . '</span>';
+            $source .= ' <span class="fides-cx-eudireg__checked">' . esc_html(sprintf(__('Checked %s', $d), $checked)) . '</span>';
         }
         $source .= '</p>';
 

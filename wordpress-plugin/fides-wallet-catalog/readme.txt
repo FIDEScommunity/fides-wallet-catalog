@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.17.2
+Stable tag: 2.17.3
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,9 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.17.3 =
+* EUDI Registry panel keeps 16px inner spacing. Functionality marks use the round Interop Profiles icons. Registry and landscape source lines share the same type, colour and short date.
 
 = 2.17.2 =
 * EUDI Registry and EUDI landscape on the wallet page follow the compact catalog layout. Functionalities and registration details start closed. KPI labels use the singular form for one result.

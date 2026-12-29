@@ -117,27 +117,55 @@
   background: #e6e9ef;
   color: #5a6b82;
 }
-.fides-cx-wallet-detail .fides-cx-eudi__source {
+.fides-cx-wallet-detail .fides-cx-eudi__source,
+.fides-cx-wallet-detail .fides-cx-eudireg__source {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 12px;
-  margin: 4px 0 0;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  color: #435b7c;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
 }
-.fides-cx-wallet-detail .fides-cx-eudi__updated {
+.fides-cx-wallet-detail .fides-cx-eudi__updated,
+.fides-cx-wallet-detail .fides-cx-eudireg__checked {
   margin: 0;
   color: #435b7c;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
 }
-.fides-cx-wallet-detail .fides-cx-eudi__tracker {
-  color: #075dcc !important;
-  font-size: 0.875rem;
-  line-height: 1.375rem;
+.fides-cx-wallet-detail .fides-cx-eudi__tracker,
+.fides-cx-wallet-detail .fides-cx-eudireg__source a {
+  color: #075bc4 !important;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.fides-cx-wallet-detail .fides-cx-eudi__tracker:hover { text-decoration-thickness: 2px; }
+/* The design system drops the underline on hover when the arrow is a sibling span.
+   These source links keep the label as text, so restore the underline here. */
+.fides-ds.fides-cx-wallet-detail .fides-cx-eudi__tracker:hover,
+.fides-ds.fides-cx-wallet-detail .fides-cx-eudireg__source a:hover {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+}
+.fides-cx-wallet-detail .fides-cx-eudi__tracker:focus-visible,
+.fides-cx-wallet-detail .fides-cx-eudireg__source a:focus-visible {
+  outline: 2px solid var(--fides-ds-brand, #0a6ef3);
+  outline-offset: 2px;
+}
+@media (max-width: 899.98px) {
+  .fides-cx-wallet-detail .fides-cx-eudi__source,
+  .fides-cx-wallet-detail .fides-cx-eudireg__source {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
 .fides-cx-wallet-detail .fides-cx-eudi__notes {
   flex: 1 1 auto;
   min-width: 0;
@@ -280,16 +308,25 @@
 @media (min-width: 900px) {
   .fides-cx-eudireg__summary { flex-direction: row; align-items: center; gap: 32px; }
 }
-.fides-cx-eudireg__lists { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; width: 100%; margin: 0; padding: 16px; border-radius: 6px; background: #f3f6fb; }
-@media (min-width: 900px) { .fides-cx-eudireg__lists { width: 322px; flex: 0 0 322px; } }
+/* .fides-ds sets padding: 0 on dl, which beats a single class. Keep the 16px inset here. */
+.fides-cx-wallet-detail .fides-cx-eudireg__lists { box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; width: 100%; margin: 0; padding: 16px; border-radius: 6px; background: #f3f6fb; }
+@media (min-width: 900px) { .fides-cx-wallet-detail .fides-cx-eudireg__lists { width: 322px; flex: 0 0 322px; } }
 .fides-cx-eudireg__lists div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--cx-line, #d6e0ed); }
 .fides-cx-eudireg__lists dt, .fides-cx-eudireg__label { margin: 0; color: #435b7c; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
 .fides-cx-eudireg__lists dd { margin: 0; color: var(--cx-ink, #14233d); font-size: 1.0625rem; line-height: 1.4375rem; font-weight: 650; }
 .fides-cx-eudireg__explain { min-width: 0; }
 .fides-cx-eudireg__explain h3 { margin: 0 0 8px; color: var(--cx-ink, #14233d); font-size: 1.125rem; line-height: 1.5rem; font-weight: 650; }
 .fides-cx-eudireg__explain p { margin: 0; max-width: 670px; color: #435b7c; font-size: 1rem; line-height: 1.375rem; }
-.fides-cx-eudireg__source { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px !important; font-size: 0.875rem; line-height: 1.25rem; }
-.fides-cx-eudireg__source a, .fides-cx-eudireg a { color: var(--cx-link, #075dcc); font-weight: 600; }
+.fides-cx-eudireg a { color: var(--cx-link, #075dcc); font-weight: 600; }
+.fides-cx-wallet-detail .fides-cx-section--eudireg + .fides-cx-section--eudi { border-top: 0; }
+.fides-cx-wallet-detail .fides-cx-eudireg .fides-cx-h2,
+.fides-cx-wallet-detail .fides-cx-eudi .fides-cx-h2 {
+  margin: 0;
+  color: #14233d;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
 .fides-cx-eudireg__warn { margin: 0; padding: 10px 12px; border-radius: 6px; }
 .fides-cx-eudireg__warn--suspended, .fides-cx-eudireg__warn--stale { border: 1px solid #e3b866; background: #fff7e8; color: #6b4a06; }
 .fides-cx-eudireg__warn--withdrawn { border: 1px solid #e3a0a8; background: #fff1f2; color: #a42b38; }
@@ -310,8 +347,18 @@
 .fides-cx-eudireg__matrix thead th:first-child, .fides-cx-eudireg__matrix tbody th { width: 62%; }
 .fides-cx-eudireg__matrix tbody th { background: #f3f7fc; color: var(--cx-ink, #14233d); font-weight: 500; }
 .fides-cx-eudireg__matrix thead th:nth-child(2), .fides-cx-eudireg__matrix thead th:nth-child(3), .fides-cx-eudireg__matrix td { width: 19%; }
-.fides-cx-eudireg__matrix .fides-cx-mark--yes { color: #106544; }
-.fides-cx-eudireg__matrix .fides-cx-mark--no, .fides-cx-eudireg__matrix .fides-cx-mark--unknown { color: #435b7c; }
+.fides-cx-eudireg .fides-cx-mark { gap: 8px; font-weight: 500; }
+.fides-cx-eudireg .fides-cx-eudireg__icon { display: block; flex: 0 0 18px; width: 18px; height: 18px; }
+.fides-cx-eudireg .fides-cx-mark--yes,
+.fides-cx-eudireg .fides-cx-mark--yes .fides-cx-eudireg__marktext { color: #117550; }
+.fides-cx-eudireg .fides-cx-mark--no,
+.fides-cx-eudireg .fides-cx-mark--no .fides-cx-eudireg__marktext,
+.fides-cx-eudireg .fides-cx-mark--unknown,
+.fides-cx-eudireg .fides-cx-mark--unknown .fides-cx-eudireg__marktext { color: #415979; }
+/* The shared shell paints a bare minus red. These marks use the Interop SVG instead. */
+.fides-cx-eudireg .fides-cx-mark--no [aria-hidden],
+.fides-cx-eudireg .fides-cx-mark--yes [aria-hidden],
+.fides-cx-eudireg .fides-cx-mark--unknown [aria-hidden] { color: inherit; }
 .fides-cx-eudireg__official { margin-top: 12px; }
 .fides-cx-eudireg__official summary { cursor: pointer; color: var(--cx-link, #075dcc); font-weight: 600; }
 .fides-cx-eudireg__official ul { margin: 8px 0 0; padding-left: 1.1em; color: #435b7c; }
@@ -330,12 +377,21 @@
   .fides-cx-wallet-detail .fides-cx-eudireg, .fides-cx-wallet-detail .fides-cx-eudi { padding: 16px; }
   .fides-cx-wallet-detail .fides-cx-eudi__meta { max-width: none; }
   .fides-cx-eudireg__facts { grid-template-columns: 1fr; }
-  .fides-cx-eudireg__legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 10px; padding: 0; list-style: none; }
+  .fides-cx-wallet-detail .fides-cx-eudireg .fides-cx-h2,
+  .fides-cx-wallet-detail .fides-cx-eudi .fides-cx-h2 { font-size: 20px; line-height: 28px; }
+  .fides-cx-wallet-detail .fides-cx-eudireg__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 12px; padding: 0; list-style: none; color: #435b7c; font-size: 13px; line-height: 19px; font-weight: 500; }
+  .fides-cx-eudireg__legend li { display: flex; align-items: center; margin: 0; }
+  .fides-cx-eudireg__legend .fides-cx-mark { gap: 6px; align-items: center; }
+  .fides-cx-eudireg__legend .fides-cx-eudireg__marktext { color: #435b7c; font-weight: 500; }
   .fides-cx-eudireg__marktext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .fides-cx-eudireg__legend .fides-cx-eudireg__marktext { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .fides-cx-eudireg__matrix th, .fides-cx-eudireg__matrix td { padding: 9px 4px; }
+  .fides-cx-eudireg__matrix th, .fides-cx-eudireg__matrix td { padding: 9px 8px; }
   .fides-cx-eudireg__matrix thead th { font-size: 0.75rem; line-height: 1rem; white-space: nowrap; }
+  .fides-cx-eudireg__matrix tbody th { font-size: 13px; line-height: 19px; }
   .fides-cx-eudireg__matrix tbody th, .fides-cx-eudireg__matrix thead th:first-child { width: auto; white-space: normal; }
   .fides-cx-eudireg__matrix td, .fides-cx-eudireg__matrix thead th:nth-child(2), .fides-cx-eudireg__matrix thead th:nth-child(3) { width: 72px; text-align: center; }
   .fides-cx-eudireg__matrix .fides-cx-mark { justify-content: center; }
+}
+@media (max-width: 359.98px) {
+  .fides-cx-eudireg__legend { gap: 8px 16px; }
 }
