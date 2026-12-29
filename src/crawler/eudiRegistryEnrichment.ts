@@ -80,7 +80,7 @@ export interface EudiImportOptions {
 export const AWL_ANCHORED: ReadonlySet<EudiSourceKey> = new Set(['certifiedWallets', 'walletProviders', 'pidProviders']);
 
 export interface EudiWalletMap {
-  solutions: { countryCode: string; solutionId: string; wallet: string | null; state: 'confirmed' | 'pending' | 'unresolved' }[];
+  solutions: { countryCode: string; solutionId: string; wallet: string | null; state: 'confirmed' | 'pending' | 'unresolved'; national?: boolean }[];
   providers?: Record<string, string>;
 }
 

@@ -5,6 +5,7 @@
       "solutionId": "LU Wallet",
       "wallet": "org:luxembourg:national-eudi-wallet-luxembourg",
       "state": "confirmed",
+      "national": true,
       "verifiedAt": "2026-12-28",
       "evidence": ["https://walletz.lu"]
     },
@@ -13,6 +14,7 @@
       "solutionId": "FI-DVV-WALLET-01",
       "wallet": "org:finland:national-eudi-wallet-finland",
       "state": "confirmed",
+      "national": true,
       "verifiedAt": "2026-12-28",
       "evidence": ["https://dvv.fi/en/european-digital-identity-wallet"]
     },
@@ -21,6 +23,7 @@
       "solutionId": "CARTERA-DIGITAL",
       "wallet": "org:agencia-estatal-de-administracion-digital:cartera-digital-beta",
       "state": "confirmed",
+      "national": true,
       "verifiedAt": "2026-12-29",
       "evidence": [
         "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/930448024/ES.pdf",
@@ -32,6 +35,7 @@
       "solutionId": "HR-MPUDT-WALLET-01",
       "wallet": "org:croatia:national-eudi-wallet-croatia",
       "state": "confirmed",
+      "national": true,
       "verifiedAt": "2026-12-29",
       "evidence": [
         "https://narodne-novine.nn.hr/clanci/sluzbeni/2025_09_121_1725.html",

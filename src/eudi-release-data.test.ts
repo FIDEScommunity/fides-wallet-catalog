@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
+import { classifyNationalEudiWallets } from './crawler/nationalEudiWallets.js';
+import type { NormalizedWallet } from './types/wallet.js';
 
 const read = (file: string) => JSON.parse(readFileSync(path.join(process.cwd(), file), 'utf8'));
 const wallets = readdirSync(path.join(process.cwd(), 'community-catalogs'), { withFileTypes: true })
@@ -42,5 +44,14 @@ describe('EUDI release data: Spain and Croatia', () => {
     assert.equal(tracker.mappings[key], undefined);
     assert.ok(tracker.excluded[key]);
     assert.ok(!Object.keys(tracker.mappings).some((k) => k.endsWith(':certilia-wallet')));
+  });
+
+  it('classifies the four registered wallets as national, and not Certilia', async () => {
+    const input = wallets.map((w) => ({ ...w, type: (w as { type?: string }).type })) as unknown as NormalizedWallet[];
+    const national = (await classifyNationalEudiWallets(input)).filter((w) => w.nationalEudiWallet).map((w) => w.id);
+    for (const id of ['national-eudi-wallet-luxembourg', 'national-eudi-wallet-finland', 'cartera-digital-beta', 'national-eudi-wallet-croatia']) {
+      assert.equal(national.filter((n) => n === id).length, 1, id);
+    }
+    assert.ok(!national.includes('certilia-wallet'));
   });
 });
