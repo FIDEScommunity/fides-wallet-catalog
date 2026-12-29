@@ -705,7 +705,7 @@ if (! class_exists('Fides_Wallet_Catalog_SSR')) {
                 ob_start();
                 ?>
                 <section class="fides-ssr-detail__section fides-ssr-detail__section--eudi-landscape">
-                    <h2 class="fides-ssr-detail__section-title"><?php esc_html_e('EUDI landscape status', 'fides-wallet-catalog'); ?></h2>
+                    <h2 class="fides-ssr-detail__section-title"><?php esc_html_e('EUDI landscape', 'fides-wallet-catalog'); ?></h2>
                     <dl class="fides-ssr-detail__meta">
                         <dt><?php esc_html_e('Landscape status', 'fides-wallet-catalog'); ?></dt>
                         <dd><span class="fides-eudi-landscape-badge <?php echo esc_attr($badge_class); ?>"><?php echo esc_html($status); ?></span></dd>

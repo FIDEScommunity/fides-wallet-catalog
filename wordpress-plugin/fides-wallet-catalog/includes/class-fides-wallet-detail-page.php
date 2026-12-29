@@ -101,7 +101,7 @@ final class Fides_Wallet_Detail_Page {
             $sections['eudi-wallet'] = array(Fides_Wallet_EUDI_Registry::section_title());
         }
         if ($tracker !== null) {
-            $sections['eudi-landscape'] = array('EUDI landscape status');
+            $sections['eudi-landscape'] = array('EUDI landscape');
         }
         $sections['use-cases']      = array('Use cases');
         $sections['specifications'] = array('Specifications');
@@ -134,7 +134,7 @@ final class Fides_Wallet_Detail_Page {
           ?></p>
         <?php endif; ?>
         <?php echo self::tier_html($item, 'fides-cx-hero__tier'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-        <?php if (Fides_Wallet_EUDI_Registry::badge($item) !== '') : ?>
+        <?php if (Fides_Wallet_EUDI_Registry::badge_html($item) !== '') : ?>
           <p class="fides-cx-hero__eudireg"><a href="#eudi-wallet"><?php echo Fides_Wallet_EUDI_Registry::badge_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></p>
         <?php endif; ?>
       </div>
@@ -544,7 +544,7 @@ final class Fides_Wallet_Detail_Page {
 
         $meta = '';
         if ($status !== '') {
-            $meta .= '<div class="fides-cx-eudi__field"><div class="fides-cx-eudi__label">Landscape status</div>'
+            $meta .= '<div class="fides-cx-eudi__field"><div class="fides-cx-eudi__label">Deployment status</div>'
                 . '<span class="fides-cx-eudi__badge ' . esc_attr(self::eudi_status_badge_class($status)) . '">' . esc_html($status) . '</span></div>';
         }
         if ($level !== '') {
@@ -555,11 +555,6 @@ final class Fides_Wallet_Detail_Page {
             $meta .= '<div class="fides-cx-eudi__field"><div class="fides-cx-eudi__label">QTSP partner</div>'
                 . '<div class="fides-cx-eudi__value">' . Fides_Wallet_Design::qtsp_partners_html($qtsp, 'fides-cx-eudi__org') . '</div></div>';
         }
-        $meta .= '<div class="fides-cx-eudi__source">';
-        if ($date_label !== '') {
-            $meta .= '<p class="fides-cx-eudi__updated">Tracker updated ' . esc_html($date_label) . '</p>';
-        }
-        $meta .= self::external_link($link, 'iGrant EUDI Wallet Tracker', 'fides-cx-eudi__tracker') . '</div>';
 
         $notes_html = '';
         foreach (self::eudi_note_paragraphs($notes) as $paragraph) {
@@ -568,10 +563,15 @@ final class Fides_Wallet_Detail_Page {
         if ($notes_html === '') {
             $notes_html = '<p class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</p>';
         }
+        $notes_html .= '<p class="fides-cx-eudi__source">' . self::external_link($link, 'iGrant EUDI Wallet Tracker', 'fides-cx-eudi__tracker');
+        if ($date_label !== '') {
+            $notes_html .= ' <span class="fides-cx-eudi__updated">Updated ' . esc_html($date_label) . '</span>';
+        }
+        $notes_html .= '</p>';
 
         return '<section class="fides-cx-section fides-cx-section--eudi" id="eudi-landscape" aria-labelledby="eudi-landscape-title">'
             . '<div class="fides-cx-eudi">'
-            . '<h2 class="fides-cx-h2" id="eudi-landscape-title">EUDI landscape status</h2>'
+            . '<div class="fides-cx-eudi__heading"><h2 class="fides-cx-h2" id="eudi-landscape-title">EUDI landscape</h2><span class="fides-cx-eudi__by">iGrant</span></div>'
             . '<div class="fides-cx-eudi__body">'
             . '<aside class="fides-cx-eudi__meta">' . $meta . '</aside>'
             . '<div class="fides-cx-eudi__notes">' . $notes_html . '</div>'

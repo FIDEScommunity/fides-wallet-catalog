@@ -18,6 +18,18 @@
   "use strict";
 
   // Shared helpers and the whole record page behaviour live in fides-community-tools-tiles/assets/cx-shell.js.
+  function initRegistryFolds() {
+    Array.prototype.forEach.call(document.querySelectorAll(".fides-cx-eudireg__fold"), function (fold) {
+      var summary = fold.querySelector("summary");
+      if (!summary) return;
+      var sync = function () { summary.setAttribute("aria-expanded", fold.open ? "true" : "false"); };
+      sync();
+      fold.addEventListener("toggle", sync);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initRegistryFolds);
+  else initRegistryFolds();
+
   var cx = window.FidesCx;
   if (!cx) return;
   var WIDE = cx.WIDE;
@@ -397,6 +409,11 @@
       Array.prototype.forEach.call(root.querySelectorAll("[data-cx-kpi]"), function (el) {
         var key = el.getAttribute("data-cx-kpi");
         if (Object.prototype.hasOwnProperty.call(kpiValues, key)) el.textContent = String(kpiValues[key]);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll("[data-cx-kpi-label]"), function (el) {
+        var key = el.getAttribute("data-cx-kpi-label");
+        if (!Object.prototype.hasOwnProperty.call(kpiValues, key)) return;
+        el.textContent = kpiValues[key] === 1 ? (el.getAttribute("data-one") || el.textContent) : (el.getAttribute("data-many") || el.textContent);
       });
 
       /* Sidebar: option counts and visibility, group dots, badge, Clear */

@@ -27,6 +27,10 @@ final class Fides_Wallet_Overview {
     private const ICON_LIST    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>';
     private const ICON_CHECK   = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 
+    private static function kpi_label(string $key, int $count, string $label, string $one, string $many): string {
+        return '<span class="fides-cx-kpis__label" data-cx-kpi-label="' . esc_attr($key) . '" data-one="' . esc_attr($one) . '" data-many="' . esc_attr($many) . '">' . esc_html($label) . '</span>';
+    }
+
     /** Wording per wallet type: [singular, plural, title, list column, intro]. */
     private static function words(string $type): array {
         if ($type === 'organizational') {
@@ -249,14 +253,14 @@ final class Fides_Wallet_Overview {
 
         <div class="fides-cx-kpiblock fides-cx-wide-only">
         <ul class="fides-cx-kpis" data-cx-swap="kpis" data-no-dynamic-translation>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="total"><?php echo esc_html((string) $metrics['total']); ?></span><span class="fides-cx-kpis__label"><?php echo esc_html($words['title']); ?></span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="total"><?php echo esc_html((string) $metrics['total']); ?></span><?php echo self::kpi_label('total', (int) $metrics['total'], $type === 'organizational' ? _n('Business Wallet', 'Business Wallets', (int) $metrics['total'], 'fides-wallet-catalog') : _n('Personal Wallet', 'Personal Wallets', (int) $metrics['total'], 'fides-wallet-catalog'), $type === 'organizational' ? __('Business Wallet', 'fides-wallet-catalog') : __('Personal Wallet', 'fides-wallet-catalog'), $type === 'organizational' ? __('Business Wallets', 'fides-wallet-catalog') : __('Personal Wallets', 'fides-wallet-catalog')); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
           <?php if ($type === 'personal') : ?>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="eudi"><?php echo esc_html((string) $metrics['eudi']); ?></span><span class="fides-cx-kpis__label">National EUDI Wallets</span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="eudi"><?php echo esc_html((string) $metrics['eudi']); ?></span><?php echo self::kpi_label('eudi', (int) $metrics['eudi'], _n('National EUDI Wallet', 'National EUDI Wallets', (int) $metrics['eudi'], 'fides-wallet-catalog'), __('National EUDI Wallet', 'fides-wallet-catalog'), __('National EUDI Wallets', 'fides-wallet-catalog')); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
           <?php else : ?>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="added"><?php echo esc_html((string) $metrics['added']); ?></span><span class="fides-cx-kpis__label">New last 30 days</span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="added"><?php echo esc_html((string) $metrics['added']); ?></span><span class="fides-cx-kpis__label"><?php echo esc_html__('New last 30 days', 'fides-wallet-catalog'); ?></span></li>
           <?php endif; ?>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="countries"><?php echo esc_html((string) $metrics['countries']); ?></span><span class="fides-cx-kpis__label">Countries</span></li>
-          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="updated"><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label">Updated in the last 30 days</span></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="countries"><?php echo esc_html((string) $metrics['countries']); ?></span><?php echo self::kpi_label('countries', (int) $metrics['countries'], _n('Country', 'Countries', (int) $metrics['countries'], 'fides-wallet-catalog'), __('Country', 'fides-wallet-catalog'), __('Countries', 'fides-wallet-catalog')); // phpcs:ignore WordPress.Security.EscapeOutput ?></li>
+          <li><span class="fides-cx-kpis__value" data-no-translation data-cx-kpi="updated"><?php echo esc_html((string) $metrics['updated']); ?></span><span class="fides-cx-kpis__label"><?php echo esc_html__('Updated in the last 30 days', 'fides-wallet-catalog'); ?></span></li>
         </ul>
         </div>
 
