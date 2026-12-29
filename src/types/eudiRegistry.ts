@@ -12,8 +12,14 @@ export type EudiSourceKey =
 
 export type EudiRegisterType = 'candidate' | 'certified';
 
-/** `awl`: the Anchor Wallet List points to this list. `pinned-signer`: signature checked, no AWL pointer. */
+/**
+ * `awl`: the Anchor Wallet List points to this list and the signer matches that pointer.
+ * `pinned-signer`: signature checked against the Official Journal certificates; this list is outside the AWL.
+ */
 export type EudiAnchoring = 'awl' | 'pinned-signer';
+
+/** What was actually checked. A valid signature is not the same as a verified signer or a validated chain. */
+export type EudiRevocation = 'good' | 'revoked' | 'unavailable' | 'not-checked';
 
 export type EudiFreshness = 'current' | 'stale' | 'unknown';
 
@@ -57,6 +63,9 @@ export interface EudiRegistrySourceRef {
   freshness: EudiFreshness;
   signatureVerified: boolean;
   anchoring: EudiAnchoring;
+  nextUpdate?: string;
+  chainVerified?: boolean;
+  revocation?: EudiRevocation;
 }
 
 export interface EudiRegistryEnrichment {
@@ -104,6 +113,10 @@ export interface EudiRegistrySource {
   signerSha256?: string;
   signatureVerified?: boolean;
   anchoring?: EudiAnchoring;
+  /** SHA-256 of the verified payload. Same sequence number with a different hash is refused. */
+  contentSha256?: string;
+  chainVerified?: boolean;
+  revocation?: EudiRevocation;
   freshness: EudiFreshness;
   solutions?: EudiListedSolution[];
   providers?: EudiListedProvider[];

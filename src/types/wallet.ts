@@ -230,6 +230,8 @@ export interface AggregatedCatalog {
   wallets: NormalizedWallet[];
   providers: WalletProvider[];
   eudiRegistrySources?: EudiRegistrySource[];
+  /** Last accepted Anchor Wallet List sequence and payload hash. Used to refuse a rollback. */
+  eudiRegistrySync?: { awlSequence?: number; awlHash?: string; lastSuccessfulSyncAt?: string };
   lastUpdated: string;
   stats: {
     totalWallets: number;

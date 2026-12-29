@@ -20,6 +20,7 @@ const FIXTURES = path.join(process.cwd(), 'tests/fixtures/eudi-registry');
 const NOW = new Date('2026-12-28T12:00:00Z');
 const real = (url: string): string => readFileSync(path.join(FIXTURES, `${path.basename(url, '.json')}.jws`), 'utf8');
 const fetchReal = async (url: string) => real(url);
+const trustOk = async () => ({ chainVerified: true, revocation: 'good' as const });
 const map = JSON.parse(readFileSync(path.join(process.cwd(), 'data/eudi-registry-wallet-map.json'), 'utf8')) as EudiWalletMap;
 
 const wallet = (orgId: string, id: string): NormalizedWallet =>
@@ -53,17 +54,29 @@ const payloadOf = (key: EudiSourceKey) =>
   JSON.parse(Buffer.from(real(SOURCES[key].url).split('.')[1]!, 'base64url').toString('utf8'));
 
 /** All lists from the real fixtures, with some replaced by synthetic ones. The AWL is absent in this mode. */
+const syntheticAwl = () => signed({
+  LoTE: {
+    ListAndSchemeInformation: {
+      LoTESequenceNumber: 1,
+      NextUpdate: '2027-06-01T00:00:00Z',
+      PointersToOtherLoTE: ['certifiedWallets', 'walletProviders', 'pidProviders'].map((key) => ({
+        LoTELocation: SOURCES[key as EudiSourceKey].url,
+        ServiceDigitalIdentities: [{ X509Certificates: [{ val: testCert.raw.toString('base64') }] }],
+      })),
+    },
+  },
+});
 const synthetic = (replace: Partial<Record<EudiSourceKey, unknown>>) => async (url: string) => {
-  if (url === AWL_URL) throw new Error('no AWL');
+  if (url === AWL_URL) return syntheticAwl();
   const key = (Object.keys(SOURCES) as EudiSourceKey[]).find((k) => SOURCES[k].url === url)!;
-  return key in replace ? signed(replace[key]) : real(url);
+  return signed(key in replace ? replace[key] : payloadOf(key));
 };
 const run = (fetchText: (url: string) => Promise<string>, previous = [] as Awaited<ReturnType<typeof importEudiRegistry>>) =>
-  importEudiRegistry(previous, { now: testNow < NOW ? NOW : testNow, fetchText, pinnedSigners: testPin });
+  importEudiRegistry(previous, { now: testNow < NOW ? NOW : testNow, fetchText, pinnedSigners: testPin, signerTrust: trustOk });
 
 describe('EUDI registry import (captured official lists)', () => {
   it('verifies all six lists and separates AWL anchoring from a signature check', async () => {
-    const sources = await importEudiRegistry([], { now: NOW, fetchText: fetchReal });
+    const sources = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
     assert.deepEqual(sources.map((s) => s.importStatus), Array(6).fill('ok'));
     for (const key of ['certifiedWallets', 'walletProviders', 'pidProviders'] as EudiSourceKey[]) {
       assert.equal(source(sources, key).anchoring, 'awl');
@@ -75,7 +88,7 @@ describe('EUDI registry import (captured official lists)', () => {
   });
 
   it('enriches confirmed mappings only', async () => {
-    const sources = await importEudiRegistry([], { now: NOW, fetchText: fetchReal });
+    const sources = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
     const out = applyEudiRegistry(wallets, sources, map);
     assert.deepEqual(out.filter((w) => w.eudiRegistry).map((w) => w.id),
       ['national-eudi-wallet-luxembourg', 'national-eudi-wallet-finland']);
@@ -127,9 +140,9 @@ describe('EUDI registry rules', () => {
   ];
   for (const [name, fetchText] of failures) {
     it(`keeps the last validated data when a register is ${name}`, async () => {
-      const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal });
+      const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
       const later = new Date('2026-12-29T12:00:00Z');
-      const sources = await importEudiRegistry(good, { now: later, fetchText });
+      const sources = await importEudiRegistry(good, { now: later, fetchText, signerTrust: trustOk });
       const candidate = source(sources, 'candidateWallets');
       assert.equal(candidate.importStatus, 'failed');
       assert.equal(candidate.freshness, 'stale');
@@ -143,7 +156,7 @@ describe('EUDI registry rules', () => {
   }
 
   it('rejects a lower sequence number and a changed list key instead of reading it as empty', async () => {
-    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal });
+    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
     const older = payloadOf('candidateWallets');
     older.LoCW.ListAndSchemeInformation.ListSequenceNumber = 1;
     assert.match(source(await run(synthetic({ candidateWallets: older }), good), 'candidateWallets').error!, /went back/);
@@ -155,6 +168,7 @@ describe('EUDI registry rules', () => {
   it('reports unknown, not "not listed", when the certified register never imported', async () => {
     const sources = await importEudiRegistry([], {
       now: NOW,
+      signerTrust: trustOk,
       fetchText: async (url) => {
         if (url === SOURCES.certifiedWallets.url) throw new Error('timeout');
         return real(url);
@@ -164,7 +178,7 @@ describe('EUDI registry rules', () => {
   });
 
   it('marks a solution that left both verified registers as not listed, keeping its history', async () => {
-    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal });
+    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
     const enriched = applyEudiRegistry(wallets, good, map);
     const emptied = payloadOf('candidateWallets');
     delete emptied.LoCW.CertifiedWalletList;
@@ -173,5 +187,92 @@ describe('EUDI registry rules', () => {
     const lu = applyEudiRegistry(wallets, sources, map, enriched)[0]!.eudiRegistry!;
     assert.equal(lu.listingStatus, 'not_listed');
     assert.equal(lu.versions.length, 1);
+  });
+
+  it('does not accept an AWL-anchored list when the Anchor Wallet List fails', async () => {
+    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
+    const sources = await importEudiRegistry(good, {
+      now: NOW,
+      signerTrust: trustOk,
+      fetchText: async (url) => {
+        if (url === AWL_URL) throw new Error('AWL down');
+        return real(url);
+      },
+    });
+    const certified = source(sources, 'certifiedWallets');
+    assert.equal(certified.importStatus, 'failed');
+    assert.match(certified.error!, /Anchor Wallet List/);
+    assert.equal(certified.freshness, 'stale');
+    assert.equal(source(sources, 'candidateWallets').importStatus, 'ok');
+    assert.equal(source(sources, 'candidateWallets').anchoring, 'pinned-signer');
+  });
+
+  it('refuses a changed document that reuses the same sequence number', async () => {
+    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
+    const changed = payloadOf('candidateWallets');
+    changed.LoCW.CertifiedWalletList[0].WalletName = [{ lang: 'en', value: 'Changed' }];
+    const failed = source(await run(synthetic({ candidateWallets: changed }), good), 'candidateWallets');
+    assert.equal(failed.importStatus, 'failed');
+    assert.match(failed.error!, /unchanged but the document changed/);
+  });
+
+  it('keeps suspension visible and does not treat a disappeared record as withdrawn', async () => {
+    const sources = await run(synthetic({ certifiedWallets: certifiedList('suspended') }));
+    const lu = applyEudiRegistry(wallets, sources, map)[0]!.eudiRegistry!;
+    assert.equal(lu.versions.find((version) => version.register === 'certified')!.statusCode, 'suspended');
+    assert.equal(lu.listingStatus, 'certified');
+  });
+
+  it('marks a list stale after its NextUpdate and recovers on the next valid import', async () => {
+    const payload = payloadOf('candidateWallets');
+    payload.LoCW.ListAndSchemeInformation.NextUpdate = '2026-12-01T00:00:00Z';
+    const expired = source(await run(synthetic({ candidateWallets: payload })), 'candidateWallets');
+    assert.equal(expired.importStatus, 'ok');
+    assert.equal(expired.freshness, 'stale');
+    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
+    const delayed = await importEudiRegistry(good, {
+      now: NOW,
+      signerTrust: trustOk,
+      fetchText: async () => { throw new Error('HTTP 500'); },
+    });
+    assert.equal(source(delayed, 'candidateWallets').freshness, 'stale');
+    const recovered = source(await importEudiRegistry(delayed, { now: NOW, fetchText: fetchReal, signerTrust: trustOk }), 'candidateWallets');
+    assert.equal(recovered.importStatus, 'ok');
+    assert.equal(recovered.freshness, 'current');
+  });
+
+  it('keeps wallet data current when only a provider list fails', async () => {
+    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
+    const sources = await importEudiRegistry(good, {
+      now: NOW,
+      signerTrust: trustOk,
+      fetchText: async (url) => {
+        if (url === SOURCES.walletProviders.url) throw new Error('provider down');
+        return real(url);
+      },
+    });
+    assert.equal(source(sources, 'walletProviders').freshness, 'stale');
+    assert.equal(applyEudiRegistry(wallets, sources, map)[0]!.eudiRegistry!.freshness, 'current');
+  });
+
+  it('does not fetch registers when synchronisation is disabled', async () => {
+    const good = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
+    const sources = await importEudiRegistry(good, {
+      now: NOW,
+      enabled: false,
+      fetchText: async () => { throw new Error('should not fetch'); },
+    });
+    assert.equal(source(sources, 'candidateWallets').freshness, 'stale');
+    assert.equal(source(sources, 'candidateWallets').solutions!.length, 4);
+  });
+
+  it('refuses a signer whose revocation status cannot be confirmed', async () => {
+    const sources = await importEudiRegistry([], {
+      now: NOW,
+      fetchText: fetchReal,
+      signerTrust: async () => ({ chainVerified: true, revocation: 'unavailable' }),
+    });
+    assert.equal(source(sources, 'candidateWallets').importStatus, 'failed');
+    assert.match(source(sources, 'candidateWallets').error!, /revocation/);
   });
 });

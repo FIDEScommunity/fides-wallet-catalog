@@ -997,10 +997,38 @@ async function crawl(): Promise<void> {
   const dedupedWallets = deduplicateWallets(allWallets);
   const trackedWallets = await enrichWalletsWithEudiTracker(dedupedWallets);
   // Reads the committed aggregated.json first, so a failing register keeps its last validated data.
-  const { wallets: enrichedWallets, sources: eudiRegistrySources } = await enrichWalletsWithEudiRegistry(
+  const { wallets: enrichedWallets, sources: eudiRegistrySources, report: eudiRegistryReport, sync: eudiRegistrySync } = await enrichWalletsWithEudiRegistry(
     trackedWallets,
     CONFIG.aggregatedPath
   );
+  const reportPath = path.join(path.dirname(CONFIG.aggregatedPath), 'eudi-registry-sync-report.json');
+  await fs.writeFile(reportPath, JSON.stringify(eudiRegistryReport, null, 2));
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = [
+      '## EUDI registry sync',
+      '',
+      `- Started: ${eudiRegistryReport.startedAt}`,
+      `- Duration: ${eudiRegistryReport.durationMs} ms`,
+      `- Last successful sync: ${eudiRegistryReport.lastSuccessfulSyncAt ?? 'none'}`,
+      `- Lists imported: ${eudiRegistrySources.filter((s) => s.importStatus === 'ok').length}/${eudiRegistrySources.length}`,
+      `- Candidate solutions: ${eudiRegistryReport.candidateSolutions}`,
+      `- Certified solutions: ${eudiRegistryReport.certifiedSolutions}`,
+      `- Linked wallets: ${eudiRegistryReport.linkedWallets}`,
+      `- Unmapped solutions: ${eudiRegistryReport.unmappedSolutions.join(', ') || 'none'}`,
+      `- Unmapped providers: ${eudiRegistryReport.unmappedProviders.join(', ') || 'none'}`,
+      `- New versions: ${eudiRegistryReport.newVersions.join('; ') || 'none'}`,
+      `- Disappeared registrations: ${eudiRegistryReport.disappearedRegistrations.join('; ') || 'none'}`,
+      `- Suspended or withdrawn: ${eudiRegistryReport.suspendedOrWithdrawn.join('; ') || 'none'}`,
+      `- Mapping issues: ${eudiRegistryReport.mappingIssues.join('; ') || 'none'}`,
+      `- Stale sources: ${eudiRegistryReport.staleSources.join(', ') || 'none'}`,
+      `- Status changes: ${eudiRegistryReport.statusChanges.join('; ') || 'none'}`,
+      ...eudiRegistrySources.map((source) => `- ${source.key}: ${source.importStatus}, ${source.freshness}, signature ${source.signatureVerified ? 'yes' : 'no'}, chain ${source.chainVerified ? 'yes' : 'no'}, revocation ${source.revocation ?? 'n/a'}`),
+      ...eudiRegistryReport.warnings.map((warning) => `- Warning: ${warning}`),
+      '',
+    ];
+    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
+  }
+  // Keep exit 0 so a fallback aggregate can still be committed. The workflow fails afterwards when verificationFailed is set.
   const proWalletCount = enrichedWallets.filter((w) => w.catalogTier === 'Pro').length;
   
   // Create aggregated data
@@ -1008,6 +1036,7 @@ async function crawl(): Promise<void> {
     wallets: enrichedWallets,
     providers: Array.from(allProviders.values()),
     eudiRegistrySources,
+    eudiRegistrySync,
     lastUpdated: new Date().toISOString(),
     stats: calculateStats(enrichedWallets)
   };

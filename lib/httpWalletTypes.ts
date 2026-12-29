@@ -230,6 +230,7 @@ export interface AggregatedCatalog {
   wallets: NormalizedWallet[];
   providers: WalletProvider[];
   eudiRegistrySources?: EudiRegistrySource[];
+  eudiRegistrySync?: { awlSequence?: number; awlHash?: string; lastSuccessfulSyncAt?: string };
   lastUpdated: string;
   stats: {
     totalWallets: number;

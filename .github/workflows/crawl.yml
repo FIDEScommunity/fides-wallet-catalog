@@ -16,6 +16,11 @@ on:
       - 'community-catalogs/**/wallet-catalog.json'
       - 'data/eudi-registry-wallet-map.json'
 
+# One crawl writes aggregated.json. A second run waits instead of overlapping the commit.
+concurrency:
+  group: wallet-catalog-crawl
+  cancel-in-progress: false
+
 jobs:
   crawl:
     name: Crawl and Aggregate
@@ -45,35 +50,32 @@ jobs:
         run: npm ci
       
       - name: Run crawler
+        env:
+          # Set the repository variable EUDI_REGISTRY_SYNC to 0 to keep the catalog crawl and skip register updates.
+          FIDES_EUDI_REGISTRY_SYNC: ${{ vars.EUDI_REGISTRY_SYNC || '1' }}
         run: npm run crawl
-      
+
       - name: Check for changes
         id: changes
+        if: success()
         run: |
-          if git diff --quiet data/aggregated.json; then
+          if [ -z "$(git status --porcelain -- data/aggregated.json data/eudi-registry-sync-report.json)" ]; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT
           fi
-      
+
       - name: Commit and push changes
-        if: steps.changes.outputs.changed == 'true'
+        if: success() && steps.changes.outputs.changed == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/aggregated.json
+          git add data/aggregated.json data/eudi-registry-sync-report.json
           git commit -m "chore: update aggregated wallet data [skip ci]"
           git push
 
-      # Tells the production WordPress site to flush its aggregated.json cache
-      # (Fides_Catalog_Source transient + options-backup) so freshly crawled
-      # wallets show up in seconds instead of after the 6h TTL.
-      # Set both `vars.WP_INVALIDATE_URL` and `secrets.WP_INVALIDATE_SECRET`
-      # in the repo settings to enable. Forks / unconfigured repos skip
-      # silently. A failed call does not break the workflow — production
-      # falls back to its 6h TTL.
       - name: Notify production WordPress to flush catalog cache
-        if: steps.changes.outputs.changed == 'true'
+        if: success() && steps.changes.outputs.changed == 'true'
         env:
           WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
           WP_INVALIDATE_SECRET: ${{ secrets.WP_INVALIDATE_SECRET }}
@@ -81,12 +83,33 @@ jobs:
         run: |
           if [ -z "${WP_INVALIDATE_URL}" ] || [ -z "${WP_INVALIDATE_SECRET}" ]; then
             echo "Skipping: WP_INVALIDATE_URL/SECRET not configured for this repo."
+            echo "- WordPress cache invalidation: skipped, not configured" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           echo "Notifying ${WP_INVALIDATE_URL} (type=${CATALOG_TYPE})..."
-          curl -fsS -X POST "${WP_INVALIDATE_URL}" \
+          if curl -fsS -X POST "${WP_INVALIDATE_URL}" \
             -H "User-Agent: FIDES-Catalog-Automation/1.0" \
             -H "X-FIDES-Catalog-Secret: ${WP_INVALIDATE_SECRET}" \
             --data-urlencode "type=${CATALOG_TYPE}" \
-            -w '\nHTTP %{http_code}\n' \
-            || echo "WP invalidate failed (non-fatal; production has 6h TTL fallback)"
+            -w '\nHTTP %{http_code}\n'; then
+            echo "- WordPress cache invalidation: succeeded" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "WP invalidate failed (non-fatal; production has 6h TTL fallback)"
+            echo "- WordPress cache invalidation: failed; production falls back to the 6 hour cache" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: EUDI registry verification
+        if: always()
+        run: |
+          if [ ! -f data/eudi-registry-sync-report.json ]; then
+            echo "No EUDI registry report was written."
+            exit 0
+          fi
+          node -e '
+            const report = require("./data/eudi-registry-sync-report.json");
+            console.log(JSON.stringify(report, null, 2));
+            if (report.verificationFailed) {
+              console.error("EUDI registry verification did not fully succeed. Last validated data was kept where possible.");
+              process.exit(1);
+            }
+          '
