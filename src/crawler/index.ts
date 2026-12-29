@@ -26,6 +26,8 @@ import type {
 } from '../types/wallet.js';
 import { enrichWalletsWithEudiTracker } from './eudiTrackerEnrichment.js';
 import { enrichWalletsWithEudiRegistry } from './eudiRegistryEnrichment.js';
+import { preferCheckout } from './checkoutPrecedence.js';
+import { EXIT_CODE, describeDecision, publishCandidate } from './publication.js';
 
 // Load schema
 const schemaPath = path.join(process.cwd(), 'schemas/wallet-catalog.schema.json');
@@ -62,7 +64,19 @@ const CONFIG = {
   // Output file
   aggregatedPath: path.join(process.cwd(), 'data/aggregated.json'),
   wpPluginDataPath: path.join(process.cwd(), 'wordpress-plugin/fides-wallet-catalog/data/aggregated.json'),
+
+  // Everything a crawl writes lands here first; publication.ts decides what reaches the paths above.
+  candidateDir: path.join(process.cwd(), '.crawl-candidate'),
 };
+
+const DRY_RUN = process.argv.includes('--dry-run') || process.env.FIDES_CRAWL_DRY_RUN === '1';
+
+/** Where a published file is staged during the crawl. */
+async function stagedPath(publishedPath: string): Promise<string> {
+  const target = path.join(CONFIG.candidateDir, 'files', path.relative(process.cwd(), publishedPath));
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  return target;
+}
 
 const ORGANIZATION_CATALOG_URL =
   'https://raw.githubusercontent.com/FIDEScommunity/fides-organization-catalog/main/data/aggregated.json';
@@ -223,8 +237,7 @@ async function loadWalletHistoryState(): Promise<WalletHistoryState> {
  * Save stable wallet history state
  */
 async function saveWalletHistoryState(state: WalletHistoryState): Promise<void> {
-  await fs.mkdir(path.dirname(CONFIG.walletHistoryStatePath), { recursive: true });
-  await fs.writeFile(CONFIG.walletHistoryStatePath, JSON.stringify(state, null, 2));
+  await fs.writeFile(await stagedPath(CONFIG.walletHistoryStatePath), JSON.stringify(state, null, 2));
 }
 
 /**
@@ -395,8 +408,7 @@ async function loadDIDRegistry(): Promise<DIDRegistryEntry[]> {
  * Save the DID registry
  */
 async function saveDIDRegistry(registry: DIDRegistryEntry[]): Promise<void> {
-  await fs.mkdir(path.dirname(CONFIG.didRegistryPath), { recursive: true });
-  await fs.writeFile(CONFIG.didRegistryPath, JSON.stringify(registry, null, 2));
+  await fs.writeFile(await stagedPath(CONFIG.didRegistryPath), JSON.stringify(registry, null, 2));
 }
 
 /**
@@ -415,8 +427,7 @@ async function loadRegistry(): Promise<RegistryEntry[]> {
  * Save the registry
  */
 async function saveRegistry(registry: RegistryEntry[]): Promise<void> {
-  await fs.mkdir(path.dirname(CONFIG.registryPath), { recursive: true });
-  await fs.writeFile(CONFIG.registryPath, JSON.stringify(registry, null, 2));
+  await fs.writeFile(await stagedPath(CONFIG.registryPath), JSON.stringify(registry, null, 2));
 }
 
 /**
@@ -958,30 +969,43 @@ function deduplicateWallets(wallets: NormalizedWallet[]): NormalizedWallet[] {
  * Main function: crawl all sources
  */
 async function crawl(): Promise<void> {
-  console.log('🔍 Starting FIDES Wallet Catalog crawl...');
+  console.log(`🔍 Starting FIDES Wallet Catalog crawl${DRY_RUN ? ' (dry run: published files stay unchanged)' : ''}...`);
+  await fs.rm(CONFIG.candidateDir, { recursive: true, force: true });
   const walletHistoryState = await loadWalletHistoryState();
   const organizationById = await loadOrganizationCatalogMap();
 
   const allWallets: NormalizedWallet[] = [];
   const allProviders = new Map<string, WalletProvider>();
 
-  // 1. Crawl GitHub repository first (highest priority). Skip when building from local-only
+  // 1. GitHub copy of this repository. Skip when building from local-only
   // (e.g. schema migration before remote main is updated): FIDES_WALLET_SKIP_GITHUB_CRAWL=1
   const skipGithubCrawl =
     process.env.FIDES_WALLET_SKIP_GITHUB_CRAWL === '1' ||
     process.env.FIDES_WALLET_SKIP_GITHUB_CRAWL === 'true';
-  if (CONFIG.githubRepo.enabled && !skipGithubCrawl) {
-    const github = await crawlGitHubRepo(walletHistoryState, organizationById);
-    allWallets.push(...github.wallets);
-    github.providers.forEach((v, k) => allProviders.set(k, v));
-  } else if (CONFIG.githubRepo.enabled && skipGithubCrawl) {
+  let github: NormalizedWallet[] = [];
+  const useGithub = CONFIG.githubRepo.enabled && !skipGithubCrawl;
+  if (useGithub) {
+    const result = await crawlGitHubRepo(walletHistoryState, organizationById);
+    github = result.wallets;
+    result.providers.forEach((v, k) => allProviders.set(k, v));
+  } else if (CONFIG.githubRepo.enabled) {
     console.log('\n⏭️  Skipping GitHub remote crawl (FIDES_WALLET_SKIP_GITHUB_CRAWL set)');
   }
 
   // 2. Crawl community catalogs (including EU landscape)
   const community = await crawlCommunityCatalogs(walletHistoryState, organizationById);
-  allWallets.push(...community.wallets);
   community.providers.forEach((v, k) => allProviders.set(k, v));
+
+  // The checkout wins over the GitHub copy of the same file; see checkoutPrecedence.ts.
+  if (useGithub) {
+    const published = existsSync(CONFIG.aggregatedPath)
+      ? (JSON.parse(await fs.readFile(CONFIG.aggregatedPath, 'utf-8')) as { wallets?: NormalizedWallet[] }).wallets
+      : [];
+    const preferred = preferCheckout(github, community.wallets, published);
+    allWallets.push(...preferred.github, ...preferred.checkout);
+  } else {
+    allWallets.push(...community.wallets);
+  }
 
   // 3. Crawl DID-registered providers (with automatic DID resolution)
   const didProviders = await crawlDIDProviders(walletHistoryState, organizationById);
@@ -993,7 +1017,7 @@ async function crawl(): Promise<void> {
   allWallets.push(...legacy.wallets);
   legacy.providers.forEach((v, k) => allProviders.set(k, v));
 
-  // Deduplicate (prefer DID > GitHub > EU Landscape > Local)
+  // Deduplicate (prefer DID > GitHub identity > community > EU landscape)
   const dedupedWallets = deduplicateWallets(allWallets);
   const trackedWallets = await enrichWalletsWithEudiTracker(dedupedWallets);
   // Reads the committed aggregated.json first, so a failing register keeps its last validated data.
@@ -1002,7 +1026,7 @@ async function crawl(): Promise<void> {
     CONFIG.aggregatedPath
   );
   const reportPath = path.join(path.dirname(CONFIG.aggregatedPath), 'eudi-registry-sync-report.json');
-  await fs.writeFile(reportPath, JSON.stringify(eudiRegistryReport, null, 2));
+  await fs.writeFile(await stagedPath(reportPath), JSON.stringify(eudiRegistryReport, null, 2));
   if (process.env.GITHUB_STEP_SUMMARY) {
     const lines = [
       '## EUDI registry sync',
@@ -1028,7 +1052,6 @@ async function crawl(): Promise<void> {
     ];
     await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n'));
   }
-  // Keep exit 0 so a fallback aggregate can still be committed. The workflow fails afterwards when verificationFailed is set.
   const proWalletCount = enrichedWallets.filter((w) => w.catalogTier === 'Pro').length;
   
   // Create aggregated data
@@ -1041,21 +1064,26 @@ async function crawl(): Promise<void> {
     stats: calculateStats(enrichedWallets)
   };
   
-  // Save
-  await fs.mkdir(path.dirname(CONFIG.aggregatedPath), { recursive: true });
-  await fs.writeFile(CONFIG.aggregatedPath, JSON.stringify(aggregated, null, 2));
-  await fs.mkdir(path.dirname(CONFIG.wpPluginDataPath), { recursive: true });
-  await fs.writeFile(CONFIG.wpPluginDataPath, JSON.stringify(aggregated, null, 2));
+  // Stage, then let the publication rules decide.
+  await fs.writeFile(await stagedPath(CONFIG.aggregatedPath), JSON.stringify(aggregated, null, 2));
+  await fs.writeFile(await stagedPath(CONFIG.wpPluginDataPath), JSON.stringify(aggregated, null, 2));
   await saveWalletHistoryState(walletHistoryState);
-  
+
   console.log('\n📊 Aggregation complete:');
   console.log(`   Total wallets: ${aggregated.stats.totalWallets}`);
   console.log(`   Total providers: ${aggregated.stats.totalProviders}`);
   console.log(`   Official (Pro) wallets: ${proWalletCount}`);
-  console.log(`   Output: ${CONFIG.aggregatedPath}`);
-  console.log(`   Plugin copy: ${CONFIG.wpPluginDataPath}`);
-  console.log(`   History state: ${CONFIG.walletHistoryStatePath}`);
+  console.log(`   Candidate files: ${CONFIG.candidateDir}`);
+
+  const decision = await publishCandidate({ rootDir: process.cwd(), candidateDir: CONFIG.candidateDir, dryRun: DRY_RUN });
+  const summary = describeDecision(decision, DRY_RUN);
+  console.log(`\n${summary.join('\n')}`);
+  if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `\n${summary.join('\n')}`);
+  process.exitCode = EXIT_CODE[decision.action];
 }
 
 // Run crawler
-crawl().catch(console.error);
+crawl().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

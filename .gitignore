@@ -31,6 +31,9 @@ npm-debug.log*
 tmp/
 temp/
 
+# Candidate files of the last crawl (see src/crawler/publication.ts)
+.crawl-candidate/
+
 # WordPress plugin local data and zips (plugin fetches from GitHub)
 wordpress-plugin/*/data/
 wordpress-plugin/*.zip

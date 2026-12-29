@@ -7,6 +7,11 @@ on:
   
   # Allow manual trigger
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Test the full sync without commit, push, cache invalidation or changed files'
+        type: boolean
+        default: false
   
   # Also run when catalogs are updated (to immediately reflect changes)
   push:
@@ -49,15 +54,38 @@ jobs:
       - name: Install dependencies
         run: npm ci
       
+      # Fetches, verifies, writes candidate files and only replaces the published files when
+      # src/crawler/publication.ts allows it. Exit 0: published. Exit 2: published with retained
+      # register data. Any other code: blocked, nothing changed, the job stops here.
       - name: Run crawler
+        id: crawl
         env:
           # Set the repository variable EUDI_REGISTRY_SYNC to 0 to keep the catalog crawl and skip register updates.
           FIDES_EUDI_REGISTRY_SYNC: ${{ vars.EUDI_REGISTRY_SYNC || '1' }}
-        run: npm run crawl
+          FIDES_CRAWL_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          set +e
+          npm run crawl
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
+
+      - name: Keep the candidate files and sync report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crawl-candidate
+          path: .crawl-candidate/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Check for changes
         id: changes
-        if: success()
+        if: success() && !inputs.dry_run
         run: |
           if [ -z "$(git status --porcelain -- data/aggregated.json data/eudi-registry-sync-report.json)" ]; then
             echo "changed=false" >> $GITHUB_OUTPUT
@@ -66,7 +94,7 @@ jobs:
           fi
 
       - name: Commit and push changes
-        if: success() && steps.changes.outputs.changed == 'true'
+        if: success() && !inputs.dry_run && steps.changes.outputs.changed == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -75,7 +103,7 @@ jobs:
           git push
 
       - name: Notify production WordPress to flush catalog cache
-        if: success() && steps.changes.outputs.changed == 'true'
+        if: success() && !inputs.dry_run && steps.changes.outputs.changed == 'true'
         env:
           WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
           WP_INVALIDATE_SECRET: ${{ secrets.WP_INVALIDATE_SECRET }}
@@ -99,17 +127,8 @@ jobs:
           fi
 
       - name: EUDI registry verification
-        if: always()
+        if: always() && steps.crawl.outputs.exit_code == '2'
         run: |
-          if [ ! -f data/eudi-registry-sync-report.json ]; then
-            echo "No EUDI registry report was written."
-            exit 0
-          fi
-          node -e '
-            const report = require("./data/eudi-registry-sync-report.json");
-            console.log(JSON.stringify(report, null, 2));
-            if (report.verificationFailed) {
-              console.error("EUDI registry verification did not fully succeed. Last validated data was kept where possible.");
-              process.exit(1);
-            }
-          '
+          cat .crawl-candidate/publication-decision.json
+          echo "::error::EUDI register verification failed. Earlier verified register data was kept; see the sync report."
+          exit 1
