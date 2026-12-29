@@ -75,6 +75,8 @@ jobs:
         env:
           # Set the repository variable EUDI_REGISTRY_SYNC to 0 to keep the catalog crawl and skip register updates.
           FIDES_EUDI_REGISTRY_SYNC: ${{ vars.EUDI_REGISTRY_SYNC || '1' }}
+          # Empty keeps the default order (curl, openssl). Set the variable to change it without a code change.
+          FIDES_OCSP_TRANSPORTS: ${{ vars.OCSP_TRANSPORTS }}
           FIDES_CRAWL_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: |
           set +e

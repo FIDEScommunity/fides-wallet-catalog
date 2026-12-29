@@ -56,6 +56,8 @@ jobs:
         id: crawl
         env:
           FIDES_EUDI_REGISTRY_SYNC: ${{ vars.EUDI_REGISTRY_SYNC || '1' }}
+          # Empty keeps the default order (curl, openssl). Set the variable to change it without a code change.
+          FIDES_OCSP_TRANSPORTS: ${{ vars.OCSP_TRANSPORTS }}
           # Use the checkout working tree only — remote main still has the pre-push
           # community-catalog state until this job commits (GitHub crawl would re-import pruned wallets).
           FIDES_WALLET_SKIP_GITHUB_CRAWL: '1'
