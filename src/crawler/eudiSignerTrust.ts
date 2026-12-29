@@ -4,13 +4,15 @@
  *
  * Only a response that OpenSSL verifies, from the issuer or its delegated responder, that is current and
  * says "good" counts. Anything else (unreachable, unverifiable, expired, unknown) is not "good".
+ * Retries for an unreachable responder are in eudiOcsp.ts.
  */
 import { X509Certificate } from 'node:crypto';
 import { execFile } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { EudiRevocation } from '../types/eudiRegistry.js';
+import { createOcspSession, type OcspSession, type OcspVerdict } from './eudiOcsp.js';
 import { INTERMEDIATE_PEMS, TRUST_ANCHOR_PEMS } from './eudiTrustStore.js';
 
 export interface SignerTrust {
@@ -29,6 +31,8 @@ export interface SignerTrustOptions {
   trustStore?: TrustStore;
   openssl?: string;
   now?: Date;
+  /** Shared per crawl, so one certificate is asked about only once. */
+  ocsp?: OcspSession;
 }
 
 const OCSP_SIGNING = '1.3.6.1.5.5.7.3.9';
@@ -82,8 +86,17 @@ export function ocspUrls(certificate: X509Certificate): string[] {
   return url.startsWith('https://') ? [url, `http://${url.slice('https://'.length)}`] : [url];
 }
 
+const nonceIn = (text: string): string | undefined => /OCSP Nonce:\s*\n\s*([0-9A-Fa-f]+)/.exec(text)?.[1];
+
+/** A responder may leave the nonce out. One that is there must be the one that was sent. */
+export function nonceMatches(sent: string | undefined, responseText: string): boolean {
+  const at = responseText.indexOf('OCSP Response Data:');
+  const answered = at < 0 ? undefined : nonceIn(responseText.slice(at));
+  return answered === undefined || answered === sent;
+}
+
 /** Read one `openssl ocsp -resp_text` run. Returns a status only for a verified and current response. */
-export function parseOcspResult(result: Run, subjectFile: string, now: Date): { status?: 'good' | 'revoked'; detail?: string } {
+export function parseOcspResult(result: Run, subjectFile: string, now: Date): { status?: 'good' | 'revoked'; nextUpdate?: number; detail?: string } {
   if (result.code !== 0) return { detail: `OCSP failed: ${firstProblem(result)}` };
   if (!/^\s*Response verify OK\s*$/m.test(result.stderr)) return { detail: 'OCSP response signature was not verified' };
   if (/Status times invalid|Nonce Verify error|Response Verify Failure/i.test(result.stderr)) {
@@ -103,7 +116,7 @@ export function parseOcspResult(result: Run, subjectFile: string, now: Date): { 
   const nextUpdate = time('Next Update: ');
   if (Number.isNaN(thisUpdate) || thisUpdate - now.getTime() > CLOCK_SKEW_MS) return { detail: 'OCSP This Update is missing or in the future' };
   if (Number.isNaN(nextUpdate) || now.getTime() - nextUpdate > CLOCK_SKEW_MS) return { detail: 'OCSP response is expired or has no Next Update' };
-  if (status === 'good' || status === 'revoked') return { status };
+  if (status === 'good' || status === 'revoked') return { status, nextUpdate };
   return { detail: `OCSP status is ${status || 'empty'}` };
 }
 
@@ -161,32 +174,46 @@ export async function checkSignerTrust(certificate: X509Certificate, options: Si
     const chainResult = await run(openssl, [...leafArgs, files[0]!]);
     if (chainResult.code !== 0) return { chainVerified: false, revocation: 'not-checked', detail: `certificate chain: ${firstProblem(chainResult)}` };
 
+    const session = options.ocsp ?? createOcspSession();
     // Top down, so an intermediate is known to be unrevoked before its own answers are used.
     for (let i = chain.length - 2; i >= 0; i--) {
+      const urls = ocspUrls(chain[i]!);
+      if (!urls.length) return { chainVerified: true, revocation: 'unavailable', detail: 'certificate has no OCSP address' };
       const trustFile = path.join(dir, `trust-${i}.pem`);
       writeFileSync(trustFile, chain.slice(i + 1).map((cert) => cert.toString()).join(''));
-      let detail = 'certificate has no OCSP address';
-      let status: 'good' | 'revoked' | undefined;
-      attempts: for (let attempt = 0; attempt < 2; attempt++) {
-        for (const url of ocspUrls(chain[i]!)) {
-          const result = await run(openssl, [
-            'ocsp', '-issuer', files[i + 1]!, '-cert', files[i]!, '-url', url,
-            '-CAfile', trustFile, '-no-CApath', '-no-CAstore', '-partial_chain',
-            '-resp_text', '-timeout', '15',
+      const requestFile = path.join(dir, `request-${i}.der`);
+      const issuerArgs = ['ocsp', '-issuer', files[i + 1]!, '-cert', files[i]!];
+      let answers = 0;
+      let sentNonce: string | undefined;
+      const result = await session.check({
+        key: `${chain[i]!.fingerprint256}|${chain[i + 1]!.fingerprint256}`,
+        certificate: `${/CN=(.*)/.exec(chain[i]!.subject)?.[1] ?? 'unnamed'} (${chain[i]!.fingerprint256.replace(/:/g, '').slice(0, 16).toLowerCase()})`,
+        urls,
+        request: async () => {
+          const made = await run(openssl, [...issuerArgs, '-reqout', requestFile, '-req_text']);
+          if (made.code !== 0) throw new Error(`OCSP request could not be built: ${firstProblem(made)}`);
+          sentNonce = nonceIn(made.stdout);
+          return readFileSync(requestFile);
+        },
+        interpret: async (body): Promise<OcspVerdict> => {
+          const responseFile = path.join(dir, `response-${i}-${answers++}.der`);
+          writeFileSync(responseFile, body);
+          const verified = await run(openssl, [
+            ...issuerArgs, '-no_nonce', '-respin', responseFile,
+            '-CAfile', trustFile, '-no-CApath', '-no-CAstore', '-partial_chain', '-resp_text',
           ]);
-          const parsed = parseOcspResult(result, files[i]!, options.now ?? new Date());
-          const responderProblem = parsed.status
-            ? await checkResponderCertificates(openssl, result.stdout, chain[i + 1]!, trustFile, dir)
-            : undefined;
-          if (parsed.status && !responderProblem) {
-            status = parsed.status;
-            break attempts;
-          }
-          detail = responderProblem ?? parsed.detail ?? detail;
-        }
-      }
-      if (status === 'revoked') return { chainVerified: true, revocation: 'revoked', detail: 'a certificate in the chain is revoked' };
-      if (status !== 'good') return { chainVerified: true, revocation: 'unavailable', detail };
+          const busy = /Responder Error: (trylater|internalerror)/i.exec(`${verified.stdout}\n${verified.stderr}`);
+          if (busy) return { kind: 'retry', detail: `OCSP responder asked to try later (${busy[1]!.toLowerCase()})` };
+          if (!nonceMatches(sentNonce, verified.stdout)) return { kind: 'rejected', detail: 'OCSP response rejected: Nonce Verify error' };
+          const parsed = parseOcspResult(verified, files[i]!, options.now ?? new Date());
+          if (!parsed.status) return { kind: 'rejected', detail: parsed.detail ?? 'OCSP response rejected' };
+          const responderProblem = await checkResponderCertificates(openssl, verified.stdout, chain[i + 1]!, trustFile, dir);
+          if (responderProblem) return { kind: 'rejected', detail: responderProblem };
+          return { kind: 'status', status: parsed.status, nextUpdate: parsed.nextUpdate! };
+        },
+      });
+      if (result.outcome === 'revoked') return { chainVerified: true, revocation: 'revoked', detail: 'a certificate in the chain is revoked' };
+      if (result.outcome !== 'good') return { chainVerified: true, revocation: 'unavailable', detail: result.detail };
     }
     return { chainVerified: true, revocation: 'good' };
   } finally {

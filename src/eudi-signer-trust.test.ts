@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { createTestPki, type Mode } from '../tests/helpers/eudiTestPki.js';
+import { createOcspSession } from './crawler/eudiOcsp.js';
 import { checkSignerTrust, type TrustStore } from './crawler/eudiSignerTrust.js';
 
 let pki: Awaited<ReturnType<typeof createTestPki>>;
@@ -14,7 +15,7 @@ before(async () => {
 after(() => pki.close());
 
 const check = (name: string, options: { trustStore?: TrustStore; now?: Date; openssl?: string } = {}) =>
-  checkSignerTrust(pki.cert(name), { trustStore: pki.store(), openssl: pki.openssl, ...options });
+  checkSignerTrust(pki.cert(name), { trustStore: pki.store(), openssl: pki.openssl, ocsp: createOcspSession({ sleep: async () => {} }), ...options });
 const prepare = (next: Mode, leafStatus: 'V' | 'R' = 'V', interStatus: 'V' | 'R' = 'V') => {
   pki.setMode(next);
   pki.index('root', [{ name: 'leaf', status: leafStatus }, { name: 'inter', status: interStatus }]);
