@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.17.5
+Stable tag: 2.17.6
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,9 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.17.6 =
+* EUDI landscape: a record without landscape notes now shows "Landscape notes: Not provided" instead of "Not provided" on its own.
 
 = 2.17.5 =
 * EUDI Registry: an information button per wallet functionality with the official description and the Article 5a reference. It replaces the list "Official descriptions and legal references".
