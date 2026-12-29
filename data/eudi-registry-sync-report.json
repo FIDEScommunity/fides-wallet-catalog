@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-29T15:43:43.916Z",
+  "startedAt": "2026-12-29T15:43:40.351Z",
+  "durationMs": 3564,
+  "syncEnabled": true,
+  "lastSuccessfulSyncAt": "2026-12-29T15:43:43.916Z",
+  "awl": {
+    "awlSequence": 2,
+    "awlHash": "6b05117132208a1e6831252572faf2c1986c06c1db77430c7a0eb503e37a96f5"
+  },
+  "newVersions": [
+    "national-eudi-wallet-finland: candidate 0.1.0",
+    "national-eudi-wallet-luxembourg: candidate 1.0"
+  ],
+  "unmappedProviders": [
+    "Centre des technologies de l'information de l'État (VATLU-10889245)"
+  ],
+  "disappearedRegistrations": [],
+  "suspendedOrWithdrawn": [],
+  "mappingIssues": [
+    "ES CARTERA-DIGITAL: pending",
+    "HR HR-MPUDT-WALLET-01: unresolved"
+  ],
+  "sources": [
+    {
+      "key": "candidateWallets",
+      "importStatus": "ok",
+      "freshness": "current",
+      "anchoring": "pinned-signer",
+      "signatureVerified": true,
+      "chainVerified": true,
+      "revocation": "good",
+      "sequenceNumber": 4
+    },
+    {
+      "key": "certifiedWallets",
+      "importStatus": "ok",
+      "freshness": "current",
+      "anchoring": "awl",
+      "signatureVerified": true,
+      "chainVerified": true,
+      "revocation": "good",
+      "sequenceNumber": 1
+    },
+    {
+      "key": "candidateWalletProviders",
+      "importStatus": "ok",
+      "freshness": "current",
+      "anchoring": "pinned-signer",
+      "signatureVerified": true,
+      "chainVerified": true,
+      "revocation": "good",
+      "sequenceNumber": 2
+    },
+    {
+      "key": "candidatePidProviders",
+      "importStatus": "ok",
+      "freshness": "current",
+      "anchoring": "pinned-signer",
+      "signatureVerified": true,
+      "chainVerified": true,
+      "revocation": "good",
+      "sequenceNumber": 3
+    },
+    {
+      "key": "walletProviders",
+      "importStatus": "ok",
+      "freshness": "current",
+      "anchoring": "awl",
+      "signatureVerified": true,
+      "chainVerified": true,
+      "revocation": "good",
+      "sequenceNumber": 1
+    },
+    {
+      "key": "pidProviders",
+      "importStatus": "ok",
+      "freshness": "current",
+      "anchoring": "awl",
+      "signatureVerified": true,
+      "chainVerified": true,
+      "revocation": "good",
+      "sequenceNumber": 1
+    }
+  ],
+  "candidateSolutions": 4,
+  "certifiedSolutions": 0,
+  "linkedWallets": 2,
+  "unmappedSolutions": [
+    "ES CARTERA-DIGITAL",
+    "HR HR-MPUDT-WALLET-01"
+  ],
+  "statusChanges": [
+    "national-eudi-wallet-finland: newly linked as candidate",
+    "national-eudi-wallet-luxembourg: newly linked as candidate"
+  ],
+  "staleSources": [],
+  "warnings": [
+    "mapping ES CARTERA-DIGITAL is pending",
+    "mapping HR HR-MPUDT-WALLET-01 is unresolved"
+  ],
+  "verificationFailed": false
+}
