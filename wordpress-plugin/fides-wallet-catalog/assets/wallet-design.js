@@ -30,6 +30,143 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initRegistryFolds);
   else initRegistryFolds();
 
+  /**
+   * Information popups of the EUDI Registry section, one open at a time. From 768px a popover beside its button that
+   * closes on Escape, the close button, an outside click or when focus leaves it; below that a modal bottom sheet.
+   * Focus returns to the button.
+   */
+  function initRegistryPopups() {
+    var section = document.querySelector(".fides-cx-eudireg");
+    if (!section || !section.querySelector("[data-eudi-info]")) return;
+    var sheetQuery = window.matchMedia("(max-width: 767px)");
+    var dialog = null;
+    var opener = null;
+
+    function build() {
+      dialog = document.createElement("dialog");
+      dialog.className = "fides-cx-eudireg__pop";
+      dialog.id = "fides-cx-eudireg-pop";
+      dialog.setAttribute("aria-labelledby", "fides-cx-eudireg-pop-title");
+      var head = document.createElement("div");
+      head.className = "fides-cx-eudireg__pophead";
+      var title = document.createElement("h3");
+      title.id = "fides-cx-eudireg-pop-title";
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "fides-cx-eudireg__popclose";
+      close.setAttribute("aria-label", "Close");
+      close.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4L16 16M4 16L16 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      head.appendChild(title);
+      head.appendChild(close);
+      var body = document.createElement("div");
+      body.className = "fides-cx-eudireg__popbody";
+      dialog.appendChild(head);
+      dialog.appendChild(body);
+      section.appendChild(dialog);
+      close.addEventListener("click", function () { hide(true); });
+      // Escape on a modal sheet.
+      dialog.addEventListener("cancel", function (event) { event.preventDefault(); hide(true); });
+      // A tap on the dimmed page reaches the dialog itself, outside its box.
+      dialog.addEventListener("click", function (event) {
+        if (event.target !== dialog || !dialog.classList.contains("is-sheet")) return;
+        var box = dialog.getBoundingClientRect();
+        if (event.clientY < box.top || event.clientX < box.left || event.clientX > box.right) hide(true);
+      });
+      dialog.addEventListener("focusout", function (event) {
+        var next = event.relatedTarget;
+        if (dialog.open && !dialog.classList.contains("is-sheet") && next && !dialog.contains(next) && next !== opener) hide(false);
+      });
+    }
+
+    function mark(button, open) {
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) button.setAttribute("aria-controls", "fides-cx-eudireg-pop");
+      else button.removeAttribute("aria-controls");
+      var row = button.closest("tr");
+      if (row) row.classList.toggle("is-active", open);
+    }
+
+    function hide(restore) {
+      if (!dialog || !opener) return;
+      var button = opener;
+      opener = null;
+      dialog.close();
+      document.documentElement.classList.remove("fides-cx-eudireg-locked");
+      mark(button, false);
+      if (restore) button.focus({ preventScroll: true });
+    }
+
+    /* Below the button, or above it when there is no room; never outside the section. */
+    function place() {
+      if (!opener || dialog.classList.contains("is-sheet")) return;
+      var button = opener.getBoundingClientRect();
+      var area = section.getBoundingClientRect();
+      var width = dialog.offsetWidth;
+      var height = dialog.offsetHeight;
+      var left = Math.max(8, Math.min(button.left - area.left - 8, area.width - width - 8));
+      var below = button.bottom + 8;
+      var top = below + height > window.innerHeight && button.top - 8 - height >= 0 ? button.top - 8 - height : below;
+      dialog.style.left = left + "px";
+      dialog.style.top = (top - area.top - section.clientTop) + "px";
+    }
+
+    function show(button) {
+      var template = document.getElementById(button.getAttribute("data-eudi-info"));
+      if (!template || !template.content) return;
+      if (!dialog) build();
+      hide(false);
+      opener = button;
+      dialog.querySelector("h3").textContent = template.getAttribute("data-eudi-title");
+      var body = dialog.querySelector(".fides-cx-eudireg__popbody");
+      body.textContent = "";
+      body.appendChild(template.content.cloneNode(true));
+      var sheet = sheetQuery.matches && typeof dialog.showModal === "function";
+      dialog.classList.toggle("is-sheet", sheet);
+      dialog.removeAttribute("style");
+      mark(button, true);
+      if (sheet) {
+        document.documentElement.classList.add("fides-cx-eudireg-locked");
+        dialog.showModal();
+      } else if (typeof dialog.show === "function") {
+        dialog.show();
+        place();
+      } else {
+        dialog.setAttribute("open", "");
+        place();
+      }
+      dialog.scrollTop = 0;
+      dialog.querySelector(".fides-cx-eudireg__popclose").focus({ preventScroll: true });
+    }
+
+    section.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-eudi-info]");
+      if (!button) return;
+      if (button === opener) hide(true);
+      else show(button);
+    });
+    document.addEventListener("click", function (event) {
+      if (!opener || dialog.classList.contains("is-sheet") || dialog.contains(event.target) || event.target.closest("[data-eudi-info]")) return;
+      // Keep the focus where the click put it when that is another control.
+      hide(!event.target.closest("a[href], button, input, select, textarea, summary, [tabindex]"));
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && opener) {
+        event.preventDefault();
+        hide(true);
+      }
+    });
+    Array.prototype.forEach.call(section.querySelectorAll("details"), function (fold) {
+      fold.addEventListener("toggle", function () { if (!fold.open && opener && fold.contains(opener)) hide(false); });
+    });
+    window.addEventListener("resize", function () {
+      if (!opener) return;
+      if (dialog.classList.contains("is-sheet") !== sheetQuery.matches) hide(true);
+      else place();
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initRegistryPopups);
+  else initRegistryPopups();
+
   var cx = window.FidesCx;
   if (!cx) return;
   var WIDE = cx.WIDE;
