@@ -1,17 +1,33 @@
 {
-  "generatedAt": "2026-12-29T15:43:43.916Z",
-  "startedAt": "2026-12-29T15:43:40.351Z",
-  "durationMs": 3564,
+  "generatedAt": "2026-12-29T20:28:25.551Z",
+  "startedAt": "2026-12-29T20:25:55.844Z",
+  "durationMs": 149706,
   "syncEnabled": true,
   "lastSuccessfulSyncAt": "2026-12-29T15:43:43.916Z",
-  "awl": {
-    "awlSequence": 2,
-    "awlHash": "6b05117132208a1e6831252572faf2c1986c06c1db77430c7a0eb503e37a96f5"
-  },
-  "newVersions": [
-    "national-eudi-wallet-finland: candidate 0.1.0",
-    "national-eudi-wallet-luxembourg: candidate 1.0"
+  "revocationChecks": [
+    {
+      "certificate": "EUROPEAN COMMISSION (236103f03a8031ae)",
+      "outcome": "unreachable",
+      "attempts": 4,
+      "requests": 8,
+      "durationMs": 147989,
+      "reused": 0,
+      "failures": [
+        "attempt 1 https: OCSP request timed out",
+        "attempt 1 http: OCSP request timed out",
+        "attempt 2 https: OCSP request timed out",
+        "attempt 2 http: OCSP request timed out",
+        "attempt 3 https: OCSP request timed out",
+        "attempt 3 http: OCSP request timed out",
+        "attempt 4 https: OCSP request timed out",
+        "attempt 4 http: OCSP request timed out",
+        "OCSP unavailable after 4 attempt(s): OCSP request timed out"
+      ],
+      "detail": "OCSP unavailable after 4 attempt(s): OCSP request timed out"
+    }
   ],
+  "awl": {},
+  "newVersions": [],
   "unmappedProviders": [
     "Centre des technologies de l'information de l'État (VATLU-10889245)"
   ],
@@ -24,63 +40,69 @@
   "sources": [
     {
       "key": "candidateWallets",
-      "importStatus": "ok",
-      "freshness": "current",
+      "importStatus": "failed",
+      "freshness": "stale",
       "anchoring": "pinned-signer",
       "signatureVerified": true,
       "chainVerified": true,
       "revocation": "good",
-      "sequenceNumber": 4
+      "sequenceNumber": 4,
+      "error": "signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out)"
     },
     {
       "key": "certifiedWallets",
-      "importStatus": "ok",
-      "freshness": "current",
+      "importStatus": "failed",
+      "freshness": "stale",
       "anchoring": "awl",
       "signatureVerified": true,
       "chainVerified": true,
       "revocation": "good",
-      "sequenceNumber": 1
+      "sequenceNumber": 1,
+      "error": "Anchor Wallet List verification failed (AWL signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out))"
     },
     {
       "key": "candidateWalletProviders",
-      "importStatus": "ok",
-      "freshness": "current",
+      "importStatus": "failed",
+      "freshness": "stale",
       "anchoring": "pinned-signer",
       "signatureVerified": true,
       "chainVerified": true,
       "revocation": "good",
-      "sequenceNumber": 2
+      "sequenceNumber": 2,
+      "error": "signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out)"
     },
     {
       "key": "candidatePidProviders",
-      "importStatus": "ok",
-      "freshness": "current",
+      "importStatus": "failed",
+      "freshness": "stale",
       "anchoring": "pinned-signer",
       "signatureVerified": true,
       "chainVerified": true,
       "revocation": "good",
-      "sequenceNumber": 3
+      "sequenceNumber": 3,
+      "error": "signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out)"
     },
     {
       "key": "walletProviders",
-      "importStatus": "ok",
-      "freshness": "current",
+      "importStatus": "failed",
+      "freshness": "stale",
       "anchoring": "awl",
       "signatureVerified": true,
       "chainVerified": true,
       "revocation": "good",
-      "sequenceNumber": 1
+      "sequenceNumber": 1,
+      "error": "Anchor Wallet List verification failed (AWL signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out))"
     },
     {
       "key": "pidProviders",
-      "importStatus": "ok",
-      "freshness": "current",
+      "importStatus": "failed",
+      "freshness": "stale",
       "anchoring": "awl",
       "signatureVerified": true,
       "chainVerified": true,
       "revocation": "good",
-      "sequenceNumber": 1
+      "sequenceNumber": 1,
+      "error": "Anchor Wallet List verification failed (AWL signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out))"
     }
   ],
   "candidateSolutions": 4,
@@ -90,14 +112,30 @@
     "ES CARTERA-DIGITAL",
     "HR HR-MPUDT-WALLET-01"
   ],
-  "statusChanges": [
-    "national-eudi-wallet-finland: newly linked as candidate",
-    "national-eudi-wallet-luxembourg: newly linked as candidate"
+  "statusChanges": [],
+  "staleSources": [
+    "candidateWallets",
+    "certifiedWallets",
+    "candidateWalletProviders",
+    "candidatePidProviders",
+    "walletProviders",
+    "pidProviders"
   ],
-  "staleSources": [],
   "warnings": [
     "mapping ES CARTERA-DIGITAL is pending",
-    "mapping HR HR-MPUDT-WALLET-01 is unresolved"
+    "mapping HR HR-MPUDT-WALLET-01 is unresolved",
+    "candidateWallets: signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out)",
+    "candidateWallets: stale",
+    "certifiedWallets: Anchor Wallet List verification failed (AWL signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out))",
+    "certifiedWallets: stale",
+    "candidateWalletProviders: signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out)",
+    "candidateWalletProviders: stale",
+    "candidatePidProviders: signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out)",
+    "candidatePidProviders: stale",
+    "walletProviders: Anchor Wallet List verification failed (AWL signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out))",
+    "walletProviders: stale",
+    "pidProviders: Anchor Wallet List verification failed (AWL signer revocation status is unavailable (OCSP unavailable after 4 attempt(s): OCSP request timed out))",
+    "pidProviders: stale"
   ],
-  "verificationFailed": false
+  "verificationFailed": true
 }
