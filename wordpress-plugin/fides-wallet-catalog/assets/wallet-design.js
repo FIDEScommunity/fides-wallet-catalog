@@ -90,7 +90,8 @@
       if (!dialog || !opener) return;
       var button = opener;
       opener = null;
-      dialog.close();
+      if (dialog.classList.contains("is-sheet")) dialog.close();
+      else dialog.removeAttribute("open");
       document.documentElement.classList.remove("fides-cx-eudireg-locked");
       mark(button, false);
       if (restore) button.focus({ preventScroll: true });
@@ -106,6 +107,8 @@
       var left = Math.max(8, Math.min(button.left - area.left - 8, area.width - width - 8));
       var below = button.bottom + 8;
       var top = below + height > window.innerHeight && button.top - 8 - height >= 0 ? button.top - 8 - height : below;
+      // Fits neither below nor above: keep the whole popover on screen.
+      top = Math.max(8, Math.min(top, window.innerHeight - height - 8));
       dialog.style.left = left + "px";
       dialog.style.top = (top - area.top - section.clientTop) + "px";
     }
@@ -127,10 +130,8 @@
       if (sheet) {
         document.documentElement.classList.add("fides-cx-eudireg-locked");
         dialog.showModal();
-      } else if (typeof dialog.show === "function") {
-        dialog.show();
-        place();
       } else {
+        // Not dialog.show(): that focuses the popover before it is placed, which scrolls the page away.
         dialog.setAttribute("open", "");
         place();
       }
