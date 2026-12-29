@@ -283,8 +283,10 @@ if (! class_exists('Fides_Wallet_Catalog_Submission_Forms')) {
 
             $oid4vp_options = get_option('universal_openid4vp_options', array());
             if (is_array($oid4vp_options) && ! empty($oid4vp_options['loginUrl'])) {
+                // Encode the whole local URL. add_query_arg() leaves "?" and "&" in place, so a
+                // second parameter such as from= would otherwise become a parameter of the login URL.
                 return esc_url_raw(
-                    add_query_arg('return_to', $current_url, (string) $oid4vp_options['loginUrl'])
+                    add_query_arg('return_to', rawurlencode($current_url), (string) $oid4vp_options['loginUrl'])
                 );
             }
             return wp_login_url($current_url);
