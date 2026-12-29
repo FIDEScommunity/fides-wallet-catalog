@@ -20,15 +20,24 @@
       "countryCode": "ES",
       "solutionId": "CARTERA-DIGITAL",
       "wallet": "org:spain:cartera-digital-beta",
-      "state": "pending",
-      "note": "Continuity between Cartera Digital Beta and the registered solution is probable but not confirmed."
+      "state": "confirmed",
+      "verifiedAt": "2026-12-29",
+      "evidence": [
+        "https://ec.europa.eu/digital-building-blocks/sites/download/attachments/930448024/ES.pdf",
+        "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/940311484/Introducing+Cartera+Digital+the+Spains+official+EUDI+Wallet"
+      ]
     },
     {
       "countryCode": "HR",
       "solutionId": "HR-MPUDT-WALLET-01",
-      "wallet": null,
-      "state": "unresolved",
-      "note": "Not shown to be the same product as Certilia Wallet."
+      "wallet": "org:croatia:national-eudi-wallet-croatia",
+      "state": "confirmed",
+      "verifiedAt": "2026-12-29",
+      "evidence": [
+        "https://narodne-novine.nn.hr/clanci/sluzbeni/2025_09_121_1725.html",
+        "https://www.akd.hr/en/solutions/digital-identity-solutions/eudi-wallet"
+      ],
+      "note": "Separate record: Certilia Wallet is not shown to be the national wallet."
     }
   ],
   "providers": {

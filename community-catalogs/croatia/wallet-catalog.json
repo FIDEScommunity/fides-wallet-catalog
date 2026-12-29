@@ -3,6 +3,16 @@
   "orgId": "org:croatia",
   "wallets": [
     {
+      "id": "national-eudi-wallet-croatia",
+      "name": "HR EUDI Wallet",
+      "description": "Croatia's national European Digital Identity Wallet, listed by the European Commission as a candidate solution. The state-owned company AKD is tasked with building it, and the Ministry of Justice, Public Administration and Digital Transformation is to be its issuer. It is in development and not yet publicly available.",
+      "type": "personal",
+      "status": "development",
+      "website": "https://www.akd.hr/en/solutions/digital-identity-solutions/eudi-wallet",
+      "capabilities": ["holder"],
+      "logo": "https://flagcdn.com/w80/hr.png"
+    },
+    {
       "id": "certilia-wallet",
       "name": "Certilia Wallet",
       "description": "Croatia's Certilia Wallet, provided by the Ministry of Finance / Financial Agency (FINA), is being upgraded for full EUDI Wallet capabilities. The wallet supports high-assurance digital identity use cases and participates in the EWC large-scale pilot. AKD provides complementary digital identity solutions in the Croatian ecosystem.",
