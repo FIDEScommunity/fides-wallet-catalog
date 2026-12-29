@@ -106,29 +106,15 @@ jobs:
           git commit -m "chore: update aggregated wallet data [skip ci]"
           git push
 
-      - name: Notify production WordPress to flush catalog cache
+      # Runs after the push. It sends the hash and commit of what was published, so WordPress loads exactly that
+      # file, confirms it and purges the page cache. A failed refresh fails the job; nothing is published again.
+      - name: Refresh WordPress and page caches
         if: success() && !inputs.dry_run && steps.changes.outputs.changed == 'true'
         env:
           WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
           WP_INVALIDATE_SECRET: ${{ secrets.WP_INVALIDATE_SECRET }}
           CATALOG_TYPE: wallet
-        run: |
-          if [ -z "${WP_INVALIDATE_URL}" ] || [ -z "${WP_INVALIDATE_SECRET}" ]; then
-            echo "Skipping: WP_INVALIDATE_URL/SECRET not configured for this repo."
-            echo "- WordPress cache invalidation: skipped, not configured" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          echo "Notifying ${WP_INVALIDATE_URL} (type=${CATALOG_TYPE})..."
-          if curl -fsS -X POST "${WP_INVALIDATE_URL}" \
-            -H "User-Agent: FIDES-Catalog-Automation/1.0" \
-            -H "X-FIDES-Catalog-Secret: ${WP_INVALIDATE_SECRET}" \
-            --data-urlencode "type=${CATALOG_TYPE}" \
-            -w '\nHTTP %{http_code}\n'; then
-            echo "- WordPress cache invalidation: succeeded" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "WP invalidate failed (non-fatal; production has 6h TTL fallback)"
-            echo "- WordPress cache invalidation: failed; production falls back to the 6 hour cache" >> "$GITHUB_STEP_SUMMARY"
-          fi
+        run: node scripts/notify-wp-cache.mjs
 
       - name: EUDI registry verification
         if: always() && steps.crawl.outputs.exit_code == '2'
