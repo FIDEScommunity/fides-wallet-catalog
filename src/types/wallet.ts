@@ -212,6 +212,8 @@ export interface NormalizedWallet extends Wallet {
   eudiTracker?: EudiTrackerEnrichment;
   /** European Commission register data (aggregated output only). */
   eudiRegistry?: EudiRegistryEnrichment;
+  /** National EUDI wallet (aggregated output only), independent of whether source data is available. */
+  nationalEudiWallet?: boolean;
 }
 
 // Registry entry for registered providers

@@ -831,6 +831,15 @@
     return !!(wallet.eudiTracker && typeof wallet.eudiTracker === 'object');
   }
 
+  /**
+   * National EUDI wallet, as classified in the published catalog; independent of available source data.
+   * Catalogs without that field fall back to the tracker mapping.
+   */
+  function isNationalEudiWallet(wallet) {
+    if (!wallet || isCommissionReferenceWallet(wallet)) return false;
+    return wallet.nationalEudiWallet === true || hasEudiLandscapeWallet(wallet);
+  }
+
   /** National EUDI quick filter: personal catalog only, not business. */
   function showsNationalEudiWalletFilter() {
     if (settings.type === 'organizational') return false;
@@ -1711,9 +1720,9 @@
         if (!isWithinLastDays(getWalletAddedDate(wallet), 30)) return false;
       }
 
-      // National EUDI wallets (iGrant landscape, personal catalog only)
+      // National EUDI wallets (personal catalog only)
       if (showsNationalEudiWalletFilter() && filters.nationalEudiWallet) {
-        if (!hasEudiLandscapeWallet(wallet)) return false;
+        if (!isNationalEudiWallet(wallet)) return false;
       }
 
       return true;
@@ -1858,7 +1867,7 @@
       if (wallet.openSource === true) openSource.true += 1;
       else openSource.false += 1;
       if (isWithinLastDays(getWalletAddedDate(wallet), 30)) addedLast30Days += 1;
-      if (hasEudiLandscapeWallet(wallet)) nationalEudiWallet += 1;
+      if (isNationalEudiWallet(wallet)) nationalEudiWallet += 1;
     });
 
     const country = Object.entries(countryCount)
