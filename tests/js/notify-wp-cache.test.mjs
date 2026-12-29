@@ -199,6 +199,13 @@ describe('answers to the invalidation', () => {
     });
   }
 
+  it('stops at once when the site says it has a newer publication', async () => {
+    const body = { ok: false, error: 'superseded', layers: { source: { status: 'failed' }, catalog_cache: { status: 'skipped' }, page_cache: { status: 'skipped' } } };
+    const { result, posts, text } = await run([{ status: 409, body }, confirmed()]);
+    assert.deepEqual([result.ok, result.superseded, posts.length], [false, true, 1]);
+    assert.match(text, /\*\*stopped\*\*[\s\S]*newer publication/);
+  });
+
   it('sends nothing when a newer publication exists, also between attempts', async () => {
     assert.equal((await run([confirmed()], { isCurrent: async () => false })).posts.length, 0);
     let calls = 0;

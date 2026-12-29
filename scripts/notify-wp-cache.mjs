@@ -56,6 +56,10 @@ export async function notify({ url, secret, type, sha256, commit, request = curl
       if (!wrong) return { ok: true, report };
       return { ok: false, unverifiable: true, report, problem: 'the confirmation is incomplete or is about another publication' };
     }
+    // Tiles 1.13.89+: the site already holds newer data. Repeating cannot change that.
+    if (body?.error === 'superseded') {
+      return { ok: false, superseded: true, report, problem: 'the site already has a newer publication; nothing was replaced' };
+    }
     problem = body?.error ?? `HTTP ${response.status}${body ? '' : ' without a WordPress answer'}`;
     if (report) problem = describe(report).filter((line) => line.includes('failed')).join('; ') || problem;
     // A wrong secret, request or address does not get better by repeating it.
