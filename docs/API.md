@@ -59,3 +59,16 @@ OpenAPI 3.1 specification (JSON).
 Connect this repository to Vercel (root = repo root). Build settings are defined in `vercel.json` (`npm ci`, static `public/`, serverless `api/**/*.ts`).
 
 For a unified hostname with other FIDES catalogs, deploy this project and point the [FIDES API Gateway](https://github.com/FIDEScommunity/fides-api-gateway) `FIDES_WALLET_CATALOG_ORIGIN` at the wallet project’s `*.vercel.app` URL.
+
+## EUDI Wallet register data (`eudiRegistry`)
+
+Wallet records with a confirmed link to a solution in the European Commission registers carry an optional `eudiRegistry` object (types in `src/types/eudiRegistry.ts`). It is derived by the crawler and is not part of the community catalog schema.
+
+- `listingStatus`: `candidate`, `certified`, `not_listed` or `unknown`. Certification follows from presence on the certified wallet list only. `active` on the candidate list means validly certified or still undergoing certification.
+- `certifiedListCheck`: `listed`, `not_listed` or `unknown`.
+- `freshness` and `lastVerifiedAt`: a failed or invalid import keeps the last validated data and marks it `stale`. An empty list that was fetched successfully is not a failure.
+- `sources[]`: register URL, sequence number, signature check, certificate-chain check, revocation result and `anchoring` (`awl` for lists referenced by the EU Anchor Wallet List, `pinned-signer` otherwise, which includes the candidate lists).
+- `versions[]`: one entry per registered version, with functionalities, wallet provider and PID providers.
+- `nextUpdate` on each source: the list is not current after this time.
+
+The aggregate also has `eudiRegistrySources` with the import state per register, and `eudiRegistrySync` with the last accepted Anchor Wallet List sequence and payload hash. Unknown aggregate fields are ignored by older clients. Links between register solutions and FIDES records are maintained by hand in `data/eudi-registry-wallet-map.json`; only confirmed links are applied. A solution that leaves both verified lists is `not_listed`, not withdrawn.
