@@ -1,0 +1,19 @@
+{
+  "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+  "wallets": [
+    {
+      "id": "cartera-digital-beta",
+      "name": "Cartera Digital",
+      "description": "Spain's national European Digital Identity Wallet, provided by the State Agency for Digital Administration (AEAD) and listed by the European Commission as a candidate solution in the certification phase. Its first version, Cartera Digital Beta, focuses on privacy-preserving age verification and is not yet publicly available.",
+      "type": "personal",
+      "status": "development",
+      "website": "https://digital.gob.es/especificaciones_tecnicas",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "logo": "https://flagcdn.com/w80/es.png"
+    }
+  ],
+  "orgId": "org:agencia-estatal-de-administracion-digital"
+}

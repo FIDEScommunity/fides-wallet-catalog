@@ -1,50 +1,44 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import { applyTrackerOverride } from './crawler/eudiTrackerEnrichment.js';
-import type { EudiTrackerEnrichment } from './types/wallet.js';
+import fs from 'fs/promises';
+import { afterEach, describe, it } from 'node:test';
+import { enrichWalletsWithEudiTracker } from './crawler/eudiTrackerEnrichment.js';
+import type { NormalizedWallet } from './types/wallet.js';
 
-const tracker: EudiTrackerEnrichment = {
-  source: 'https://github.com/L3-iGrant/eudi-wallet-tracker',
-  fetchedAt: '2026-12-29T00:00:00.000Z',
-  countryName: 'Croatia',
-  isoAlpha2: 'HR',
-  trackerPageSlug: 'croatia',
-  trackerPageUrl: 'https://eudi-wallet-tracker.igrant.io/tracker/croatia',
-  badgeSvgUrl: 'https://eudi-wallet-tracker.igrant.io/badge/HR.svg',
-  status: 'Closed Pilot / LSP',
-  statusOrder: 3,
-  walletName: 'Certilia Wallet',
-  walletProvider: 'Ministry of Finance / Financial Agency (FINA)',
-  assuranceLevel: 'high',
-  lspParticipation: ['EWC'],
-  notes: 'The Certilia Wallet is being upgraded.',
-  sources: [
-    { title: 'Certilia', url: 'https://www.certilia.com/' },
-    { title: 'AKD - EUDI Wallet', url: 'https://www.akd.hr/en/solutions/digital-identity-solutions/eudi-wallet' },
-    { title: 'Readiness of the final phase', url: 'https://example.org/final' },
-  ],
-};
-const override = { omit: ['walletName', 'walletProvider', 'notes'] as (keyof EudiTrackerEnrichment)[], excludeTerms: ['Certilia', 'FINA'] };
+const KEY = 'org:croatia:national-eudi-wallet-croatia';
+const wallet = (orgId: string, id: string) => ({ orgId, id, type: 'personal' }) as unknown as NormalizedWallet;
+const country = (isoAlpha2: string, name: string) => ({ isoAlpha2, name, status: 'Closed Pilot / LSP', assuranceLevel: 'high', lspParticipation: ['EWC'], notableIssuers: ['PID'] });
+const realFetch = globalThis.fetch;
+const realReadFile = fs.readFile;
 
-describe('iGrant tracker overrides', () => {
-  it('leaves the other product out and keeps the country data', () => {
-    const result = applyTrackerOverride(tracker, override);
-    assert.equal(result.walletName, undefined);
-    assert.equal(result.walletProvider, undefined);
-    assert.equal(result.notes, undefined);
-    assert.equal(result.status, 'Closed Pilot / LSP');
-    assert.deepEqual(result.lspParticipation, ['EWC']);
-    assert.deepEqual(result.sources?.map((s) => s.title), ['AKD - EUDI Wallet', 'Readiness of the final phase']);
-    assert.doesNotMatch(JSON.stringify(result), /certilia|\bfina\b/i);
+describe('iGrant tracker exclusions', () => {
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    fs.readFile = realReadFile;
   });
 
-  it('also drops names that appear in another field after an upstream edit', () => {
-    const result = applyTrackerOverride({ ...tracker, qtspPartner: 'FINA', assuranceLevel: 'high (Certilia)' }, override);
-    assert.equal(result.qtspPartner, undefined);
-    assert.equal(result.assuranceLevel, undefined);
+  const enrich = () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify({ countries: [country('HR', 'Croatia'), country('FI', 'Finland')] }))) as typeof fetch;
+    return enrichWalletsWithEudiTracker([
+      wallet('org:croatia', 'national-eudi-wallet-croatia'),
+      wallet('org:finland', 'national-eudi-wallet-finland'),
+    ]);
+  };
+
+  it('attaches nothing to the Croatian wallet and leaves other countries as they are', async () => {
+    const [croatia, finland] = await enrich();
+    assert.equal(croatia!.eudiTracker, undefined);
+    assert.equal(finland!.eudiTracker?.status, 'Closed Pilot / LSP');
   });
 
-  it('changes nothing without an override', () => {
-    assert.deepEqual(applyTrackerOverride(tracker, undefined), tracker);
+  it('keeps the exclusion when a mapping is added again', async () => {
+    fs.readFile = (async (...args: Parameters<typeof realReadFile>) => {
+      const text = String(await realReadFile(...args));
+      if (!String(args[0]).endsWith('eudi-tracker-wallet-map.json')) return text;
+      const map = JSON.parse(text);
+      map.mappings[KEY] = 'HR';
+      return JSON.stringify(map);
+    }) as typeof fs.readFile;
+    const [croatia] = await enrich();
+    assert.equal(croatia!.eudiTracker, undefined);
   });
 });
