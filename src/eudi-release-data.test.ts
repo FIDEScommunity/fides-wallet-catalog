@@ -20,7 +20,7 @@ const tracker = read('data/eudi-tracker-wallet-map.json');
 
 describe('EUDI release data: Spain and Croatia', () => {
   it('keeps each identifier exactly once under the right organization', () => {
-    assert.deepEqual(byId('cartera-digital-beta').map((w) => w.orgId), ['org:spain']);
+    assert.deepEqual(byId('cartera-digital-beta').map((w) => w.orgId), ['org:agencia-estatal-de-administracion-digital']);
     assert.deepEqual(byId('certilia-wallet').map((w) => w.orgId), ['org:akd-d-o-o']);
     assert.deepEqual(byId('national-eudi-wallet-croatia').map((w) => w.orgId), ['org:croatia']);
     assert.equal(byId('cartera-digital-beta')[0]!.releaseDate, undefined);
@@ -30,11 +30,17 @@ describe('EUDI release data: Spain and Croatia', () => {
     assert.equal(registry.providers['VATES-Q2802923I'], 'org:agencia-estatal-de-administracion-digital');
   });
 
-  it('gives the national Croatian wallet no tracker text about Certilia or FINA', () => {
-    assert.equal(tracker.mappings['org:croatia:national-eudi-wallet-croatia'], 'HR');
-    const override = tracker.overrides['org:croatia:national-eudi-wallet-croatia'];
-    assert.deepEqual(override.omit, ['walletName', 'walletProvider', 'notes']);
-    assert.ok(override.excludeTerms.includes('Certilia') && override.excludeTerms.includes('FINA'));
-    assert.ok(!Object.keys(tracker.mappings).some((key) => key.endsWith(':certilia-wallet')));
+  it('keeps the first listing date of Cartera Digital from the catalog history', () => {
+    const history = read('data/wallet-history-state.json');
+    const text = JSON.stringify(history);
+    assert.match(text, /"org:agencia-estatal-de-administracion-digital:cartera-digital-beta":\{"firstSeenAt":"2026-01-07T19:19:39\.000Z"/);
+    assert.doesNotMatch(text, /org:spain:cartera-digital-beta/);
+  });
+
+  it('never attaches tracker data to the national Croatian wallet', () => {
+    const key = 'org:croatia:national-eudi-wallet-croatia';
+    assert.equal(tracker.mappings[key], undefined);
+    assert.ok(tracker.excluded[key]);
+    assert.ok(!Object.keys(tracker.mappings).some((k) => k.endsWith(':certilia-wallet')));
   });
 });

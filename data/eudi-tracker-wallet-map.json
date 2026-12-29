@@ -6,7 +6,6 @@
     "org:bosnia-herzegovina:national-eudi-wallet-bosnia-herzegovina": "BA",
     "org:belgium:national-eudi-wallet-belgium": "BE",
     "org:bulgaria:national-eudi-wallet-bulgaria": "BG",
-    "org:croatia:national-eudi-wallet-croatia": "HR",
     "org:cyprus:digital-citizen-cyprus": "CY",
     "org:czechia:edoklady": "CZ",
     "org:digitaliseringsstyrelsen:altid": "DK",
@@ -33,15 +32,11 @@
     "org:romania:roeudiw": "RO",
     "org:slovakia:national-eudi-wallet-slovakia": "SK",
     "org:slovenia:national-eudi-wallet-slovenia": "SI",
-    "org:spain:cartera-digital-beta": "ES",
+    "org:agencia-estatal-de-administracion-digital:cartera-digital-beta": "ES",
     "org:sweden:national-eudi-wallet-sweden": "SE",
     "org:ukraine:diia": "UA"
   },
-  "overrides": {
-    "org:croatia:national-eudi-wallet-croatia": {
-      "omit": ["walletName", "walletProvider", "notes"],
-      "excludeTerms": ["Certilia", "FINA", "Financial Agency"],
-      "reason": "The tracker names Certilia Wallet and FINA for Croatia. Certilia is a separate AKD product and is not shown to be the national wallet (NN 121/2025, akd.hr). The fields stay unknown until a source supports them."
-    }
+  "excluded": {
+    "org:croatia:national-eudi-wallet-croatia": "The tracker entry for Croatia describes Certilia Wallet, a separate AKD product that is not shown to be the national wallet (NN 121/2025, akd.hr). No tracker data is attached until a source supports it."
   }
 }

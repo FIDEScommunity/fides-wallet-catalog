@@ -1259,10 +1259,10 @@
     "providerKey": "org:slovenia",
     "walletId": "national-eudi-wallet-slovenia"
   },
-  "org:spain:cartera-digital-beta": {
-    "firstSeenAt": "2024-01-01T00:00:00.000Z",
+  "org:agencia-estatal-de-administracion-digital:cartera-digital-beta": {
+    "firstSeenAt": "2026-01-07T19:19:39.000Z",
     "lastSeenAt": "2026-12-20T06:45:34.123Z",
-    "providerKey": "org:spain",
+    "providerKey": "org:agencia-estatal-de-administracion-digital",
     "walletId": "cartera-digital-beta"
   },
   "org:sphereon:sphereon-wallet": {

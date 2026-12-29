@@ -28,7 +28,7 @@ const wallet = (orgId: string, id: string): NormalizedWallet =>
 const wallets = [
   wallet('org:luxembourg', 'national-eudi-wallet-luxembourg'),
   wallet('org:finland', 'national-eudi-wallet-finland'),
-  wallet('org:spain', 'cartera-digital-beta'),
+  wallet('org:agencia-estatal-de-administracion-digital', 'cartera-digital-beta'),
   wallet('org:akd-d-o-o', 'certilia-wallet'),
   wallet('org:acme', 'commercial-wallet'),
   wallet('org:croatia', 'national-eudi-wallet-croatia'),
