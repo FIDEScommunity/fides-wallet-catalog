@@ -352,6 +352,13 @@ describe('checkout precedence over the GitHub copy of this repository', () => {
     assert.deepEqual(out.checkout.map((w: any) => [w.name, w.catalogUrl, w.source]), [['Walletz', url, 'github']]);
   });
 
+  it('does not bring back a record that moved to another folder', () => {
+    const moved = 'community-catalogs/new-owner/wallet-catalog.json';
+    const out = preferCheckout([record('old owner', url, 'github')], [record('Walletz', moved, 'local')]);
+    assert.deepEqual(out.github, []);
+    assert.deepEqual(out.checkout.map((w) => w.name), ['Walletz']);
+  });
+
   it('leaves records that only one side has, and never pairs across folders', () => {
     const other = url.replace('/luxembourg/', '/other/');
     const out = preferCheckout([record('only on GitHub', other, 'github')], [record('only local', file, 'local', 'new-wallet')]);
