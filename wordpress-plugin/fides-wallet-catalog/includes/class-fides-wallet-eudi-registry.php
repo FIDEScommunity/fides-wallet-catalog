@@ -15,6 +15,33 @@ final class Fides_Wallet_EUDI_Registry {
 
     private const CHEVRON = '<svg class="fides-cx-eudireg__chevron" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
+    /**
+     * Stored freshness is not enough. A cached aggregate can keep saying current after the crawler stops.
+     * NextUpdate is used when the source published one. Otherwise the last successful check may be at most 48 hours old:
+     * the crawl runs daily, and the WordPress cache can lag by up to 6 hours.
+     */
+    public static function freshness(array $data): string {
+        $stored = (string) ($data['freshness'] ?? '');
+        if ($stored !== 'current') {
+            return $stored !== '' ? $stored : 'unknown';
+        }
+        $now = time();
+        foreach ((array) ($data['sources'] ?? array()) as $source) {
+            if (! is_array($source) || empty($source['nextUpdate'])) {
+                continue;
+            }
+            $next = strtotime((string) $source['nextUpdate']);
+            if ($next && $next < $now) {
+                return 'stale';
+            }
+        }
+        $verified = ! empty($data['lastVerifiedAt']) ? strtotime((string) $data['lastVerifiedAt']) : false;
+        if (! $verified || $verified < $now - 48 * HOUR_IN_SECONDS) {
+            return 'stale';
+        }
+        return 'current';
+    }
+
     /** @return array<string, mixed>|null */
     public static function data(array $wallet): ?array {
         $data = $wallet['eudiRegistry'] ?? null;
@@ -57,7 +84,7 @@ final class Fides_Wallet_EUDI_Registry {
         if ($code === 'suspended' || $code === 'withdrawn') {
             return $code;
         }
-        if (($data['freshness'] ?? '') !== 'current') {
+        if (self::freshness($data) !== 'current') {
             return 'stale';
         }
         $badge = self::badge($wallet);
@@ -425,7 +452,7 @@ final class Fides_Wallet_EUDI_Registry {
                 : __('Certification for this version has been withdrawn.', $d);
             $html .= '<p class="fides-cx-eudireg__warn fides-cx-eudireg__warn--' . esc_attr($display) . '" role="status">' . esc_html($text) . '</p>';
         }
-        if (($data['freshness'] ?? '') === 'current') {
+        if (self::freshness($data) === 'current') {
             return $html;
         }
         $checked = self::date_label((string) ($data['lastVerifiedAt'] ?? ''));
