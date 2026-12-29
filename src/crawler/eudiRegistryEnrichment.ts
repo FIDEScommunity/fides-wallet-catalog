@@ -4,17 +4,15 @@
  * Trust: every list is a compact JWS. The signing certificate must be one of the certificates announced in
  * the Official Journal (C/2026/6667). Lists named by the Anchor Wallet List also need a verified AWL and a
  * matching pointer. Candidate lists are outside the AWL and are checked against the same Official Journal
- * certificates. A valid signature, a pinned signer, a certificate chain and a revocation check are recorded
- * separately.
+ * certificates. A valid signature, a pinned signer, a certificate chain to a pinned trust anchor and a
+ * verified OCSP response are recorded separately (see eudiSignerTrust.ts).
  *
  * Failure: a list that cannot be fetched or validated keeps the last validated data of that source, marked stale.
  * An unavailable AWL does not fall back to pinned signers for lists that the AWL is required to anchor.
  */
 import { createPublicKey, createHash, verify, X509Certificate } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import type { NormalizedWallet } from '../types/wallet.js';
 import type {
@@ -22,13 +20,15 @@ import type {
   EudiListedProvider,
   EudiListedSolution,
   EudiRegisterType,
-  EudiRevocation,
   EudiRegistryEnrichment,
   EudiRegistryProviderRef,
   EudiRegistrySource,
   EudiRegistryVersion,
   EudiSourceKey,
 } from '../types/eudiRegistry.js';
+import { checkSignerTrust, type SignerTrust } from './eudiSignerTrust.js';
+
+export { checkSignerTrust, type SignerTrust };
 
 const BASE = 'https://trust.tech.ec.europa.eu/lists/eudiw/';
 export const AWL_URL = 'https://trust.tech.ec.europa.eu/tools/eu-awl.json';
@@ -61,16 +61,11 @@ export const PINNED_SIGNERS: ReadonlySet<string> = new Set([
   '8a580993d9fe4304d1c533ce201a0938d722e2408d37951ef3fd5d061858a67d',
 ]);
 
-export interface SignerTrust {
-  chainVerified: boolean;
-  revocation: EudiRevocation;
-}
-
 export interface EudiImportOptions {
   now?: Date;
   fetchText?: (url: string) => Promise<string>;
   pinnedSigners?: ReadonlySet<string>;
-  /** Tests inject this. Production checks the issuer chain and OCSP. */
+  /** Tests inject this. Production checks the chain to a pinned anchor and OCSP. */
   signerTrust?: (certificate: X509Certificate) => Promise<SignerTrust>;
   /** When false, the crawl keeps the previous register data and does not fetch sources. */
   enabled?: boolean;
@@ -101,63 +96,6 @@ async function defaultFetchText(url: string): Promise<string> {
     }
   }
   throw last ?? new Error('fetch failed');
-}
-
-function infoAccessUris(certificate: X509Certificate, label: string): string[] {
-  const text = certificate.infoAccess ?? '';
-  return [...text.matchAll(new RegExp(`${label} - URI:(\\S+)`, 'g'))].map((match) => match[1]!);
-}
-
-/** Issuer chain from the certificate AIA, then OCSP. Revoked or an unverifiable chain fails the import. */
-export async function checkSignerTrust(certificate: X509Certificate): Promise<SignerTrust> {
-  const issuers = infoAccessUris(certificate, 'CA Issuers');
-  if (!issuers.length) return { chainVerified: false, revocation: 'unavailable' };
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'eudi-signer-'));
-  try {
-    const leaf = path.join(dir, 'leaf.pem');
-    writeFileSync(leaf, certificate.toString());
-    const bundle = path.join(dir, 'issuer.p7b');
-    const response = await fetch(issuers[0]!, { signal: AbortSignal.timeout(20_000), redirect: 'error' });
-    if (!response.ok) throw new Error(`issuer download HTTP ${response.status}`);
-    writeFileSync(bundle, Buffer.from(await response.arrayBuffer()));
-    const pem = execFileSync('openssl', ['pkcs7', '-inform', 'DER', '-in', bundle, '-print_certs'], { encoding: 'utf8' });
-    const chain = path.join(dir, 'chain.pem');
-    writeFileSync(chain, pem);
-    execFileSync('openssl', ['verify', '-CAfile', chain, leaf], { stdio: 'ignore' });
-    const issuer = pem.split('-----END CERTIFICATE-----').map((part) => part.trim()).filter(Boolean)
-      .map((part) => `${part}\n-----END CERTIFICATE-----\n`)
-      .find((part) => {
-        try {
-          return certificate.checkIssued(new X509Certificate(part));
-        } catch {
-          return false;
-        }
-      });
-    if (!issuer) return { chainVerified: true, revocation: 'unavailable' };
-    const issuerFile = path.join(dir, 'issuer.pem');
-    writeFileSync(issuerFile, issuer);
-    const ocsp = infoAccessUris(certificate, 'OCSP')[0];
-    if (!ocsp) return { chainVerified: true, revocation: 'unavailable' };
-    const urls = ocsp.startsWith('https://') ? [ocsp, `http://${ocsp.slice('https://'.length)}`] : [ocsp];
-    for (const url of urls) {
-      try {
-        const text = execFileSync(
-          'openssl',
-          ['ocsp', '-issuer', issuerFile, '-cert', leaf, '-url', url, '-resp_text', '-timeout', '15'],
-          { encoding: 'utf8' }
-        );
-        if (/Cert Status:\s*revoked/i.test(text)) return { chainVerified: true, revocation: 'revoked' };
-        if (/Cert Status:\s*good/i.test(text)) return { chainVerified: true, revocation: 'good' };
-      } catch {
-        // Try the next responder URL. LibreSSL on some hosts cannot open the HTTPS responder.
-      }
-    }
-    return { chainVerified: true, revocation: 'unavailable' };
-  } catch {
-    return { chainVerified: false, revocation: 'not-checked' };
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
 }
 
 /** Verify a compact JWS signed with a pinned certificate and return its payload. */
@@ -296,6 +234,8 @@ function parseProviders(root: Json): EudiListedProvider[] {
 
 // ---------- Import ----------
 
+const because = (trust: SignerTrust): string => (trust.detail ? ` (${trust.detail})` : '');
+
 interface AwlResult {
   ok: boolean;
   error?: string;
@@ -309,9 +249,9 @@ async function importAwl(options: EudiImportOptions & { now: Date; fetchText: (u
   try {
     const verified = verifyList(await options.fetchText(AWL_URL), options.pinnedSigners, options.now);
     const trust = await options.signerTrust(verified.certificate);
-    if (!trust.chainVerified) throw new Error('AWL signer chain could not be validated');
+    if (!trust.chainVerified) throw new Error(`AWL signer chain could not be validated${because(trust)}`);
     if (trust.revocation === 'revoked') throw new Error('AWL signer certificate is revoked');
-    if (trust.revocation !== 'good') throw new Error('AWL signer revocation status is unavailable');
+    if (trust.revocation !== 'good') throw new Error(`AWL signer revocation status is unavailable${because(trust)}`);
     const info: Json = verified.payload.LoTE?.ListAndSchemeInformation ?? {};
     const sequenceNumber = Number(info.LoTESequenceNumber);
     if (!Number.isInteger(sequenceNumber)) throw new Error('AWL has no sequence number');
@@ -342,7 +282,6 @@ async function importAwl(options: EudiImportOptions & { now: Date; fetchText: (u
       }
       pointers.set(String(pointer.LoTELocation), digests);
     }
-    lastAwlState = { awlSequence: sequenceNumber, awlHash: verified.contentSha256 };
     return {
       ok: true,
       pointers,
@@ -371,9 +310,9 @@ async function importSource(
     }
     const verified = verifyList(await options.fetchText(definition.url), options.pinnedSigners, options.now);
     const trust = await options.signerTrust(verified.certificate);
-    if (!trust.chainVerified) throw new Error('signer certificate chain could not be validated');
+    if (!trust.chainVerified) throw new Error(`signer certificate chain could not be validated${because(trust)}`);
     if (trust.revocation === 'revoked') throw new Error('signer certificate is revoked');
-    if (trust.revocation !== 'good') throw new Error('signer revocation status is unavailable');
+    if (trust.revocation !== 'good') throw new Error(`signer revocation status is unavailable${because(trust)}`);
     const payload = verified.payload;
     const signer = verified.signer;
     const root: Json | undefined = definition.kind === 'wallets' ? payload.LoCW : payload.LoTE;
@@ -443,26 +382,46 @@ export async function importEudiRegistry(
   previous: EudiRegistrySource[] = [],
   options: EudiImportOptions = {}
 ): Promise<EudiRegistrySource[]> {
+  return (await runImport(previous, options)).sources;
+}
+
+export const registrySyncEnabled = (options: EudiImportOptions = {}): boolean =>
+  options.enabled ?? process.env.FIDES_EUDI_REGISTRY_SYNC !== '0';
+
+/** All certificates are checked once per run, however many lists they sign. */
+function memoize(check: (certificate: X509Certificate) => Promise<SignerTrust>) {
+  const seen = new Map<string, Promise<SignerTrust>>();
+  return (certificate: X509Certificate): Promise<SignerTrust> => {
+    const key = certificate.fingerprint256;
+    if (!seen.has(key)) seen.set(key, check(certificate));
+    return seen.get(key)!;
+  };
+}
+
+async function runImport(
+  previous: EudiRegistrySource[],
+  options: EudiImportOptions
+): Promise<{ sources: EudiRegistrySource[]; awl: { awlSequence?: number; awlHash?: string } }> {
   const resolved: EudiImportOptions & { now: Date; fetchText: (url: string) => Promise<string>; pinnedSigners: ReadonlySet<string>; signerTrust: (certificate: X509Certificate) => Promise<SignerTrust>; enabled: boolean } = {
     now: options.now ?? new Date(),
     fetchText: options.fetchText ?? defaultFetchText,
     pinnedSigners: options.pinnedSigners ?? PINNED_SIGNERS,
-    signerTrust: options.signerTrust ?? checkSignerTrust,
-    enabled: options.enabled ?? process.env.FIDES_EUDI_REGISTRY_SYNC !== '0',
+    signerTrust: memoize(options.signerTrust ?? ((certificate) => checkSignerTrust(certificate, { now: options.now }))),
+    enabled: registrySyncEnabled(options),
     previousAwlSequence: options.previousAwlSequence,
     previousAwlHash: options.previousAwlHash,
   };
   if (!resolved.enabled) {
     console.warn('  EUDI registry: synchronisation disabled; keeping the previous register data');
-    return previous.map((source) => ({ ...source, freshness: source.lastVerifiedAt ? 'stale' : 'unknown' }));
+    return { sources: previous.map((source) => ({ ...source, freshness: source.lastVerifiedAt ? 'stale' : 'unknown' })), awl: {} };
   }
-  lastAwlState = {};
   const awl = await importAwl(resolved);
-  return Promise.all(
+  const sources = await Promise.all(
     (Object.keys(SOURCES) as EudiSourceKey[]).map((key) =>
       importSource(key, previous.find((s) => s.key === key), awl, resolved)
     )
   );
+  return { sources, awl: awl.ok ? { awlSequence: awl.sequenceNumber, awlHash: awl.contentSha256 } : {} };
 }
 
 // ---------- Enrichment ----------
@@ -572,7 +531,7 @@ export async function enrichWalletsWithEudiRegistry(
       })
     : {};
   const started = Date.now();
-  const sources = await importEudiRegistry(previous.eudiRegistrySources, {
+  const { sources, awl } = await runImport(previous.eudiRegistrySources ?? [], {
     ...options,
     previousAwlSequence: options.previousAwlSequence ?? previous.eudiRegistrySync?.awlSequence,
     previousAwlHash: options.previousAwlHash ?? previous.eudiRegistrySync?.awlHash,
@@ -582,16 +541,17 @@ export async function enrichWalletsWithEudiRegistry(
     startedAt: new Date(started).toISOString(),
     durationMs: Date.now() - started,
     previousSync: previous.eudiRegistrySync,
+    awl,
+    syncEnabled: registrySyncEnabled(options),
   });
-  lastAwlState = report.awl;
   console.log(
     `  EUDI registry: ${sources.filter((s) => s.importStatus === 'ok').length}/${sources.length} lists imported, ` +
       `${enriched.filter((w) => w.eudiRegistry).length} wallet(s) enriched`
   );
   for (const warning of report.warnings) console.warn(`  EUDI registry: ${warning}`);
   const anchoredOk = sources.filter((source) => AWL_ANCHORED.has(source.key)).every((source) => source.importStatus === 'ok');
-  const sync: AggregatedSync = anchoredOk && lastAwlState.awlSequence
-    ? { awlSequence: lastAwlState.awlSequence, awlHash: lastAwlState.awlHash, lastSuccessfulSyncAt: report.generatedAt }
+  const sync: AggregatedSync = anchoredOk && awl.awlSequence
+    ? { awlSequence: awl.awlSequence, awlHash: awl.awlHash, lastSuccessfulSyncAt: report.generatedAt }
     : {
         awlSequence: previous.eudiRegistrySync?.awlSequence,
         awlHash: previous.eudiRegistrySync?.awlHash,
@@ -606,12 +566,12 @@ export interface AggregatedSync {
   lastSuccessfulSyncAt?: string;
 }
 
-let lastAwlState: { awlSequence?: number; awlHash?: string } = {};
-
 export interface EudiSyncReport {
   generatedAt: string;
   startedAt: string;
   durationMs: number;
+  /** False when register synchronisation was deliberately switched off. */
+  syncEnabled: boolean;
   lastSuccessfulSyncAt?: string;
   awl: { awlSequence?: number; awlHash?: string };
   newVersions: string[];
@@ -645,8 +605,15 @@ export function buildSyncReport(
   sources: EudiRegistrySource[],
   map: EudiWalletMap,
   previousWallets: NormalizedWallet[],
-  timing: { startedAt: string; durationMs: number; previousSync?: AggregatedSync } = { startedAt: new Date().toISOString(), durationMs: 0 }
+  timing: {
+    startedAt: string;
+    durationMs: number;
+    previousSync?: AggregatedSync;
+    awl?: { awlSequence?: number; awlHash?: string };
+    syncEnabled?: boolean;
+  } = { startedAt: new Date().toISOString(), durationMs: 0 }
 ): EudiSyncReport {
+  const syncEnabled = timing.syncEnabled ?? true;
   const warnings: string[] = [];
   const candidate = sources.find((s) => s.key === 'candidateWallets');
   const certified = sources.find((s) => s.key === 'certifiedWallets');
@@ -706,13 +673,14 @@ export function buildSyncReport(
   const mappingIssues = map.solutions
     .filter((mapping) => mapping.state !== 'confirmed' || !mapping.wallet)
     .map((mapping) => `${mapping.countryCode} ${mapping.solutionId}: ${mapping.state}`);
-  const allOk = sources.every((source) => source.importStatus === 'ok' && source.freshness === 'current');
+  const allOk = syncEnabled && sources.every((source) => source.importStatus === 'ok' && source.freshness === 'current');
   return {
     generatedAt: new Date().toISOString(),
     startedAt: timing.startedAt,
     durationMs: timing.durationMs,
+    syncEnabled,
     lastSuccessfulSyncAt: allOk ? new Date().toISOString() : timing.previousSync?.lastSuccessfulSyncAt,
-    awl: { ...lastAwlState },
+    awl: { ...timing.awl },
     newVersions,
     unmappedProviders,
     disappearedRegistrations,
@@ -736,6 +704,7 @@ export function buildSyncReport(
     statusChanges,
     staleSources: sources.filter((s) => s.freshness !== 'current').map((s) => s.key),
     warnings,
-    verificationFailed: sources.some((s) => s.importStatus !== 'ok' || s.freshness !== 'current'),
+    // A deliberately disabled sync is not a verification failure.
+    verificationFailed: syncEnabled && (sources.length !== Object.keys(SOURCES).length || sources.some((s) => s.importStatus !== 'ok' || s.freshness !== 'current')),
   };
 }
