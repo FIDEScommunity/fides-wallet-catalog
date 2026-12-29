@@ -29,7 +29,7 @@ const wallets = [
   wallet('org:luxembourg', 'national-eudi-wallet-luxembourg'),
   wallet('org:finland', 'national-eudi-wallet-finland'),
   wallet('org:spain', 'cartera-digital-beta'),
-  wallet('org:croatia', 'certilia-wallet'),
+  wallet('org:akd-d-o-o', 'certilia-wallet'),
   wallet('org:acme', 'commercial-wallet'),
   wallet('org:croatia', 'national-eudi-wallet-croatia'),
 ];

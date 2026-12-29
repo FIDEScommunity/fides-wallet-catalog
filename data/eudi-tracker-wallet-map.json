@@ -36,5 +36,12 @@
     "org:spain:cartera-digital-beta": "ES",
     "org:sweden:national-eudi-wallet-sweden": "SE",
     "org:ukraine:diia": "UA"
+  },
+  "overrides": {
+    "org:croatia:national-eudi-wallet-croatia": {
+      "omit": ["walletName", "walletProvider", "notes"],
+      "excludeTerms": ["Certilia", "FINA", "Financial Agency"],
+      "reason": "The tracker names Certilia Wallet and FINA for Croatia. Certilia is a separate AKD product and is not shown to be the national wallet (NN 121/2025, akd.hr). The fields stay unknown until a source supports them."
+    }
   }
 }

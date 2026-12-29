@@ -9,33 +9,10 @@
       "type": "personal",
       "status": "development",
       "website": "https://www.akd.hr/en/solutions/digital-identity-solutions/eudi-wallet",
-      "capabilities": ["holder"],
+      "capabilities": [
+        "holder"
+      ],
       "logo": "https://flagcdn.com/w80/hr.png"
-    },
-    {
-      "id": "certilia-wallet",
-      "name": "Certilia Wallet",
-      "description": "Croatia's Certilia Wallet, provided by the Ministry of Finance / Financial Agency (FINA), is being upgraded for full EUDI Wallet capabilities. The wallet supports high-assurance digital identity use cases and participates in the EWC large-scale pilot. AKD provides complementary digital identity solutions in the Croatian ecosystem.",
-      "type": "personal",
-      "status": "development",
-      "website": "https://www.certilia.com/",
-      "platforms": [
-        "iOS",
-        "Android"
-      ],
-      "interoperabilityProfiles": [
-        "EUDI Wallet ARF"
-      ],
-      "logo": "https://www.google.com/s2/favicons?domain=certilia.com&sz=128",
-      "media": {
-        "images": [
-          "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a4/16/4d/a4164d88-a880-fa1b-44fa-9a5370ce33c7/5a9d1386-d67d-4f9c-b88e-b6512ee23f55_EN_1_iOS_5.5.png/392x696bb.png"
-        ]
-      },
-      "appStoreLinks": {
-        "iOS": "https://apps.apple.com/app/certilia/id1577545855",
-        "android": "https://play.google.com/store/apps/details?id=com.certilia.mobile"
-      }
     }
   ]
 }
