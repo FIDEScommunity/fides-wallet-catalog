@@ -700,7 +700,8 @@ final class Fides_Wallet_Detail_Page {
      * @param list<array<string, string>> $videos
      */
     /**
-     * Personal: portrait App Store screenshots → phone carousel; landscape/marketing → 16:9 gallery.
+     * Personal: screenshots → phone carousel, with landscape images after them in the same carousel.
+     * Only landscape images → 16:9 gallery.
      * Business: always 16:9 gallery.
      *
      * @param list<string>                $images
@@ -727,13 +728,8 @@ final class Fides_Wallet_Detail_Page {
             return self::gallery_media_html($wide, $videos);
         }
 
-        // Only phone screenshots (or unknown) → portrait carousel.
-        if (! $wide) {
-            return self::phones_media_html($phone, $videos, $wallet_name);
-        }
-
-        // Mixed: phones for screenshots, 16:9 gallery for wide images (videos stay with phones toggle).
-        return self::phones_media_html($phone, $videos, $wallet_name) . self::gallery_media_html($wide, array());
+        // One carousel: screenshots first, landscape images after them.
+        return self::phones_media_html(array_merge($phone, $wide), $videos, $wallet_name, $wide);
     }
 
     /**
@@ -819,8 +815,9 @@ final class Fides_Wallet_Detail_Page {
      *
      * @param list<string>                $images
      * @param list<array<string, string>> $videos
+     * @param list<string>                $wide   Images shown in a landscape frame instead of a phone frame.
      */
-    private static function phones_media_html(array $images, array $videos, string $wallet_name): string {
+    private static function phones_media_html(array $images, array $videos, string $wallet_name, array $wide = array()): string {
         $title = 'Screenshots';
         // data-cx-aspect-check: JS corrects to 16:9 when server-side size probe failed but images are wide.
         $html  = '<div class="fides-cx-media fides-cx-media--phones" data-cx-aspect-check role="group" aria-label="' . esc_attr($title) . '">';
@@ -828,14 +825,17 @@ final class Fides_Wallet_Detail_Page {
             $total = count($images);
             $slides = '';
             foreach ($images as $index => $url) {
-                $n     = $index + 1;
-                $alt   = $wallet_name !== ''
-                    ? sprintf('Screenshot %d of %d, %s', $n, $total, $wallet_name)
-                    : sprintf('Screenshot %d of %d', $n, $total);
-                $slides .= '<li>'
+                $n       = $index + 1;
+                $is_wide = in_array($url, $wide, true);
+                $noun    = $is_wide ? 'Image' : 'Screenshot';
+                $alt     = $wallet_name !== ''
+                    ? sprintf('%s %d of %d, %s', $noun, $n, $total, $wallet_name)
+                    : sprintf('%s %d of %d', $noun, $n, $total);
+                // The ratio sizes the landscape frame before the lazy image has loaded.
+                $slides .= ($is_wide ? '<li class="is-wide" style="--cx-ratio:' . esc_attr((string) round((float) self::image_aspect_ratio($url), 4)) . '">' : '<li>')
                     . '<a class="fides-cx-phone" href="' . esc_url(Fides_Wallet_Design::outbound_url($url)) . '" rel="noopener" target="_blank">'
                     . '<img src="' . esc_url($url) . '" alt="' . esc_attr($alt) . '" loading="' . ($index < 3 ? 'eager' : 'lazy') . '" decoding="async">'
-                    . '<span class="fides-ds-visually-hidden">Enlarge screenshot ' . esc_html((string) $n) . '</span>'
+                    . '<span class="fides-ds-visually-hidden">Enlarge ' . esc_html(strtolower($noun) . ' ' . $n) . '</span>'
                     . '</a></li>';
             }
             $html .= '<div class="fides-cx-phones" data-cx-slider>'

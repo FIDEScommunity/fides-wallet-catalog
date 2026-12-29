@@ -222,6 +222,22 @@
 /* Keeps the screen reader text of a screenshot inside its own frame, not at its offset in the scrolling track. */
 .fides-cx-wallet-detail .fides-cx-phone { position: relative; }
 
+/* Landscape image after the screenshots: same carousel, frame in the image's own ratio instead of a phone frame. */
+.fides-cx-wallet-detail .fides-cx-media--phones:not(.is-wide-images) .fides-cx-phones__track > li.is-wide {
+  flex: 0 0 min(100%, calc(342px * var(--cx-ratio, 1.9)));
+  width: min(100%, calc(342px * var(--cx-ratio, 1.9)));
+  align-self: center;
+}
+.fides-cx-wallet-detail .fides-cx-media--phones:not(.is-wide-images) .fides-cx-phones__track > li.is-wide > .fides-cx-phone {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--cx-ratio, 1.9);
+}
+.fides-cx-wallet-detail .fides-cx-media--phones:not(.is-wide-images) li.is-wide img {
+  object-fit: contain;
+  object-position: center;
+}
+
 /* Use-case relation thumbs are often landscape photos — fill the tile, letter fallback if broken. */
 .fides-cx-wallet-detail .fides-cx-wallet__logo--media img {
   width: 100%;
