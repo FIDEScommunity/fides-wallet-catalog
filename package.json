@@ -32,9 +32,10 @@
     "test:migrate": "node --import tsx --test src/migrate-wallet-catalog-v1-to-v2.test.ts",
     "test:catalog-discovery": "node --test tests/js/catalog-discovery.test.mjs",
     "test:cache-notify": "node --test tests/js/notify-wp-cache.test.mjs",
+    "test:ocsp-transports": "node --import tsx --test src/eudi-ocsp-transports.test.ts",
     "diagnose:ocsp": "tsx scripts/diagnose-eudi-ocsp.ts",
-    "test": "npm run test:import && npm run test:schema && npm run test:migrate && npm run test:catalog-discovery && npm run test:eudi-registry && npm run test:cache-notify",
-    "test:eudi-registry": "node --import tsx --test src/eudi-registry.test.ts src/eudi-signer-trust.test.ts src/eudi-ocsp.test.ts src/eudi-ocsp-transports.test.ts src/eudi-publication.test.ts src/eudi-workflows.test.ts src/eudi-tracker.test.ts src/national-eudi-wallets.test.ts"
+    "test": "npm run test:import && npm run test:schema && npm run test:migrate && npm run test:catalog-discovery && npm run test:eudi-registry && npm run test:cache-notify && npm run test:ocsp-transports",
+    "test:eudi-registry": "node --import tsx --test src/eudi-registry.test.ts src/eudi-signer-trust.test.ts src/eudi-ocsp.test.ts src/eudi-publication.test.ts src/eudi-workflows.test.ts src/eudi-tracker.test.ts src/national-eudi-wallets.test.ts"
   },
   "dependencies": {
     "ajv": "^8.12.0",
