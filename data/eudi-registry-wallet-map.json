@@ -5,6 +5,7 @@
       "solutionId": "LU Wallet",
       "wallet": "org:luxembourg:national-eudi-wallet-luxembourg",
       "state": "confirmed",
+      "national": true,
       "verifiedAt": "2026-12-28",
       "evidence": ["https://walletz.lu"]
     },
@@ -13,6 +14,7 @@
       "solutionId": "FI-DVV-WALLET-01",
       "wallet": "org:finland:national-eudi-wallet-finland",
       "state": "confirmed",
+      "national": true,
       "verifiedAt": "2026-12-28",
       "evidence": ["https://dvv.fi/en/european-digital-identity-wallet"]
     },

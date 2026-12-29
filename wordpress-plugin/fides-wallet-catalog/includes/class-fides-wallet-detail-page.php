@@ -561,7 +561,7 @@ final class Fides_Wallet_Detail_Page {
             $notes_html .= '<p>' . esc_html($paragraph) . '</p>';
         }
         if ($notes_html === '') {
-            $notes_html = '<p class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</p>';
+            $notes_html = '<div class="fides-cx-eudi__label">Landscape notes</div><p class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</p>';
         }
         $notes_html .= '<p class="fides-cx-eudi__source">' . self::external_link($link, 'iGrant EUDI Wallet Tracker', 'fides-cx-eudi__tracker');
         if ($date_label !== '') {

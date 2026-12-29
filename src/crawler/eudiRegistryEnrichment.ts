@@ -29,6 +29,7 @@ import type {
 import { checkSignerTrust, type SignerTrust } from './eudiSignerTrust.js';
 
 export { checkSignerTrust, type SignerTrust };
+import { createOcspSession, type OcspCheck, type OcspSessionOptions } from './eudiOcsp.js';
 
 const BASE = 'https://trust.tech.ec.europa.eu/lists/eudiw/';
 export const AWL_URL = 'https://trust.tech.ec.europa.eu/tools/eu-awl.json';
@@ -69,6 +70,8 @@ export interface EudiImportOptions {
   signerTrust?: (certificate: X509Certificate) => Promise<SignerTrust>;
   /** When false, the crawl keeps the previous register data and does not fetch sources. */
   enabled?: boolean;
+  /** Retry policy and test seams for the revocation checks. */
+  ocsp?: OcspSessionOptions;
   previousAwlSequence?: number;
   previousAwlHash?: string;
 }
@@ -77,7 +80,7 @@ export interface EudiImportOptions {
 export const AWL_ANCHORED: ReadonlySet<EudiSourceKey> = new Set(['certifiedWallets', 'walletProviders', 'pidProviders']);
 
 export interface EudiWalletMap {
-  solutions: { countryCode: string; solutionId: string; wallet: string | null; state: 'confirmed' | 'pending' | 'unresolved' }[];
+  solutions: { countryCode: string; solutionId: string; wallet: string | null; state: 'confirmed' | 'pending' | 'unresolved'; national?: boolean }[];
   providers?: Record<string, string>;
 }
 
@@ -401,19 +404,20 @@ function memoize(check: (certificate: X509Certificate) => Promise<SignerTrust>) 
 async function runImport(
   previous: EudiRegistrySource[],
   options: EudiImportOptions
-): Promise<{ sources: EudiRegistrySource[]; awl: { awlSequence?: number; awlHash?: string } }> {
+): Promise<{ sources: EudiRegistrySource[]; awl: { awlSequence?: number; awlHash?: string }; revocationChecks: OcspCheck[] }> {
+  const ocsp = createOcspSession(options.ocsp);
   const resolved: EudiImportOptions & { now: Date; fetchText: (url: string) => Promise<string>; pinnedSigners: ReadonlySet<string>; signerTrust: (certificate: X509Certificate) => Promise<SignerTrust>; enabled: boolean } = {
     now: options.now ?? new Date(),
     fetchText: options.fetchText ?? defaultFetchText,
     pinnedSigners: options.pinnedSigners ?? PINNED_SIGNERS,
-    signerTrust: memoize(options.signerTrust ?? ((certificate) => checkSignerTrust(certificate, { now: options.now }))),
+    signerTrust: memoize(options.signerTrust ?? ((certificate) => checkSignerTrust(certificate, { now: options.now, ocsp }))),
     enabled: registrySyncEnabled(options),
     previousAwlSequence: options.previousAwlSequence,
     previousAwlHash: options.previousAwlHash,
   };
   if (!resolved.enabled) {
     console.warn('  EUDI registry: synchronisation disabled; keeping the previous register data');
-    return { sources: previous.map((source) => ({ ...source, freshness: source.lastVerifiedAt ? 'stale' : 'unknown' })), awl: {} };
+    return { sources: previous.map((source) => ({ ...source, freshness: source.lastVerifiedAt ? 'stale' : 'unknown' })), awl: {}, revocationChecks: [] };
   }
   const awl = await importAwl(resolved);
   const sources = await Promise.all(
@@ -421,7 +425,7 @@ async function runImport(
       importSource(key, previous.find((s) => s.key === key), awl, resolved)
     )
   );
-  return { sources, awl: awl.ok ? { awlSequence: awl.sequenceNumber, awlHash: awl.contentSha256 } : {} };
+  return { sources, awl: awl.ok ? { awlSequence: awl.sequenceNumber, awlHash: awl.contentSha256 } : {}, revocationChecks: ocsp.checks() };
 }
 
 // ---------- Enrichment ----------
@@ -531,7 +535,7 @@ export async function enrichWalletsWithEudiRegistry(
       })
     : {};
   const started = Date.now();
-  const { sources, awl } = await runImport(previous.eudiRegistrySources ?? [], {
+  const { sources, awl, revocationChecks } = await runImport(previous.eudiRegistrySources ?? [], {
     ...options,
     previousAwlSequence: options.previousAwlSequence ?? previous.eudiRegistrySync?.awlSequence,
     previousAwlHash: options.previousAwlHash ?? previous.eudiRegistrySync?.awlHash,
@@ -543,12 +547,19 @@ export async function enrichWalletsWithEudiRegistry(
     previousSync: previous.eudiRegistrySync,
     awl,
     syncEnabled: registrySyncEnabled(options),
+    revocationChecks,
   });
   console.log(
     `  EUDI registry: ${sources.filter((s) => s.importStatus === 'ok').length}/${sources.length} lists imported, ` +
       `${enriched.filter((w) => w.eudiRegistry).length} wallet(s) enriched`
   );
   for (const warning of report.warnings) console.warn(`  EUDI registry: ${warning}`);
+  for (const check of report.revocationChecks) {
+    console.log(
+      `  EUDI registry: OCSP ${check.certificate}: ${check.outcome} after ${check.attempts} attempt(s), ` +
+        `${check.requests} request(s), ${check.durationMs} ms${check.detail ? ` (${check.detail})` : ''}`
+    );
+  }
   const anchoredOk = sources.filter((source) => AWL_ANCHORED.has(source.key)).every((source) => source.importStatus === 'ok');
   const sync: AggregatedSync = anchoredOk && awl.awlSequence
     ? { awlSequence: awl.awlSequence, awlHash: awl.awlHash, lastSuccessfulSyncAt: report.generatedAt }
@@ -573,6 +584,8 @@ export interface EudiSyncReport {
   /** False when register synchronisation was deliberately switched off. */
   syncEnabled: boolean;
   lastSuccessfulSyncAt?: string;
+  /** One entry per certificate checked with OCSP: attempts, requests and final outcome. */
+  revocationChecks: OcspCheck[];
   awl: { awlSequence?: number; awlHash?: string };
   newVersions: string[];
   unmappedProviders: string[];
@@ -611,6 +624,7 @@ export function buildSyncReport(
     previousSync?: AggregatedSync;
     awl?: { awlSequence?: number; awlHash?: string };
     syncEnabled?: boolean;
+    revocationChecks?: OcspCheck[];
   } = { startedAt: new Date().toISOString(), durationMs: 0 }
 ): EudiSyncReport {
   const syncEnabled = timing.syncEnabled ?? true;
@@ -680,6 +694,7 @@ export function buildSyncReport(
     durationMs: timing.durationMs,
     syncEnabled,
     lastSuccessfulSyncAt: allOk ? new Date().toISOString() : timing.previousSync?.lastSuccessfulSyncAt,
+    revocationChecks: timing.revocationChecks ?? [],
     awl: { ...timing.awl },
     newVersions,
     unmappedProviders,

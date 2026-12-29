@@ -112,6 +112,10 @@ if (! class_exists('Fides_Wallet_Catalog_SSR')) {
                         'business' => self::business_path(),
                     ),
                     'jsonld_type'       => 'SoftwareApplication',
+                    // Tiles 1.13.88+: a publication is confirmed before the pages that show wallets are purged.
+                    'publication_refresh' => array(
+                        'shortcodes' => array('fides_wallet_catalog', 'fides_wallet_detail', 'fides_catalog_map'),
+                    ),
                 ));
             }
 

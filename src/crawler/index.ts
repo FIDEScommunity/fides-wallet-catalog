@@ -26,6 +26,7 @@ import type {
 } from '../types/wallet.js';
 import { enrichWalletsWithEudiTracker } from './eudiTrackerEnrichment.js';
 import { enrichWalletsWithEudiRegistry } from './eudiRegistryEnrichment.js';
+import { classifyNationalEudiWallets } from './nationalEudiWallets.js';
 import { preferCheckout } from './checkoutPrecedence.js';
 import { EXIT_CODE, describeDecision, publishCandidate } from './publication.js';
 
@@ -1056,7 +1057,7 @@ async function crawl(): Promise<void> {
   
   // Create aggregated data
   const aggregated: AggregatedCatalog = {
-    wallets: enrichedWallets,
+    wallets: await classifyNationalEudiWallets(enrichedWallets),
     providers: Array.from(allProviders.values()),
     eudiRegistrySources,
     eudiRegistrySync,

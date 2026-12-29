@@ -1491,6 +1491,18 @@ final class Fides_Wallet_Design {
             && isset($wallet['eudiTracker']) && is_array($wallet['eudiTracker']) && $wallet['eudiTracker'] !== array();
     }
 
+    /**
+     * National EUDI wallet: the classification of the published catalog, so the filter and KPI stay when a source
+     * is unavailable or its data is withheld. Catalogs without that field fall back to the tracker mapping.
+     * The landscape block itself still depends on has_eudi_landscape().
+     */
+    public static function is_national_eudi_wallet(array $wallet): bool {
+        if ((string) ($wallet['id'] ?? '') === 'eudi-reference-personal-wallet') {
+            return false;
+        }
+        return ($wallet['nationalEudiWallet'] ?? null) === true || self::has_eudi_landscape($wallet);
+    }
+
     // ---------- Filters ----------
 
     /** Select the wallet type of the overview ("personal" or "organizational"); groups of the other type are left out. */
@@ -1511,7 +1523,7 @@ final class Fides_Wallet_Design {
             case 'added':
                 return self::added_recently($wallet) ? array('30') : array();
             case 'eudi':
-                return self::has_eudi_landscape($wallet) ? array('national') : array();
+                return self::is_national_eudi_wallet($wallet) ? array('national') : array();
             case 'eudiregistry':
                 $badge = Fides_Wallet_EUDI_Registry::badge($wallet);
                 return $badge !== '' ? array($badge) : array();
@@ -1809,7 +1821,7 @@ final class Fides_Wallet_Design {
         }
         return array(
             'total'     => count($items),
-            'eudi'      => count(array_filter($items, array(__CLASS__, 'has_eudi_landscape'))),
+            'eudi'      => count(array_filter($items, array(__CLASS__, 'is_national_eudi_wallet'))),
             'added'     => count(array_filter($items, array(__CLASS__, 'added_recently'))),
             'countries' => count($countries),
             'updated'   => count(array_filter($items, array(__CLASS__, 'updated_recently'))),

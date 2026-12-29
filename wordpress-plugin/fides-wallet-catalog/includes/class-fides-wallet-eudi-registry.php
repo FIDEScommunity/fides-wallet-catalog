@@ -113,33 +113,42 @@ final class Fides_Wallet_EUDI_Registry {
             : '<span class="fides-cx-eudireg-badge fides-cx-eudireg-badge--' . esc_attr($badge) . '">' . esc_html($label) . '</span>';
     }
 
-    /** Official labels as published on the eIDAS Dashboard (Article 5a functionalities). @return array<string, string> */
-    public static function functionality_labels(): array {
+    /** Consolidated text of Regulation (EU) No 910/2014 (version of 18 October 2024), opened at Article 5a. */
+    const EIDAS_ARTICLE_5A = 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018#art_5a';
+
+    /**
+     * Official description as published on the eIDAS Dashboard and the provisions of Article 5a it rests on.
+     * Every reference was checked against the consolidated text. One differs from the Dashboard: additional national
+     * functionality is provided for in Article 5a(7), while the Dashboard cites 5a(21), which is about accessibility.
+     *
+     * @return array<string, array{0:string,1:list<string>}>
+     */
+    public static function functionality_details(): array {
         $d = 'fides-wallet-catalog';
         return array(
-            'issuance'                            => __('Issuance of PID, (Q)EAA, certificates to the wallet (5a(5)(a)(i))', $d),
-            'rp_request_validation'               => __('Relying-party request and validation (5a(5)(a)(ii))', $d),
-            'presentation_selective_disclosure'   => __('Presentation and selective disclosure, online and offline (5a(5)(a)(iii))', $d),
-            'data_model'                          => __('PID and EAA data model (5a(4)(a))', $d),
-            'rp_authentication'                   => __('Relying-party authentication and identification (5a(5)(a)(vii), (c))', $d),
-            'wallet_authenticity'                 => __('Wallet authenticity and validity verification (5a(5)(a)(viii), 5a(8)(a))', $d),
-            'ms_validation'                       => __('Member-State validation mechanisms (5a(8))', $d),
-            'disclosure_policy'                   => __('Embedded disclosure policy signalling (5a(5)(e))', $d),
-            'qes_qeseal'                          => __('QES and QESeal creation (5a(5)(a)(xi), 5a(4)(e))', $d),
-            'loa_high'                            => __('LoA-high identity proofing, eID means management, authentication (5a(5)(d))', $d),
-            'onboarding_security'                 => __('Onboarding, security-relevant part (5a(5)(a)(v), 5a(24))', $d),
-            'separation_security'                 => __('Logical separation, security boundary (5a(14))', $d),
-            'separation_data_protection'          => __('Logical separation, data-protection residue (5a(14))', $d),
-            'transaction_log'                     => __('Transaction log and dashboard (5a(4)(d)(i))', $d),
-            'erasure_request'                     => __('Erasure request (5a(5)(a)(ix), 5a(4)(d)(ii))', $d),
-            'report_rp_to_dpa'                    => __('Report relying party to DPA (5a(5)(a)(x), 5a(4)(d)(iii))', $d),
-            'trust_mark'                          => __('Trust Mark display (5a(5)(a)(iv))', $d),
-            'pseudonyms'                          => __('Pseudonyms (5a(4)(b))', $d),
-            'wallet_to_wallet'                    => __('Wallet-to-wallet interaction (5a(4)(c), 5a(5)(a)(vi))', $d),
-            'data_portability'                    => __('Data download and portability (5a(4)(f), (g))', $d),
-            'national_functionality'              => __('Additional national functionality (5a(21))', $d),
-            'cybersecurity'                       => __('Cybersecurity (5a(12))', $d),
-            'data_protection'                     => __('Data protection (5a(14), (16), (17))', $d),
+            'issuance'                             => array(__('Issuance of PID, (Q)EAA, certificates to the wallet', $d), array('5a(5)(a)(i)')),
+            'rp_request_validation'                => array(__('Relying-party request and validation', $d), array('5a(5)(a)(ii)')),
+            'presentation_selective_disclosure'    => array(__('Presentation and selective disclosure, online and offline', $d), array('5a(5)(a)(iii)')),
+            'data_model'                           => array(__('PID and EAA data model', $d), array('5a(4)(a)')),
+            'rp_authentication'                    => array(__('Relying-party authentication and identification', $d), array('5a(5)(a)(vii)', '5a(5)(c)')),
+            'wallet_authenticity'                  => array(__('Wallet authenticity and validity verification', $d), array('5a(5)(a)(viii)', '5a(8)(a)')),
+            'ms_validation'                        => array(__('Member-State validation mechanisms', $d), array('5a(8)')),
+            'disclosure_policy'                    => array(__('Embedded disclosure policy signalling', $d), array('5a(5)(e)')),
+            'qes_qeseal'                           => array(__('QES and QESeal creation', $d), array('5a(5)(a)(xi)', '5a(4)(e)')),
+            'loa_high'                             => array(__('LoA-high identity proofing, eID means management, authentication', $d), array('5a(5)(d)')),
+            'onboarding_security'                  => array(__('Onboarding, security-relevant part', $d), array('5a(5)(a)(v)', '5a(24)')),
+            'separation_security'                  => array(__('Logical separation, security boundary', $d), array('5a(14)')),
+            'separation_data_protection'           => array(__('Logical separation, data-protection residue', $d), array('5a(14)')),
+            'transaction_log'                      => array(__('Transaction log and dashboard', $d), array('5a(4)(d)(i)')),
+            'erasure_request'                      => array(__('Erasure request', $d), array('5a(5)(a)(ix)', '5a(4)(d)(ii)')),
+            'report_rp_to_dpa'                     => array(__('Report relying party to DPA', $d), array('5a(5)(a)(x)', '5a(4)(d)(iii)')),
+            'trust_mark'                           => array(__('Trust Mark display', $d), array('5a(5)(a)(iv)')),
+            'pseudonyms'                           => array(__('Pseudonyms', $d), array('5a(4)(b)')),
+            'wallet_to_wallet'                     => array(__('Wallet-to-wallet interaction', $d), array('5a(4)(c)', '5a(5)(a)(vi)')),
+            'data_portability'                     => array(__('Data download and portability', $d), array('5a(4)(f)', '5a(4)(g)')),
+            'national_functionality'               => array(__('Additional national functionality', $d), array('5a(7)')),
+            'cybersecurity'                        => array(__('Cybersecurity', $d), array('5a(12)')),
+            'data_protection'                      => array(__('Data protection', $d), array('5a(14)', '5a(16)', '5a(17)')),
         );
     }
 
@@ -352,7 +361,16 @@ final class Fides_Wallet_EUDI_Registry {
         return 'name:' . strtolower(trim((string) ($provider['name'] ?? '')));
     }
 
-    private static function provider_html(array $provider): string {
+    private static function provider_status(array $provider, string $field, string $label): string {
+        $d = 'fides-wallet-catalog';
+        // Absent means the provider list was never verified: that is unknown, not "not listed".
+        $value = array_key_exists($field, $provider) ? (bool) $provider[ $field ] : null;
+        $text  = $value === null ? __('Not provided', $d) : ($value ? __('Listed', $d) : __('Not listed', $d));
+        $icon  = $value === null ? 'unknown' : ($value ? 'yes' : 'no');
+        return '<div class="fides-cx-eudireg__row"><dt>' . esc_html($label) . '</dt><dd>' . self::mark_icon($icon) . '<span>' . esc_html($text) . '</span></dd></div>';
+    }
+
+    private static function provider_html(array $provider, string $role): string {
         $d    = 'fides-wallet-catalog';
         $name = trim((string) ($provider['name'] ?? ''));
         if ($name === '') {
@@ -360,35 +378,52 @@ final class Fides_Wallet_EUDI_Registry {
         }
         $website = Fides_Wallet_Design::http_url((string) ($provider['websiteUrl'] ?? ''));
         $org     = ! empty($provider['organizationId']) ? Fides_Wallet_Design::organization_url_by_id((string) $provider['organizationId']) : '';
-        if ($website !== '') {
-            $title = '<a href="' . esc_url($website) . '" target="_blank" rel="noopener">' . esc_html($name) . '<span aria-hidden="true"> ↗</span><span class="fides-ds-visually-hidden"> ' . esc_html__('(opens in a new tab)', $d) . '</span></a>';
-        } elseif ($org !== '') {
+        if ($org !== '') {
             $title = '<a href="' . esc_url($org) . '">' . esc_html($name) . '</a>';
+        } elseif ($website !== '') {
+            $title = self::link($website, $name);
         } else {
             $title = esc_html($name);
         }
-        $bits = array();
-        $reg  = trim((string) ($provider['registrationIdentifier'] ?? ''));
+        $html = '<div class="fides-cx-eudireg__providerblock"><p class="fides-cx-eudireg__label">' . esc_html($role) . '</p>'
+            . '<p class="fides-cx-eudireg__provider" data-no-translation>' . $title . '</p>';
+        $reg = trim((string) ($provider['registrationIdentifier'] ?? ''));
         if ($reg !== '') {
-            $bits[] = $reg;
-        }
-        if (array_key_exists('inCandidateProviderList', $provider)) {
-            $bits[] = $provider['inCandidateProviderList']
-                ? __('Candidate provider list — Listed', $d)
-                : __('Candidate provider list — Not listed', $d);
-        }
-        if (array_key_exists('inTrustedProviderList', $provider)) {
-            $bits[] = $provider['inTrustedProviderList']
-                ? __('Trusted provider list — Listed', $d)
-                : __('Trusted provider list — Not listed', $d);
-        }
-        $html = '<p class="fides-cx-eudireg__provider" data-no-translation>' . $title . '</p>';
-        if ($bits) {
-            $html .= '<p class="fides-cx-eudireg__sub">' . esc_html(implode(' · ', $bits)) . '</p>';
+            $html .= '<p class="fides-cx-eudireg__id" data-no-translation>' . esc_html($reg) . '</p>';
         }
         $trade = trim((string) ($provider['tradeName'] ?? ''));
         if (self::meaningful($trade) && strcasecmp($trade, $name) !== 0) {
-            $html .= '<p class="fides-cx-eudireg__sub" data-no-translation>' . esc_html($trade) . '</p>';
+            $html .= '<p class="fides-cx-eudireg__trade">' . esc_html__('Trade name', $d) . ' · <span data-no-translation>' . esc_html($trade) . '</span></p>';
+        }
+        if ($org !== '' && $website !== '') {
+            $html .= '<p class="fides-cx-eudireg__trade">' . self::link($website, __('Official website', $d)) . '</p>';
+        }
+        return $html . '<dl class="fides-cx-eudireg__statuses">'
+            . self::provider_status($provider, 'inCandidateProviderList', __('Candidate provider list', $d))
+            . self::provider_status($provider, 'inTrustedProviderList', __('Trusted provider list', $d))
+            . '</dl></div>';
+    }
+
+    private static function providers_html(array $version): string {
+        $d      = 'fides-wallet-catalog';
+        $wallet = isset($version['walletProvider']) && is_array($version['walletProvider']) ? $version['walletProvider'] : array();
+        $pids   = array_values(array_filter((array) ($version['pidProviders'] ?? array()), 'is_array'));
+        $role   = __('Wallet provider', $d);
+        if ($wallet && self::provider_key($wallet) !== 'name:') {
+            foreach ($pids as $index => $pid) {
+                // One block only when it is the same organisation with the same statuses.
+                if (self::provider_key($pid) === self::provider_key($wallet)
+                    && ($pid['inCandidateProviderList'] ?? null) === ($wallet['inCandidateProviderList'] ?? null)
+                    && ($pid['inTrustedProviderList'] ?? null) === ($wallet['inTrustedProviderList'] ?? null)) {
+                    $role = __('Wallet provider and PID provider', $d);
+                    unset($pids[ $index ]);
+                    break;
+                }
+            }
+        }
+        $html = $wallet ? self::provider_html($wallet, $role) : '';
+        foreach ($pids as $pid) {
+            $html .= self::provider_html($pid, __('PID provider', $d));
         }
         return $html;
     }
@@ -465,26 +500,30 @@ final class Fides_Wallet_EUDI_Registry {
     }
 
     private static function functionalities_html(array $version, string $panel_id): string {
-        $d     = 'fides-wallet-catalog';
-        $short = self::functionality_short_labels();
-        $full  = self::functionality_labels();
-        $rows  = self::functionality_rows($version);
-        $sup   = self::counts($version, 'supported');
-        $cert  = self::counts($version, 'certified');
+        $d       = 'fides-wallet-catalog';
+        $short   = self::functionality_short_labels();
+        $details = self::functionality_details();
+        $rows    = self::functionality_rows($version);
+        $sup     = self::counts($version, 'supported');
+        $cert    = self::counts($version, 'certified');
         /* translators: 1: supported count, 2: functionality count, 3: certified count. */
         $summary = sprintf(__('%1$d of %2$d supported · %3$d certified', $d), $sup['yes'], $sup['total'], $cert['yes']);
 
-        $body = '';
-        $official = '';
+        $body      = '';
+        $templates = '';
         foreach ($rows as $row) {
-            $id    = $row['id'];
-            $label = $short[ $id ] ?? ($full[ $id ] ?? $id);
-            $body .= '<tr><th scope="row">' . esc_html($label) . '</th>'
+            $id     = $row['id'];
+            $label  = $short[ $id ] ?? $id;
+            $button = '';
+            if (isset($details[ $id ])) {
+                $key    = 'eudi-info-' . sanitize_key($id);
+                /* translators: %s: wallet functionality. */
+                $button     = self::info_button($key, sprintf(__('Official description: %s', $d), $label));
+                $templates .= self::functionality_popup($key, $label, $details[ $id ], $id);
+            }
+            $body .= '<tr><th scope="row"><span class="fides-cx-eudireg__fn"><span class="fides-cx-eudireg__fnname">' . esc_html($label) . '</span>' . $button . '</span></th>'
                 . '<td>' . self::mark($row['supported'], __('Supported', $d)) . '</td>'
                 . '<td>' . self::mark($row['certified'], __('Certified', $d)) . '</td></tr>';
-            if (isset($full[ $id ])) {
-                $official .= '<li><strong>' . esc_html($label) . '</strong> ' . esc_html($full[ $id ]) . '</li>';
-            }
         }
 
         return '<details class="fides-cx-eudireg__fold">'
@@ -493,102 +532,153 @@ final class Fides_Wallet_EUDI_Registry {
             . '<div class="fides-cx-eudireg__panel" id="' . esc_attr($panel_id) . '">'
             . '<ul class="fides-cx-eudireg__legend"><li>' . self::mark(true, __('Supported', $d)) . '</li><li>' . self::mark(false, __('Supported', $d)) . '</li><li>' . self::mark(null, __('Supported', $d)) . '</li></ul>'
             . '<table class="fides-cx-eudireg__matrix"><thead><tr><th scope="col">' . esc_html__('Functionality', $d) . '</th><th scope="col">' . esc_html__('Supported', $d) . '</th><th scope="col">' . esc_html__('Certified', $d) . '</th></tr></thead><tbody>'
-            . $body . '</tbody></table>'
-            . '<details class="fides-cx-eudireg__official"><summary>' . esc_html__('Official descriptions and legal references', $d) . '</summary><ul>' . $official . '</ul></details>'
+            . $body . '</tbody></table>' . $templates
             . '</div></details>';
     }
 
-    private static function registration_html(array $data, array $version): string {
+    private static function info_button(string $key, string $label): string {
+        return '<button type="button" class="fides-cx-eudireg__info" data-eudi-info="' . esc_attr($key) . '" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr($label) . '">'
+            . '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.6"/><path d="M8 7.5v4M8 4.7v.25"/></svg></button>';
+    }
+
+    /** Content of one popup. It stays in a template until the button is used. */
+    private static function popup(string $key, string $title, string $body_html): string {
+        return '<template id="' . esc_attr($key) . '" data-eudi-title="' . esc_attr($title) . '">' . $body_html . '</template>';
+    }
+
+    private static function functionality_popup(string $key, string $title, array $detail, string $id): string {
         $d     = 'fides-wallet-catalog';
-        $facts = '';
-        $name  = trim((string) ($data['officialName'] ?? ''));
-        if (self::meaningful($name)) {
-            $facts .= self::fact(__('Official name', $d), '<span data-no-translation>' . esc_html($name) . '</span>');
+        $links = '';
+        foreach ($detail[1] as $reference) {
+            /* translators: %s: article number of the eIDAS Regulation. */
+            $links .= '<li>' . self::link(self::EIDAS_ARTICLE_5A, sprintf(__('eIDAS · Article %s', $d), $reference)) . '</li>';
         }
-        $alts = array_values(array_filter(array_map('strval', (array) ($data['alternativeNames'] ?? array())), static function (string $value): bool {
-            return self::meaningful($value);
-        }));
-        if ($alts) {
-            $facts .= self::fact(__('Alternative names', $d), '<span data-no-translation>' . esc_html(implode(', ', $alts)) . '</span>');
-        }
-        $solution = trim((string) ($data['solutionId'] ?? ''));
-        if ($solution !== '') {
-            $facts .= self::fact(__('Solution identifier', $d), '<span data-no-translation>' . esc_html($solution) . '</span>');
-        }
-        $number = trim((string) ($version['version'] ?? ''));
-        if ($number !== '') {
-            $facts .= self::fact(__('Registered version', $d), '<span data-no-translation>' . esc_html($number) . '</span>');
-        }
-        $version_names = array_values(array_filter(array_map('strval', (array) ($version['alternativeNames'] ?? array())), static function (string $value): bool {
-            return self::meaningful($value);
-        }));
-        if ($version_names) {
-            $facts .= self::fact(__('Version name', $d), '<span data-no-translation>' . esc_html(implode(', ', $version_names)) . '</span>');
-        }
-        if ($number !== '') {
-            $facts .= self::fact(__('Official register status', $d), esc_html(self::register_label((string) ($version['register'] ?? '')) . ': ' . self::status_label($version)));
-        }
+        $note = $id === 'national_functionality'
+            ? '<p class="fides-cx-eudireg__popnote">' . esc_html__('The eIDAS Dashboard cites Article 5a(21) here. Additional national functionalities are provided for in Article 5a(7).', $d) . '</p>'
+            : '';
+        return self::popup(
+            $key,
+            $title,
+            '<div class="fides-cx-eudireg__popblock"><p class="fides-cx-eudireg__poplabel">' . esc_html__('Official description', $d) . '</p><p>' . esc_html($detail[0]) . '</p></div>'
+            . '<div class="fides-cx-eudireg__popblock"><p class="fides-cx-eudireg__poplabel">' . esc_html__('Legal reference', $d) . '</p><ul class="fides-cx-eudireg__refs">' . $links . '</ul>' . $note . '</div>'
+        );
+    }
 
-        $wallet_provider = isset($version['walletProvider']) && is_array($version['walletProvider']) ? $version['walletProvider'] : array();
-        $pid_providers   = array_values(array_filter((array) ($version['pidProviders'] ?? array()), 'is_array'));
-        $providers       = '';
-        if ($wallet_provider && count($pid_providers) === 1 && self::provider_key($wallet_provider) === self::provider_key($pid_providers[0]) && self::provider_key($wallet_provider) !== 'name:') {
-            $providers .= '<div class="fides-cx-eudireg__providerblock"><p class="fides-cx-eudireg__label">' . esc_html__('Wallet provider and PID provider', $d) . '</p>' . self::provider_html($wallet_provider) . '</div>';
-        } else {
-            if ($wallet_provider && self::provider_html($wallet_provider) !== '') {
-                $providers .= '<div class="fides-cx-eudireg__providerblock"><p class="fides-cx-eudireg__label">' . esc_html__('Wallet provider', $d) . '</p>' . self::provider_html($wallet_provider) . '</div>';
-            }
-            foreach ($pid_providers as $pid) {
-                $block = self::provider_html($pid);
-                if ($block !== '') {
-                    $providers .= '<div class="fides-cx-eudireg__providerblock"><p class="fides-cx-eudireg__label">' . esc_html__('PID provider', $d) . '</p>' . $block . '</div>';
-                }
-            }
+    /** One value per line, for names and versions that come in more than one. */
+    private static function value_list(array $values): string {
+        $values = array_values(array_unique(array_filter(array_map('strval', $values), array(__CLASS__, 'meaningful_value'))));
+        return implode('', array_map(static function (string $value): string {
+            return '<span class="fides-cx-eudireg__value" data-no-translation>' . esc_html($value) . '</span>';
+        }, $values));
+    }
+
+    public static function meaningful_value(string $value): bool {
+        return self::meaningful($value);
+    }
+
+    /** Verification state of one source list, so a delayed or failed check never shows as verified. */
+    private static function source_state(array $source): string {
+        if (empty($source['signatureVerified']) || (isset($source['chainVerified']) && ! $source['chainVerified'])
+            || (isset($source['revocation']) && $source['revocation'] !== 'good')) {
+            return 'unverified';
         }
+        $check = array('freshness' => $source['freshness'] ?? 'current', 'lastVerifiedAt' => $source['lastVerifiedAt'] ?? '', 'sources' => array($source));
+        return self::freshness($check) === 'current' ? 'verified' : 'delayed';
+    }
 
-        $note = self::note_html((string) ($version['notes'] ?? ''));
-        $note_html = $note === '' ? '' : '<div class="fides-cx-eudireg__note"><p class="fides-cx-eudireg__label">' . esc_html__('Register note', $d) . '</p><p>' . $note . '</p></div>';
-
-        $sources = '';
+    private static function sources_html(array $data): string {
+        $d         = 'fides-wallet-catalog';
+        $rows      = '';
+        $templates = '';
         foreach ((array) ($data['sources'] ?? array()) as $source) {
             if (! is_array($source)) {
                 continue;
             }
             $register = (string) ($source['register'] ?? '');
-            $label    = $register === 'certified' ? __('Certified wallets · JSON', $d) : __('Candidate wallets · JSON', $d);
-            $meta     = array();
-            if (isset($source['sequenceNumber']) && (string) $source['sequenceNumber'] !== '') {
-                /* translators: %s: list sequence number. */
-                $meta[] = sprintf(__('List %s', $d), (string) $source['sequenceNumber']);
-            }
-            $issued = self::date_label((string) ($source['issuedAt'] ?? ''));
-            if ($issued !== '') {
-                /* translators: %s: publication date. */
-                $meta[] = sprintf(__('Issued %s', $d), $issued);
-            }
-            $checked = self::date_label((string) ($source['lastVerifiedAt'] ?? ''));
-            if ($checked !== '') {
-                /* translators: %s: verification date. */
-                $meta[] = sprintf(__('Checked %s', $d), $checked);
-            }
-            if (array_key_exists('signatureVerified', $source)) {
-                $meta[] = ! empty($source['signatureVerified']) ? __('Signature verified', $d) : __('Signature not verified', $d);
-            }
-            if (($source['anchoring'] ?? '') === 'awl') {
-                $meta[] = __('Anchored in the EU Anchor Wallet List', $d);
-            } elseif (($source['anchoring'] ?? '') !== '') {
-                $meta[] = __('Signed with a pinned European Commission certificate', $d);
-            }
-            $sources .= '<li>' . self::link((string) ($source['url'] ?? ''), $label)
-                . ($meta ? '<span class="fides-cx-eudireg__sub">' . esc_html(implode(' · ', $meta)) . '</span>' : '') . '</li>';
-        }
-        $source_html = $sources === '' ? '' : '<div class="fides-cx-eudireg__sources"><h3>' . esc_html__('European Commission source files', $d) . '</h3><ul>' . $sources . '</ul></div>';
+            $label    = $register === 'certified' ? __('Certified wallets', $d) : __('Candidate wallets', $d);
+            $url      = Fides_Wallet_Design::http_url((string) ($source['url'] ?? ''));
+            $state    = self::source_state($source);
+            $status   = array(
+                'verified'   => array('yes', __('Verified', $d), __('Signature verified', $d)),
+                'delayed'    => array('unknown', __('Update delayed', $d), __('Signature verified at the last successful check', $d)),
+                'unverified' => array('unknown', __('Not verified', $d), __('Signature not verified', $d)),
+            )[ $state ];
+            $key = 'eudi-source-' . sanitize_key($register);
 
-        $inner = '';
-        if ($facts !== '') {
-            $inner .= '<dl class="fides-cx-eudireg__facts">' . $facts . '</dl>';
+            $meta = '';
+            foreach (array(
+                __('List number', $d)  => (string) ($source['sequenceNumber'] ?? ''),
+                __('Issued', $d)       => self::date_label((string) ($source['issuedAt'] ?? '')),
+                __('Last checked', $d) => self::date_label((string) ($source['lastVerifiedAt'] ?? '')),
+                __('Next update', $d)  => self::date_label((string) ($source['nextUpdate'] ?? '')),
+                __('Certificate chain', $d) => ! empty($source['chainVerified']) ? __('Verified', $d) : '',
+                __('Revocation check', $d)  => ($source['revocation'] ?? '') === 'good' ? __('Good (OCSP)', $d) : '',
+            ) as $term => $value) {
+                if ($value !== '') {
+                    $meta .= '<div><dt>' . esc_html($term) . '</dt><dd>' . esc_html($value) . '</dd></div>';
+                }
+            }
+            $anchor = ($source['anchoring'] ?? '') === 'awl' ? __('EU Anchor Wallet List', $d)
+                : (($source['anchoring'] ?? '') !== '' ? __('Pinned European Commission certificate', $d) : '');
+            $popup  = '<p class="fides-cx-eudireg__popstate fides-cx-eudireg__popstate--' . esc_attr($state) . '">' . self::mark_icon($status[0]) . '<span>' . esc_html($status[2]) . '</span></p>'
+                . ($meta !== '' ? '<dl class="fides-cx-eudireg__popmeta">' . $meta . '</dl>' : '')
+                . ($anchor !== '' ? '<div class="fides-cx-eudireg__popblock"><p class="fides-cx-eudireg__poplabel">' . esc_html__('Trust anchor', $d) . '</p><p>' . esc_html($anchor) . '</p></div>' : '')
+                . ($url !== '' ? '<p class="fides-cx-eudireg__popfile">' . self::link($url, __('Open source file (JSON)', $d)) . '</p>' : '');
+            $templates .= self::popup($key, $label, $popup);
+
+            /* translators: %s: source list name. */
+            $json = $url === '' ? '' : '<a class="fides-cx-eudireg__json" href="' . esc_url($url) . '" target="_blank" rel="noopener" aria-label="' . esc_attr(sprintf(__('%s source file, JSON (opens in a new tab)', $d), $label)) . '">JSON<span aria-hidden="true"> ↗</span></a>';
+            $rows .= '<li><span class="fides-cx-eudireg__sourcename">' . esc_html($label) . '</span>'
+                . '<span class="fides-cx-eudireg__sourcestate">' . self::mark_icon($status[0]) . '<span>' . esc_html($status[1]) . '</span>'
+                /* translators: %s: source list name. */
+                . self::info_button($key, sprintf(__('Verification details: %s', $d), $label)) . '</span>' . $json . '</li>';
         }
-        $inner .= $providers . $note_html . $source_html;
+        return $rows === '' ? '' : '<div class="fides-cx-eudireg__sources"><h3>' . esc_html__('Sources & verification', $d) . '</h3><ul>' . $rows . '</ul>' . $templates . '</div>';
+    }
+
+    private static function registration_html(array $data, array $version): string {
+        $d      = 'fides-wallet-catalog';
+        $facts  = '';
+        $text   = static function (string $value): string {
+            return '<span data-no-translation>' . esc_html($value) . '</span>';
+        };
+        $name = trim((string) ($data['officialName'] ?? ''));
+        if (self::meaningful($name)) {
+            $facts .= self::fact(__('Official name', $d), $text($name));
+        }
+        $alts = (array) ($data['alternativeNames'] ?? array());
+        $list = self::value_list($alts);
+        if ($list !== '') {
+            $facts .= self::fact(_n('Alternative name', 'Alternative names', substr_count($list, '__value'), $d), $list);
+        }
+        $solution = trim((string) ($data['solutionId'] ?? ''));
+        if ($solution !== '') {
+            $facts .= self::fact(__('Solution identifier', $d), '<span class="fides-cx-eudireg__id" data-no-translation>' . esc_html($solution) . '</span>');
+        }
+        $number = trim((string) ($version['version'] ?? ''));
+        if ($number !== '') {
+            $facts .= self::fact(__('Registered version', $d), $text($number));
+        }
+        $list = self::value_list((array) ($version['alternativeNames'] ?? array()));
+        if ($list !== '') {
+            $facts .= self::fact(_n('Version name', 'Version names', substr_count($list, '__value'), $d), $list);
+        }
+        if ($number !== '') {
+            $register = ($version['register'] ?? '') === 'certified' ? __('Certified', $d) : __('Candidate', $d);
+            $facts   .= self::fact(__('Register status', $d), esc_html($register . ' · ' . self::status_label($version)));
+        }
+
+        $note      = self::note_html((string) ($version['notes'] ?? ''));
+        $note_html = $note === '' ? '' : '<div class="fides-cx-eudireg__note"><p class="fides-cx-eudireg__label">' . esc_html__('Register note', $d) . '</p><p>' . $note . '</p></div>';
+
+        $registration = $facts === '' && $note_html === '' ? '' : '<div class="fides-cx-eudireg__registration"><h3>' . esc_html__('Wallet registration', $d) . '</h3>'
+            . ($facts !== '' ? '<dl class="fides-cx-eudireg__facts">' . $facts . '</dl>' : '') . $note_html . '</div>';
+        $providers = self::providers_html($version);
+        if ($providers !== '') {
+            $providers = '<div class="fides-cx-eudireg__providers"><h3>' . esc_html__('Providers', $d) . '</h3>' . $providers . '</div>';
+        }
+        $columns = $registration . $providers;
+        $inner   = ($columns !== '' ? '<div class="fides-cx-eudireg__columns">' . $columns . '</div>' : '') . self::sources_html($data);
         if ($inner === '') {
             return '';
         }
@@ -676,6 +766,6 @@ final class Fides_Wallet_EUDI_Registry {
         $html .= self::functionalities_html($version, 'eudi-wallet-functionalities');
         $html .= self::registration_html($data, $version);
         $html .= self::other_versions_html($data, $version);
-        return $html . '</div></section>';
+        return $html . '<noscript><style>.fides-cx-eudireg__info{display:none !important}</style></noscript></div></section>';
     }
 }
