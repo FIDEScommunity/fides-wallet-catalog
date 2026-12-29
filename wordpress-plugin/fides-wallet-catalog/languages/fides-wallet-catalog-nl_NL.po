@@ -1,0 +1,499 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d"
+msgstr "%1$d van %2$d"
+
+msgid "(opens in a new tab)"
+msgstr "(opent in een nieuw tabblad)"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Additional national functionality (5a(21))"
+msgstr "Aanvullende nationale functionaliteit (5a(21))"
+
+msgid "Candidate wallet list"
+msgstr "Lijst van kandidaatwallets"
+
+msgid "Candidate wallets are registered with the European Commission. This registration does not demonstrate eIDAS certification. On the candidate list, \"Active\" covers versions that hold a valid certification or are still undergoing certification."
+msgstr "Kandidaatwallets zijn geregistreerd bij de Europese Commissie. Deze registratie toont geen eIDAS-certificering aan. Op de kandidatenlijst omvat \"Actief\" zowel versies met een geldige certificering als versies die nog in certificering zijn."
+
+msgid "Certification"
+msgstr "Certificering"
+
+msgid "Certification details"
+msgstr "Certificeringsgegevens"
+
+msgid "Certified"
+msgstr "Gecertificeerd"
+
+msgid "Certified functionalities"
+msgstr "Gecertificeerde functionaliteiten"
+
+msgid "Certified wallet list"
+msgstr "Lijst van gecertificeerde wallets"
+
+msgid "Cybersecurity (5a(12))"
+msgstr "Cyberbeveiliging (5a(12))"
+
+msgid "Data download and portability (5a(4)(f), (g))"
+msgstr "Gegevens downloaden en overdragen (5a(4)(f), (g))"
+
+msgid "Data protection (5a(14), (16), (17))"
+msgstr "Gegevensbescherming (5a(14), (16), (17))"
+
+msgid "EUDI Candidate"
+msgstr "EUDI-kandidaat"
+
+msgid "EUDI Certified"
+msgstr "EUDI-gecertificeerd"
+
+msgid "Embedded disclosure policy signalling (5a(5)(e))"
+msgstr "Signaleren van ingebed verstrekkingsbeleid (5a(5)(e))"
+
+msgid "Erasure request (5a(5)(a)(ix), 5a(4)(d)(ii))"
+msgstr "Verzoek tot wissen (5a(5)(a)(ix), 5a(4)(d)(ii))"
+
+msgid "European Digital Identity Wallet"
+msgstr "Europese portemonnee voor digitale identiteit"
+
+msgid "Functionality"
+msgstr "Functionaliteit"
+
+msgid "Issuance of PID, (Q)EAA, certificates to the wallet (5a(5)(a)(i))"
+msgstr "Uitgifte van PID, (Q)EAA en certificaten aan de wallet (5a(5)(a)(i))"
+
+msgid "Last checked %s"
+msgstr "Laatst gecontroleerd op %s"
+
+msgid "LoA-high identity proofing, eID means management, authentication (5a(5)(d))"
+msgstr "Identiteitsvaststelling, beheer van eID-middelen en authenticatie op niveau hoog (5a(5)(d))"
+
+msgid "Logical separation, data-protection residue (5a(14))"
+msgstr "Logische scheiding, resterende gegevensbescherming (5a(14))"
+
+msgid "Logical separation, security boundary (5a(14))"
+msgstr "Logische scheiding, beveiligingsgrens (5a(14))"
+
+msgid "Member-State validation mechanisms (5a(8))"
+msgstr "Validatiemechanismen van lidstaten (5a(8))"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "No longer on the official lists"
+msgstr "Niet meer op de officiële lijsten"
+
+msgid "None published"
+msgstr "Niet gepubliceerd"
+
+msgid "Not on the candidate provider list"
+msgstr "Niet op de lijst van kandidaat-aanbieders"
+
+msgid "Not on the certified wallet list"
+msgstr "Niet op de lijst van gecertificeerde wallets"
+
+msgid "Not on the trusted provider list"
+msgstr "Niet op de vertrouwenslijst van aanbieders"
+
+msgid "Not reported"
+msgstr "Niet opgegeven"
+
+msgid "Not verified"
+msgstr "Niet gecontroleerd"
+
+msgid "Official solution name"
+msgstr "Officiële naam van de oplossing"
+
+msgid "Official status"
+msgstr "Officiële status"
+
+msgid "On the candidate provider list"
+msgstr "Op de lijst van kandidaat-aanbieders"
+
+msgid "On the certified wallet list"
+msgstr "Op de lijst van gecertificeerde wallets"
+
+msgid "On the trusted provider list"
+msgstr "Op de vertrouwenslijst van aanbieders"
+
+msgid "Onboarding, security-relevant part (5a(5)(a)(v), 5a(24))"
+msgstr "Onboarding, beveiligingsrelevant deel (5a(5)(a)(v), 5a(24))"
+
+msgid "PID and EAA data model (5a(4)(a))"
+msgstr "Datamodel voor PID en EAA (5a(4)(a))"
+
+msgid "PID provider"
+msgstr "PID-aanbieder"
+
+msgid "Presentation and selective disclosure, online and offline (5a(5)(a)(iii))"
+msgstr "Presenteren en selectief delen, online en offline (5a(5)(a)(iii))"
+
+msgid "Pseudonyms (5a(4)(b))"
+msgstr "Pseudoniemen (5a(4)(b))"
+
+msgid "Published in the official register; see the source below."
+msgstr "Gepubliceerd in het officiële register; zie de bron hieronder."
+
+msgid "QES and QESeal creation (5a(5)(a)(xi), 5a(4)(e))"
+msgstr "Gekwalificeerde handtekeningen en zegels (QES en QESeal) (5a(5)(a)(xi), 5a(4)(e))"
+
+msgid "Register note"
+msgstr "Toelichting in het register"
+
+msgid "Registered version"
+msgstr "Geregistreerde versie"
+
+msgid "Relying-party authentication and identification (5a(5)(a)(vii), (c))"
+msgstr "Authenticatie en identificatie van vertrouwende partijen (5a(5)(a)(vii), (c))"
+
+msgid "Relying-party request and validation (5a(5)(a)(ii))"
+msgstr "Verzoeken van vertrouwende partijen en validatie (5a(5)(a)(ii))"
+
+msgid "Report relying party to DPA (5a(5)(a)(x), 5a(4)(d)(iii))"
+msgstr "Vertrouwende partij melden bij de toezichthouder (5a(5)(a)(x), 5a(4)(d)(iii))"
+
+msgid "Show all %d functionalities"
+msgstr "Toon alle %d functionaliteiten"
+
+msgid "Signature not verified."
+msgstr "Handtekening niet gecontroleerd."
+
+msgid "Signature verified against a pinned European Commission certificate. The list is not anchored in the EU Anchor Wallet List."
+msgstr "Handtekening gecontroleerd met een vastgelegd certificaat van de Europese Commissie. De lijst is niet verankerd in de EU Anchor Wallet List."
+
+msgid "Signature verified. The list is anchored in the EU Anchor Wallet List."
+msgstr "Handtekening gecontroleerd. De lijst is verankerd in de EU Anchor Wallet List."
+
+msgid "Source: European Commission"
+msgstr "Bron: Europese Commissie"
+
+msgid "Supported"
+msgstr "Ondersteund"
+
+msgid "Supported functionalities"
+msgstr "Ondersteunde functionaliteiten"
+
+msgid "Suspended"
+msgstr "Geschorst"
+
+msgid "The certification of this wallet solution is suspended on the certified wallet list, so no EUDI badge is shown."
+msgstr "De certificering van deze walletoplossing is geschorst op de lijst van gecertificeerde wallets; daarom wordt geen EUDI-badge getoond."
+
+msgid "The certification of this wallet solution is withdrawn on the certified wallet list, so no EUDI badge is shown."
+msgstr "De certificering van deze walletoplossing is ingetrokken op de lijst van gecertificeerde wallets; daarom wordt geen EUDI-badge getoond."
+
+msgid "The official register could not be refreshed. Showing the data checked on %s."
+msgstr "Het officiële register kon niet worden vernieuwd. Getoond worden de gegevens die op %s zijn gecontroleerd."
+
+msgid "This registration is suspended on the candidate wallet list, so no EUDI badge is shown."
+msgstr "Deze registratie is geschorst op de lijst van kandidaatwallets; daarom wordt geen EUDI-badge getoond."
+
+msgid "This registration is withdrawn on the candidate wallet list, so no EUDI badge is shown."
+msgstr "Deze registratie is ingetrokken op de lijst van kandidaatwallets; daarom wordt geen EUDI-badge getoond."
+
+msgid "This solution was registered before and is no longer on the candidate or certified wallet list. The details below are the last published ones."
+msgstr "Deze oplossing stond eerder geregistreerd en staat niet meer op de lijst van kandidaatwallets of gecertificeerde wallets. Hieronder staan de laatst gepubliceerde gegevens."
+
+msgid "This wallet solution is on the European Commission list of certified wallets. The certification applies to the registered versions marked \"Certified wallet list: Active\" below."
+msgstr "Deze walletoplossing staat op de lijst van gecertificeerde wallets van de Europese Commissie. De certificering geldt voor de geregistreerde versies die hieronder zijn gemarkeerd als \"Lijst van gecertificeerde wallets: Actief\"."
+
+msgid "This wallet solution is on the certified wallet list with a status this catalog does not recognise, so no EUDI badge is shown."
+msgstr "Deze walletoplossing staat op de lijst van gecertificeerde wallets met een status die deze catalogus niet herkent; daarom wordt geen EUDI-badge getoond."
+
+msgid "Transaction log and dashboard (5a(4)(d)(i))"
+msgstr "Transactielogboek en dashboard (5a(4)(d)(i))"
+
+msgid "Trust Mark display (5a(5)(a)(iv))"
+msgstr "Tonen van de Trust Mark (5a(5)(a)(iv))"
+
+msgid "Version"
+msgstr "Versie"
+
+msgid "Version name"
+msgstr "Versienaam"
+
+msgid "View on the eIDAS Dashboard"
+msgstr "Bekijk op het eIDAS Dashboard"
+
+msgid "Wallet authenticity and validity verification (5a(5)(a)(viii), 5a(8)(a))"
+msgstr "Controle van echtheid en geldigheid van de wallet (5a(5)(a)(viii), 5a(8)(a))"
+
+msgid "Wallet provider"
+msgstr "Walletaanbieder"
+
+msgid "Wallet solution identifier"
+msgstr "Identificatie van de walletoplossing"
+
+msgid "Wallet-to-wallet interaction (5a(4)(c), 5a(5)(a)(vi))"
+msgstr "Interactie tussen wallets (5a(4)(c), 5a(5)(a)(vi))"
+
+msgid "Withdrawn"
+msgstr "Ingetrokken"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "EUDI Registry"
+msgstr "EUDI-register"
+
+msgid "EUDI landscape"
+msgstr "EUDI-landschap"
+
+msgid "What does candidate status mean?"
+msgstr "Wat betekent de kandidaatstatus?"
+
+msgid "The European Commission lists this version as a candidate. An active listing does not confirm eIDAS certification."
+msgstr "De Europese Commissie vermeldt deze versie als kandidaat. Een actieve vermelding bevestigt geen eIDAS-certificering."
+
+msgid "European Commission"
+msgstr "Europese Commissie"
+
+msgid "Checked %s"
+msgstr "Gecontroleerd op %s"
+
+msgid "Wallet functionalities"
+msgstr "Walletfunctionaliteiten"
+
+msgid "%1$d of %2$d supported · %3$d certified"
+msgstr "%1$d van %2$d ondersteund · %3$d gecertificeerd"
+
+msgid "Official descriptions and legal references"
+msgstr "Officiële omschrijvingen en juridische verwijzingen"
+
+msgid "Not provided"
+msgstr "Niet opgegeven"
+
+msgid "Not listed"
+msgstr "Niet vermeld"
+
+msgid "Version %s"
+msgstr "Versie %s"
+
+msgid "Candidate list"
+msgstr "Kandidatenlijst"
+
+msgid "Registration details"
+msgstr "Registratiegegevens"
+
+msgid "Official name"
+msgstr "Officiële naam"
+
+msgid "Alternative names"
+msgstr "Alternatieve namen"
+
+msgid "Solution identifier"
+msgstr "Identificatie van de oplossing"
+
+msgid "Official register status"
+msgstr "Officiële registerstatus"
+
+msgid "Wallet provider and PID provider"
+msgstr "Walletaanbieder en PID-aanbieder"
+
+msgid "Candidate provider list — Listed"
+msgstr "Lijst van kandidaat-aanbieders — Vermeld"
+
+msgid "Candidate provider list — Not listed"
+msgstr "Lijst van kandidaat-aanbieders — Niet vermeld"
+
+msgid "Trusted provider list — Listed"
+msgstr "Vertrouwenslijst van aanbieders — Vermeld"
+
+msgid "Trusted provider list — Not listed"
+msgstr "Vertrouwenslijst van aanbieders — Niet vermeld"
+
+msgid "European Commission source files"
+msgstr "Bronbestanden van de Europese Commissie"
+
+msgid "Candidate wallets · JSON"
+msgstr "Kandidaatwallets · JSON"
+
+msgid "Certified wallets · JSON"
+msgstr "Gecertificeerde wallets · JSON"
+
+msgid "List %s"
+msgstr "Lijst %s"
+
+msgid "Issued %s"
+msgstr "Uitgegeven op %s"
+
+msgid "Signature verified"
+msgstr "Handtekening gecontroleerd"
+
+msgid "Signature not verified"
+msgstr "Handtekening niet gecontroleerd"
+
+msgid "Anchored in the EU Anchor Wallet List"
+msgstr "Verankerd in de EU Anchor Wallet List"
+
+msgid "Signed with a pinned European Commission certificate"
+msgstr "Ondertekend met een vastgelegd certificaat van de Europese Commissie"
+
+msgid "Certification confirmed"
+msgstr "Certificering bevestigd"
+
+msgid "This version appears on the certified wallet list with an active certification."
+msgstr "Deze versie staat op de lijst van gecertificeerde wallets met een actieve certificering."
+
+msgid "Certification applies to version %1$s. %2$d of %3$d functionalities are marked certified for this version."
+msgstr "De certificering geldt voor versie %1$s. %2$d van %3$d functionaliteiten zijn voor deze versie als gecertificeerd gemarkeerd."
+
+msgid "Certification suspended"
+msgstr "Certificering geschorst"
+
+msgid "Certification for this version is suspended. Check the register before relying on it."
+msgstr "De certificering van deze versie is geschorst. Controleer het register voordat u erop vertrouwt."
+
+msgid "Certification withdrawn"
+msgstr "Certificering ingetrokken"
+
+msgid "Certification for this version has been withdrawn."
+msgstr "De certificering van deze versie is ingetrokken."
+
+msgid "Registry data may be out of date"
+msgstr "Registergegevens zijn mogelijk verouderd"
+
+msgid "The latest check failed. The information below reflects the last successful check."
+msgstr "De laatste controle is mislukt. De informatie hieronder is die van de laatst geslaagde controle."
+
+msgid "Registry data may be out of date. The latest check failed. The information below reflects the last successful check on %s."
+msgstr "Registergegevens zijn mogelijk verouderd. De laatste controle is mislukt. De informatie hieronder is die van de laatst geslaagde controle op %s."
+
+msgid "Registry data may be out of date. The latest check failed. The information below reflects the last successful check."
+msgstr "Registergegevens zijn mogelijk verouderd. De laatste controle is mislukt. De informatie hieronder is die van de laatst geslaagde controle."
+
+msgid "This solution was registered before and is no longer on the candidate or certified wallet list."
+msgstr "Deze oplossing stond eerder geregistreerd en staat niet meer op de lijst van kandidaatwallets of gecertificeerde wallets."
+
+msgid "Update delayed"
+msgstr "Actualisering vertraagd"
+
+msgid "Listed"
+msgstr "Vermeld"
+
+msgid "Information for version %s."
+msgstr "Informatie voor versie %s."
+
+msgid "Other registered versions"
+msgstr "Andere geregistreerde versies"
+
+msgid "Version %1$s (%2$s: %3$s)"
+msgstr "Versie %1$s (%2$s: %3$s)"
+
+msgid "The summary, functionalities and registration details above apply only to the version named there."
+msgstr "De samenvatting, functionaliteiten en registratiegegevens hierboven gelden alleen voor de daar genoemde versie."
+
+msgid "Issue PID, attestations and certificates"
+msgstr "PID, attesteringen en certificaten uitgeven"
+
+msgid "Check relying party requests"
+msgstr "Verzoeken van vertrouwende partijen controleren"
+
+msgid "Share selected data online and offline"
+msgstr "Geselecteerde gegevens online en offline delen"
+
+msgid "PID and EAA data model"
+msgstr "Datamodel voor PID en EAA"
+
+msgid "Identify and authenticate relying parties"
+msgstr "Vertrouwende partijen identificeren en authenticeren"
+
+msgid "Verify wallet authenticity and validity"
+msgstr "Echtheid en geldigheid van de wallet controleren"
+
+msgid "Member State validation"
+msgstr "Validatie door de lidstaat"
+
+msgid "Signal disclosure policies"
+msgstr "Verstrekkingsbeleid signaleren"
+
+msgid "Qualified signatures and seals"
+msgstr "Gekwalificeerde handtekeningen en zegels"
+
+msgid "High-assurance identity checks and authentication"
+msgstr "Identiteitscontrole en authenticatie op hoog niveau"
+
+msgid "Secure onboarding"
+msgstr "Veilige onboarding"
+
+msgid "Separate security functions"
+msgstr "Beveiligingsfuncties scheiden"
+
+msgid "Separate personal data"
+msgstr "Persoonsgegevens scheiden"
+
+msgid "Transaction log and dashboard"
+msgstr "Transactielogboek en dashboard"
+
+msgid "Request data erasure"
+msgstr "Wissen van gegevens vragen"
+
+msgid "Report a relying party to the DPA"
+msgstr "Een vertrouwende partij melden bij de toezichthouder"
+
+msgid "Display the trust mark"
+msgstr "Het vertrouwensmerk tonen"
+
+msgid "Use pseudonyms"
+msgstr "Pseudoniemen gebruiken"
+
+msgid "Wallet-to-wallet exchange"
+msgstr "Uitwisseling tussen wallets"
+
+msgid "Download and transfer data"
+msgstr "Gegevens downloaden en overdragen"
+
+msgid "National functionality"
+msgstr "Nationale functionaliteit"
+
+msgid "Cybersecurity"
+msgstr "Cyberbeveiliging"
+
+msgid "Data protection"
+msgstr "Gegevensbescherming"
+
+msgid "Personal Wallet"
+msgstr "Persoonlijke wallet"
+
+msgid "Personal Wallets"
+msgstr "Persoonlijke wallets"
+
+msgid "Business Wallet"
+msgstr "Zakelijke wallet"
+
+msgid "Business Wallets"
+msgstr "Zakelijke wallets"
+
+msgid "National EUDI Wallet"
+msgstr "Nationale EUDI-wallet"
+
+msgid "National EUDI Wallets"
+msgstr "Nationale EUDI-wallets"
+
+msgid "Country"
+msgstr "Land"
+
+msgid "Countries"
+msgstr "Landen"
+
+msgid "Personal Wallet"
+msgid_plural "Personal Wallets"
+msgstr[0] "Persoonlijke wallet"
+msgstr[1] "Persoonlijke wallets"
+
+msgid "Business Wallet"
+msgid_plural "Business Wallets"
+msgstr[0] "Zakelijke wallet"
+msgstr[1] "Zakelijke wallets"
+
+msgid "National EUDI Wallet"
+msgid_plural "National EUDI Wallets"
+msgstr[0] "Nationale EUDI-wallet"
+msgstr[1] "Nationale EUDI-wallets"
+
+msgid "Country"
+msgid_plural "Countries"
+msgstr[0] "Land"
+msgstr[1] "Landen"

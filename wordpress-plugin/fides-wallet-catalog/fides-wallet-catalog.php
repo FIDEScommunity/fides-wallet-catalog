@@ -3,7 +3,7 @@
  * Plugin Name: FIDES Wallet Catalog
  * Plugin URI: https://fides.community
  * Description: Displays the FIDES Wallet Catalog with search and filter functionality. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.0) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and a SoftwareApplication JSON-LD payload so wallet detail URLs become indexable by search engines.
- * Version: 2.16.8
+ * Version: 2.17.4
  * Author: FIDES Labs BV
  * Author URI: https://fides.community
  * License: Apache-2.0
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FIDES_WALLET_CATALOG_VERSION', '2.16.8');
+define('FIDES_WALLET_CATALOG_VERSION', '2.17.4');
 define('FIDES_WALLET_CATALOG_PATH', plugin_dir_path(__FILE__));
 define('FIDES_WALLET_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Bump this when share rewrite rules change so existing sites flush once. */
@@ -28,16 +28,26 @@ require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-catalog-ss
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-catalog-v2-normalizer.php';
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-catalog-submission-adapter.php';
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-catalog-submission-forms.php';
+// Design pilot ("cx" shell): data/rules, the server-rendered overview and the [fides_wallet_detail] record page.
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-eudi-registry.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-design.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-overview.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-wallet-detail-page.php';
 Fides_Wallet_Catalog_SSR::bootstrap();
 Fides_Wallet_Catalog_Submission_Adapter::bootstrap();
 Fides_Wallet_Catalog_Submission_Forms::bootstrap();
+Fides_Wallet_Design::bootstrap();
+Fides_Wallet_Detail_Page::bootstrap();
+add_action('init', static function (): void {
+    load_plugin_textdomain('fides-wallet-catalog', false, dirname(plugin_basename(__FILE__)) . '/languages');
+});
 
 class FIDES_Wallet_Catalog {
     
     private static $instance = null;
     private const VERSION = FIDES_WALLET_CATALOG_VERSION;
     /** @var string Site path for the wallet update submission form page. */
-    const DEFAULT_UPDATE_FORM_PATH = '/wallets-update/';
+    const DEFAULT_UPDATE_FORM_PATH = '/wallet-update/';
     private $plugin_url;
     private $plugin_path;
     
@@ -187,6 +197,11 @@ class FIDES_Wallet_Catalog {
         if ($override !== '') {
             return esc_url_raw($override);
         }
+        return self::update_form_url();
+    }
+
+    /** Public wallet update form URL (option, else the default path). */
+    public static function update_form_url(): string {
         $option = trim((string) get_option('fides_wallet_catalog_update_form_url', ''));
         if ($option !== '') {
             return esc_url_raw($option);
@@ -197,7 +212,7 @@ class FIDES_Wallet_Catalog {
     /**
      * Render the shortcode
      */
-    public function render_shortcode($atts) {
+    public function render_shortcode($atts, $content = '') {
         $atts = shortcode_atts(array(
             'type' => '', // Filter by type: personal, organizational, both
             'show_filters' => 'true',
@@ -205,7 +220,35 @@ class FIDES_Wallet_Catalog {
             'columns' => '3',
             'theme' => 'fides', // fides, light, or dark
             'update_form_url' => '',
-        ), $atts);
+            // "pilot" renders the server-rendered design overview (cards linking to /wallet/{id}/).
+            'design' => '',
+            'title' => '',
+            'intro' => '',
+            'learn' => '',
+            'add_url' => '',
+            'update_url' => '',
+            'cross_url' => '',
+        ), $atts, 'fides_wallet_catalog');
+
+        if ($atts['design'] === 'pilot'
+            && in_array($atts['type'], array('personal', 'organizational'), true)
+            && class_exists('Fides_Wallet_Design')
+            && Fides_Wallet_Design::available()) {
+            Fides_Wallet_Design::enqueue();
+            if (has_action('fides_assistant_enqueue_headless') !== false) {
+                do_action('fides_assistant_enqueue_headless');
+            }
+            return Fides_Wallet_Overview::render(array(
+                'type' => (string) $atts['type'],
+                'title' => (string) $atts['title'],
+                'intro' => (string) $atts['intro'],
+                'learn' => (string) $atts['learn'],
+                'add_url' => (string) $atts['add_url'],
+                'update_url' => (string) ($atts['update_url'] !== '' ? $atts['update_url'] : $atts['update_form_url']),
+                'cross_url' => (string) $atts['cross_url'],
+                'content' => (string) $content,
+            ));
+        }
         
         // Enqueue assets
         wp_enqueue_style('fides-wallet-catalog');
@@ -471,6 +514,10 @@ function fides_wallet_catalog_page_id_from_path(string $path): int {
 }
 
 function fides_wallet_catalog_share_page_id_for_item($item): int {
+    // Design pilot: one record page serves /wallet/{id}/ for personal and business wallets.
+    if (class_exists('Fides_Wallet_Design') && Fides_Wallet_Design::pilot_detail_page_id() > 0) {
+        return Fides_Wallet_Design::pilot_detail_page_id();
+    }
     $wallet_type = (is_array($item) && isset($item['type'])) ? (string) $item['type'] : '';
     $candidates = $wallet_type === 'organizational'
         ? array(
@@ -501,7 +548,8 @@ function fides_wallet_catalog_any_listing_page_id(): int {
 }
 
 function fides_wallet_catalog_register_share_rewrites(): void {
-    if (fides_wallet_catalog_any_listing_page_id() < 1) {
+    $pilot = class_exists('Fides_Wallet_Design') ? Fides_Wallet_Design::pilot_detail_page_id() : 0;
+    if ($pilot < 1 && fides_wallet_catalog_any_listing_page_id() < 1) {
         return;
     }
     $share = trim(fides_wallet_catalog_share_path(), '/');
@@ -519,7 +567,8 @@ function fides_wallet_catalog_maybe_flush_share_rewrites(): void {
     if (get_option('fides_wallet_catalog_share_rewrite') === FIDES_WALLET_CATALOG_SHARE_REWRITE_VERSION) {
         return;
     }
-    if (fides_wallet_catalog_any_listing_page_id() < 1) {
+    $has_pilot = class_exists('Fides_Wallet_Design') && Fides_Wallet_Design::pilot_detail_page_id() > 0;
+    if (! $has_pilot && fides_wallet_catalog_any_listing_page_id() < 1) {
         return;
     }
     fides_wallet_catalog_register_share_rewrites();
@@ -599,3 +648,37 @@ add_action('template_redirect', 'fides_wallet_catalog_redirect_query_share_urls'
 
 // Initialize plugin
 FIDES_Wallet_Catalog::get_instance();
+
+/**
+ * The theme paints the body blue for its header. On wallet pages the content area is white, as on the other
+ * catalog pages; the spacer behind the transparent header stays blue.
+ */
+function fides_wallet_catalog_is_wallet_view(string $content): bool {
+    return (class_exists('Fides_Wallet_Design') && Fides_Wallet_Design::is_pilot_content($content))
+        || has_shortcode($content, 'fides_wallet_submit_form')
+        || has_shortcode($content, 'fides_wallet_update_form')
+        || has_shortcode($content, 'fides_wallet_catalog_update_form');
+}
+
+add_filter('body_class', static function (array $classes): array {
+    $post = is_singular() ? get_post() : null;
+    if ($post instanceof WP_Post && fides_wallet_catalog_is_wallet_view((string) $post->post_content)) {
+        $classes[] = 'fides-wallet-view';
+    }
+    return $classes;
+});
+
+add_action('wp_head', static function (): void {
+    $post = is_singular() ? get_post() : null;
+    if (! $post instanceof WP_Post || ! fides_wallet_catalog_is_wallet_view((string) $post->post_content)) {
+        return;
+    }
+    echo '<style id="fides-wallet-view">'
+        . 'body.fides-wallet-view main#main{display:flow-root;background:var(--theme-palette-color-5,#fff)}'
+        . 'body.fides-wallet-view main#main .entry-content>.wp-block-stackable-spacer:first-child{margin-top:0;margin-bottom:0;'
+        . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
+        // The theme limits page content to its content width; the wallet views use the 1440px frame of the design.
+        . 'body.fides-wallet-view .entry-content>:is(.fides-ds.fides-cx,.fides-wallet-submission-root,.fides-wallet-form-intro)'
+        . '{max-width:none!important;width:auto!important;margin-inline:0!important}'
+        . "</style>\n";
+}, 100);

@@ -130,9 +130,9 @@
     return `<a href="${escapeHtml(url)}" class="fides-pro-plan-badge" target="_blank" rel="noopener">Pro plan</a>`;
   }
 
-  function labelWithProIfNeeded(labelText, isProField) {
-    if (!tierUiEnabled() || !isProField) return labelText;
-    return `${labelText} ${proBadgeHtml()}`;
+  function labelWithProIfNeeded(labelText, _isProField) {
+    // Pro plan badges temporarily hidden on wallet forms (same as other catalog forms).
+    return labelText;
   }
 
   function updateProFieldLabels() {
@@ -559,23 +559,19 @@
       .join("");
   }
 
-  function accordionSection(title, intro, bodyHtml, extraClass) {
-    const introHtml = intro ? `<p class="fides-form-section-intro">${escapeHtml(intro)}</p>` : "";
-    const sectionClass = extraClass ? ` fides-form-accordion ${extraClass}` : " fides-form-accordion";
+  function formSection(key, title, summary, bodyHtml, options) {
+    const opts = options || {};
     return `
-      <details class="fides-form-section${sectionClass}">
-        <summary class="fides-form-accordion-summary">
-          <span class="fides-form-accordion-heading">
-            <span class="fides-form-section-title">${escapeHtml(title)}</span>
-            <span class="fides-form-accordion-badge">Optional</span>
-          </span>
+      <details class="fides-form-section fides-form-accordion fides-cxf-section${opts.extraClass ? ` ${opts.extraClass}` : ""}" id="fides-cxf-section-${key}" data-cxf-section="${key}"${opts.open ? " open" : ""}>
+        <summary class="fides-form-accordion-summary fides-cxf-section__summary">
+          <div class="fides-cxf-section__heading">
+            <h2 class="fides-form-section-title fides-cxf-section__title" id="fides-cxf-section-${key}-title"${opts.proLabel ? ` data-pro-label="${escapeHtml(title)}"` : ""}>${opts.proLabel ? labelWithProIfNeeded(title, true) : escapeHtml(title)}</h2>
+            <span class="fides-cxf-section__summary-text">${escapeHtml(summary)}</span>
+          </div>
           <span class="fides-form-accordion-chevron" aria-hidden="true"></span>
         </summary>
-        <div class="fides-form-accordion-panel">
-          ${introHtml}
-          <div class="fides-form-section-body">
-            ${bodyHtml}
-          </div>
+        <div class="fides-form-accordion-panel fides-cxf-section__panel">
+          ${bodyHtml}
         </div>
       </details>`;
   }
@@ -584,6 +580,21 @@
     const id = String(walletId || "").trim();
     if (!/^[a-z0-9-]+$/.test(id)) return "";
     return `${apiBase}/submissions/wallet/${encodeURIComponent(id)}`;
+  }
+
+  const personalOverviewUrl = String(config.personalOverviewUrl || config.overviewUrl || "").trim();
+  const businessOverviewUrl = String(config.businessOverviewUrl || config.overviewUrl || "").trim();
+  let overviewUrl = String(config.overviewUrl || personalOverviewUrl || "").trim();
+  const listingUrlBase = String(config.listingUrlBase || "").trim();
+  const enteredFromRecord = mode === "update" && Boolean(selectedWalletId);
+
+  function recordUrl(walletId) {
+    const id = String(walletId || "").trim();
+    return listingUrlBase && /^[a-z0-9-]+$/.test(id) ? `${listingUrlBase}${encodeURIComponent(id)}/` : "";
+  }
+
+  function overviewUrlForType(type) {
+    return type === "organizational" ? businessOverviewUrl || overviewUrl : personalOverviewUrl || overviewUrl;
   }
 
   function formOrgPickerHtml() {
@@ -600,14 +611,16 @@
               <ul id="fides-wallet-org-results" class="fides-lookup-results" role="listbox" aria-label="Organization search results"></ul>
             </div>
           </div>
-          <div id="fides-wallet-org-banner" class="fides-update-banner-row" hidden>
+          <div id="fides-wallet-org-banner" class="fides-update-banner-row fides-cxf-editing" hidden>
             <div class="fides-update-banner">
-              <span class="fides-update-banner-label">Organization:</span>
+              <span class="fides-update-banner-label">Organization</span>
               <strong id="fides-wallet-org-name"></strong>
               <code id="fides-wallet-org-id-display"></code>
               <span id="fides-wallet-org-plan-tier-badge" class="fides-update-banner-plan" hidden></span>
             </div>
-            <button type="button" class="fides-secondary-btn" id="fides-wallet-org-change">Choose different</button>
+            <div class="fides-cxf-editing__actions">
+              <button type="button" class="fides-secondary-btn" id="fides-wallet-org-change">Choose different</button>
+            </div>
           </div>
         </div>`;
   }
@@ -625,18 +638,36 @@
     ).join("");
   }
 
-  function formMediaSectionHtml() {
+  /** Paper: “Automatically use app store …” sits on the field itself (description / logo / media), not on the store-links block. */
+  function storeAutoControlHtml({ checkboxId, checkboxName, label, helpKey, statusId }) {
     return `
-        <section class="fides-form-section fides-form-section--pro-tier fides-wallet-media-section" aria-labelledby="fides-wallet-media-section-title" hidden>
-          <div class="fides-form-accordion-heading">
-            <h3 id="fides-wallet-media-section-title" class="fides-form-section-title" data-pro-label="Media">${labelWithProIfNeeded("Media", true)}</h3>
-          </div>
-          <p class="fides-form-section-intro">Visuals shown on your public wallet listing — add cover images and optional demo videos.</p>
+            <div class="fides-wallet-store-auto fides-wallet-personal-only" data-store-auto="${escapeHtml(checkboxId)}">
+              <label class="fides-form-choice fides-wallet-store-auto__check">
+                <input id="${escapeHtml(checkboxId)}" name="${escapeHtml(checkboxName)}" type="checkbox" checked />
+                <span>${escapeHtml(label)}</span>
+              </label>
+              ${helpKey ? helpHtml(helpKey) : ""}
+              <p id="${escapeHtml(statusId)}" class="fides-lookup-hint fides-wallet-store-hint" hidden></p>
+            </div>`;
+  }
+
+  function formMediaSectionHtml() {
+    return formSection(
+      "media",
+      "Media",
+      "Cover images and optional demo videos for your public listing.",
+      `
           <div class="fides-form-section-body fides-media-section-body">
             <div class="fides-form-grid fides-media-grid">
               <div class="fides-media-col">
                 <label>Cover images</label>
-                <p class="fides-help fides-media-col-help">${escapeHtml(helpText("mediaImages") || "Screenshot or product image URLs.")}</p>
+                ${storeAutoControlHtml({
+                  checkboxId: "fides-wallet-auto-store-images",
+                  checkboxName: "autoStoreImages",
+                  label: "Automatically use app store images",
+                  statusId: "fides-wallet-store-images-status",
+                })}
+                <p class="fides-help fides-media-col-help fides-wallet-media-manual-label">Add images manually</p>
                 <div id="fides-wallet-image-rows" class="fides-media-rows" aria-live="polite"></div>
               </div>
               <div class="fides-media-col">
@@ -646,8 +677,37 @@
               </div>
             </div>
             <p id="fides-wallet-image-upload-status" class="fides-lookup-hint" hidden></p>
+          </div>`,
+      { extraClass: "fides-form-section--pro-tier fides-wallet-media-section", proLabel: true }
+    );
+  }
+
+  function formAppStoreBlockHtml() {
+    return `
+        <div class="fides-wallet-app-store-block fides-form-section--pro-tier">
+          <div class="fides-wallet-app-store-heading">
+            <p class="fides-cxf-subtitle">App store links</p>
+            <p class="fides-help">Paste store links to set platforms. Description, logo and screenshots can be filled automatically from the Apple link further down the form.</p>
           </div>
-        </section>`;
+          <div class="fides-wallet-app-store-fields">
+            <div class="fides-form-grid fides-form-grid-pair">
+              <div class="fides-form-row">
+                <label for="fides-wallet-ios" data-pro-label="iOS App Store">${labelWithProIfNeeded("iOS App Store", true)}</label>
+                <input id="fides-wallet-ios" name="appStoreIos" type="url" placeholder="https://apps.apple.com/…/id…" />
+              </div>
+              <div class="fides-form-row">
+                <label for="fides-wallet-android" data-pro-label="Google Play">${labelWithProIfNeeded("Google Play", true)}</label>
+                <input id="fides-wallet-android" name="appStoreAndroid" type="url" placeholder="https://play.google.com/…" />
+              </div>
+            </div>
+            <div class="fides-form-row">
+              <label for="fides-wallet-web-url" data-pro-label="Web wallet URL">${labelWithProIfNeeded("Web wallet URL", true)}</label>
+              ${helpHtml("appStoreWeb")}
+              <input id="fides-wallet-web-url" name="appStoreWeb" type="url" placeholder="https://wallet.example.com" />
+            </div>
+            <p id="fides-wallet-store-lookup-status" class="fides-lookup-hint fides-wallet-store-hint" hidden></p>
+          </div>
+        </div>`;
   }
 
   function formCoreFieldsHtml() {
@@ -683,28 +743,37 @@
             </select>
           </div>
         </div>
-        <div class="fides-form-row">
-          <label for="fides-wallet-description" id="fides-wallet-description-label">Description *</label>
-          ${helpHtml("description")}
-          <textarea id="fides-wallet-description" name="description" required maxlength="2000" placeholder="Short description of the wallet and its purpose."></textarea>
-          <div class="fides-field-meta">
-            <p class="fides-description-limit-notice fides-pro-field-notice" id="fides-wallet-description-limit-notice"></p>
-            <p class="fides-description-counter" id="fides-wallet-description-counter" aria-live="polite"></p>
-          </div>
-        </div>
+        ${formAppStoreBlockHtml()}
         <div class="fides-form-grid fides-form-grid-pair fides-form-grid-pair--aligned fides-wallet-capabilities-platforms-grid">
-          <div class="fides-form-row fides-wallet-capabilities-row" hidden>
+          <div class="fides-form-row fides-wallet-platforms-row" data-vocab-field="platforms">
+            <span class="fides-form-label" id="fides-wallet-platforms-label">Platforms *</span>
+            ${helpHtml("platforms")}
+            <div class="fides-form-choices" role="group" aria-labelledby="fides-wallet-platforms-label">
+              ${checkboxGroupHtml("platforms", enumList("platforms"), "platforms")}
+            </div>
+          </div>
+          <div class="fides-form-row fides-wallet-capabilities-row" data-vocab-field="capabilities" hidden>
             <span class="fides-form-label" id="fides-wallet-capabilities-label">Capabilities (business)</span>
             ${helpHtml("capabilities")}
             <div class="fides-form-choices" role="group" aria-labelledby="fides-wallet-capabilities-label">
               ${checkboxGroupHtml("capabilities", enumList("capabilities"), "capabilities")}
             </div>
           </div>
-          <div class="fides-form-row fides-wallet-platforms-row">
-            <span class="fides-form-label" id="fides-wallet-platforms-label">Platforms *</span>
-            ${helpHtml("platforms")}
-            <div class="fides-form-choices" role="group" aria-labelledby="fides-wallet-platforms-label">
-              ${checkboxGroupHtml("platforms", enumList("platforms"), "platforms")}
+        </div>
+        <div class="fides-form-row">
+          <label for="fides-wallet-description" id="fides-wallet-description-label">Description *</label>
+          ${helpHtml("description")}
+          <div class="fides-wallet-desc-control">
+            ${storeAutoControlHtml({
+              checkboxId: "fides-wallet-auto-store-description",
+              checkboxName: "autoStoreDescription",
+              label: "Automatically use app store description",
+              statusId: "fides-wallet-store-description-status",
+            })}
+            <textarea id="fides-wallet-description" name="description" required maxlength="2000" placeholder="Short description of the wallet and its purpose."></textarea>
+            <div class="fides-field-meta">
+              <p class="fides-description-limit-notice fides-pro-field-notice" id="fides-wallet-description-limit-notice"></p>
+              <p class="fides-description-counter" id="fides-wallet-description-counter" aria-live="polite"></p>
             </div>
           </div>
         </div>
@@ -712,7 +781,18 @@
           <div class="fides-form-row">
             <label for="fides-wallet-logo">Logo URL</label>
             ${helpHtml("logo")}
-            <input id="fides-wallet-logo" name="logo" type="url" placeholder="https://…/logo.png" />
+            <div class="fides-wallet-logo-control">
+              ${storeAutoControlHtml({
+                checkboxId: "fides-wallet-auto-store-logo",
+                checkboxName: "autoStoreLogo",
+                label: "Automatically use app store logo",
+                statusId: "fides-wallet-store-logo-status",
+              })}
+              <div class="fides-wallet-logo-input-row">
+                <input id="fides-wallet-logo" name="logo" type="url" placeholder="https://…/logo.png" />
+                <img id="fides-wallet-logo-preview" class="fides-wallet-logo-preview" alt="" hidden width="40" height="40" />
+              </div>
+            </div>
           </div>
           <div class="fides-form-row">
             <label for="fides-wallet-website" data-pro-label="Website">${labelWithProIfNeeded("Website", true)}</label>
@@ -770,28 +850,22 @@
         <div class="fides-form-row fides-form-section--pro-tier">
           <label for="fides-wallet-pricing" data-pro-label="Pricing">${labelWithProIfNeeded("Pricing", true)}</label>
           ${helpHtml("pricing")}
-          <textarea id="fides-wallet-pricing" name="pricing" rows="3" maxlength="${Number(v2Limits.pricing) || 1000}" placeholder="e.g. Free for citizens. Enterprise pricing on request."></textarea>
+          <textarea id="fides-wallet-pricing" name="pricing" rows="2" maxlength="${Number(v2Limits.pricing) || 1000}" placeholder="e.g. Free for citizens. Enterprise pricing on request."></textarea>
         </div>
-        ${
-          contactEmail
-            ? `<div class="fides-form-row">
-          <label for="fides-wallet-contact">Contact email *</label>
-          ${helpHtml("contactEmail")}
-          <input id="fides-wallet-contact" class="fides-input-locked" type="email" value="${escapeHtml(contactEmail)}" readonly aria-readonly="true" tabindex="-1" />
-        </div>`
-            : `<p class="fides-form-message is-error">Your WordPress profile must have a valid email address before you can submit.</p>`
-        }
         <input type="hidden" id="fides-wallet-org-id" name="orgId" value="" />
       </div>
     `;
   }
 
-  function formAccordionSectionsHtml() {
+  function formOptionalSectionsHtml() {
     return `
-        ${accordionSection(
+        ${formMediaSectionHtml()}
+        ${formSection(
+          "formats",
           "Formats & protocols",
           "Credential formats, protocols, and interoperability profiles.",
           `
+          <div class="fides-form-section-body">
             <div class="fides-form-row" data-vocab-field="vcFormat">
               <span class="fides-form-label">VC formats</span>
               ${helpHtml("vcFormat")}
@@ -811,12 +885,15 @@
               <span class="fides-form-label">Interop profiles</span>
               ${helpHtml("interoperabilityProfiles")}
               <div class="fides-form-choices">${checkboxGroupHtml("interoperabilityProfiles", enumList("interoperabilityProfiles"), "interoperabilityProfiles")}</div>
-            </div>`,
+            </div>
+          </div>`
         )}
-        ${accordionSection(
+        ${formSection(
+          "keys",
           "Keys & identifiers",
           "Cryptographic and identifier details for technical readers.",
           `
+          <div class="fides-form-section-body">
             <div class="fides-form-row" data-vocab-field="supportedIdentifiers">
               <span class="fides-form-label" id="fides-wallet-supported-identifiers-label">Identifiers</span>
               ${helpHtml("supportedIdentifiers")}
@@ -847,21 +924,27 @@
                   enumLabelList("credentialStatusMethods")
                 )}
               </div>
-            </div>`,
+            </div>
+          </div>`
         )}
-        ${accordionSection(
+        ${formSection(
+          "eidas",
           "eIDAS Trust Services",
-          "",
+          "Qualified trust services this wallet integrates with or relies on.",
           `
+          <div class="fides-form-section-body">
             <div class="fides-form-row" data-vocab-field="eidasTrustServices">
               ${helpHtml("eidasTrustServices")}
               <div class="fides-form-choices" id="fides-wallet-eidas-trust-services-choices" role="group" aria-label="eIDAS trust services"></div>
-            </div>`,
+            </div>
+          </div>`
         )}
-        ${accordionSection(
+        ${formSection(
+          "features",
           "Features",
           "Stand-out product capabilities shown on the catalog detail page.",
           `
+          <div class="fides-form-section-body">
             <div class="fides-form-row">
               <label for="fides-wallet-standards">Standards</label>
               ${helpHtml("standards")}
@@ -871,100 +954,150 @@
               <label for="fides-wallet-features" data-pro-label="Features">${labelWithProIfNeeded("Features", true)}</label>
               ${helpHtml("features")}
               <input id="fides-wallet-features" name="features" type="text" placeholder="Biometric authentication, QR scanning" />
-            </div>`,
-        )}
-        ${accordionSection(
-          "Additional product information",
-          "Extra product links shown in the wallet modal. Product page and documentation URL are configured above; add more documentation rows here.",
-          recognitionGroupsHtml(["additionalDocumentation"]),
-        )}
-        ${accordionSection(
-          "Recognitions",
-          "Trust signals about this wallet: customer references, product certifications, and awards. Each row needs a title; a link is optional.",
-          recognitionGroupsHtml(["customerStories", "certifications", "awardsAndRecognitions"]),
-        )}
-        ${accordionSection(
-          "App store links",
-          "Links to download native apps or open the web wallet in a browser.",
-          `
-            <div class="fides-form-grid fides-form-grid-pair fides-form-section--pro-tier">
-              <div class="fides-form-row">
-                <label for="fides-wallet-ios" data-pro-label="iOS App Store">${labelWithProIfNeeded("iOS App Store", true)}</label>
-                <input id="fides-wallet-ios" name="appStoreIos" type="url" placeholder="https://apps.apple.com/…" />
-              </div>
-              <div class="fides-form-row">
-                <label for="fides-wallet-android" data-pro-label="Google Play">${labelWithProIfNeeded("Google Play", true)}</label>
-                <input id="fides-wallet-android" name="appStoreAndroid" type="url" placeholder="https://play.google.com/…" />
-              </div>
             </div>
-            <div class="fides-form-row">
-              <label for="fides-wallet-web-url" data-pro-label="Web wallet URL">${labelWithProIfNeeded("Web wallet URL", true)}</label>
-              ${helpHtml("appStoreWeb")}
-              <input id="fides-wallet-web-url" name="appStoreWeb" type="url" placeholder="https://wallet.example.com" />
-            </div>`,
-          "fides-wallet-app-store-links-section"
+          </div>`
+        )}
+        ${formSection(
+          "docs",
+          "Additional information",
+          "Extra documentation links shown on the wallet page.",
+          `<div class="fides-form-section-body">${recognitionGroupsHtml(["additionalDocumentation"])}</div>`
+        )}
+        ${formSection(
+          "recognitions",
+          "Recognitions",
+          "Customer stories, certifications, and awards.",
+          `<div class="fides-form-section-body">${recognitionGroupsHtml(["customerStories", "certifications", "awardsAndRecognitions"])}</div>`
         )}
     `;
   }
 
-  const sectionTitle = mode === "update" ? "Suggest a wallet update" : "Submit a wallet";
-  const sectionIntroHtml = sectionIntro
-    ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>`
-    : "";
+  const NAV = [
+    ["overview", "Overview"],
+    ["media", "Media"],
+    ["formats", "Formats & protocols"],
+    ["keys", "Keys & identifiers"],
+    ["eidas", "eIDAS Trust Services"],
+    ["features", "Features"],
+    ["docs", "Additional information"],
+    ["recognitions", "Recognitions"],
+  ];
+  const pageTitle = String(config.pageTitle || (mode === "update" ? "Update wallet" : "Add a wallet")).trim();
+  const pageLead = String(
+    config.pageLead ||
+      (mode === "update"
+        ? "Propose changes to an existing catalog listing. Every change is reviewed before publication."
+        : "Submit a new wallet for review before it appears in the catalog.")
+  ).trim();
+  let backHref = enteredFromRecord ? recordUrl(selectedWalletId) || overviewUrl : overviewUrl;
+  let backLabel = enteredFromRecord && recordUrl(selectedWalletId) ? "Back to the wallet" : "Back to Personal Wallets";
+  const contactHtml = contactEmail
+    ? `<div class="fides-form-row">
+          <label for="fides-wallet-contact">Contact email *</label>
+          ${helpHtml("contactEmail")}
+          <input id="fides-wallet-contact" class="fides-input-locked" type="email" value="${escapeHtml(contactEmail)}" readonly aria-readonly="true" tabindex="-1" />
+        </div>`
+    : `<p class="fides-form-message is-error">Your WordPress profile must have a valid email address before you can submit.</p>`;
+  const explorerUrl = String(config.explorerUrl || "").trim();
+  function crumbsNavHtml(overviewHref, overviewLabel) {
+    if (!explorerUrl || !overviewHref) return "";
+    return `<nav class="fides-ph__crumbs fides-cxf-crumbs" aria-label="Breadcrumb"><ol><li><a href="${escapeHtml(explorerUrl)}">Ecosystem Explorer</a></li><li><a href="${escapeHtml(overviewHref)}">${escapeHtml(overviewLabel)}</a></li><li><span aria-current="page">${escapeHtml(pageTitle)}</span></li></ol></nav>`;
+  }
+  let crumbsHtml = crumbsNavHtml(overviewUrl, "Personal Wallets");
+  root.classList.add("fides-cxf", `fides-cxf--${mode}`);
 
   root.innerHTML = `
-    <section class="fides-use-case-card">
+    <div class="fides-cxf-small" role="note">
+      <h1 class="fides-cxf-small__title">${escapeHtml(pageTitle)}</h1>
+      <p>Adding and updating a wallet works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.</p>
+      ${backHref ? `<p><a href="${escapeHtml(backHref)}">${escapeHtml(backLabel)}</a></p>` : ""}
+    </div>
+    <div class="fides-cxf-page">
+      <div class="fides-cxf-top">
+        ${backHref ? `<p class="fides-cxf-back"><a href="${escapeHtml(backHref)}">${escapeHtml(backLabel)}</a></p>` : ""}
+        ${crumbsHtml}
+      </div>
+      <header class="fides-cxf-intro">
+        <h1 class="fides-cxf-intro__title">${escapeHtml(pageTitle)}</h1>
+        <p class="fides-cxf-intro__lead">${escapeHtml(pageLead)}</p>
+      </header>
+      <section id="fides-cxf-done" class="fides-cxf-done" tabindex="-1" aria-labelledby="fides-cxf-done-title" hidden>
+        <span class="fides-cxf-done__icon" aria-hidden="true">&#10003;</span>
+        <h1 class="fides-cxf-done__title" id="fides-cxf-done-title"></h1>
+        <p class="fides-cxf-done__text" id="fides-cxf-done-text"></p>
+        <div class="fides-cxf-done__actions">
+          ${overviewUrl ? `<a class="fides-cxf-done__primary" id="fides-cxf-done-overview" href="${escapeHtml(overviewUrl)}">Back to Personal Wallets</a>` : ""}
+          <button type="button" class="fides-cxf-cancel" id="fides-cxf-done-again">${mode === "update" ? "Update another wallet" : "Add another wallet"}</button>
+        </div>
+      </section>
       <form id="fides-wallet-form" class="fides-use-case-form fides-wallet-form" novalidate>
-        <section class="fides-form-section fides-form-section-first" aria-labelledby="fides-wallet-section-title">
-          <div class="fides-form-accordion-heading">
-            <h3 id="fides-wallet-section-title" class="fides-form-section-title">${escapeHtml(sectionTitle)}</h3>
-          </div>
-          ${sectionIntroHtml}
-          ${
-            mode === "update"
-              ? `<div id="fides-wallet-update-picker" class="fides-form-section-body fides-org-update-picker-body">
-            <div id="fides-wallet-search-block" class="fides-linked-field">
-              <label for="fides-wallet-search">Find wallet *</label>
-              ${helpHtml("walletSearch")}
-              <div class="fides-linked-inputs">
-                <input id="fides-wallet-search" type="text" autocomplete="off" placeholder="Start typing…" />
-              </div>
-              <div class="fides-lookup-panel">
-                <p id="fides-wallet-lookup-hint" class="fides-lookup-hint" hidden></p>
-                <ul id="fides-wallet-lookup-results" class="fides-lookup-results" role="listbox" aria-label="Search results"></ul>
-              </div>
+        ${
+          mode === "update"
+            ? `<div id="fides-wallet-update-picker" class="fides-cxf-picker fides-org-update-picker-body">
+          <div id="fides-wallet-search-block" class="fides-linked-field">
+            <h2 class="fides-cxf-picker__title">Find a wallet</h2>
+            ${sectionIntro ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>` : ""}
+            <label for="fides-wallet-search">Find wallet *</label>
+            ${helpHtml("walletSearch")}
+            <div class="fides-linked-inputs">
+              <input id="fides-wallet-search" type="text" autocomplete="off" placeholder="Start typing…" />
             </div>
-            <div id="fides-wallet-update-banner" class="fides-update-banner-row" hidden>
-              <div class="fides-update-banner">
-                <span class="fides-update-banner-label">Updating:</span>
-                <strong id="fides-wallet-update-name"></strong>
-                <code id="fides-wallet-update-id"></code>
-                <span id="fides-wallet-update-plan-tier-badge" class="fides-update-banner-plan" hidden></span>
-              </div>
+            <div class="fides-lookup-panel">
+              <p id="fides-wallet-lookup-hint" class="fides-lookup-hint" hidden></p>
+              <ul id="fides-wallet-lookup-results" class="fides-lookup-results" role="listbox" aria-label="Search results"></ul>
+            </div>
+          </div>
+          <div id="fides-wallet-update-banner" class="fides-update-banner-row fides-cxf-editing" hidden>
+            <div class="fides-update-banner">
+              <span class="fides-update-banner-label">Editing</span>
+              <strong id="fides-wallet-update-name"></strong>
+              <code id="fides-wallet-update-id"></code>
+              <span id="fides-wallet-update-plan-tier-badge" class="fides-update-banner-plan" hidden></span>
+            </div>
+            <div class="fides-cxf-editing__actions">
+              <a id="fides-cxf-listing-link" class="fides-cxf-link" href="#" target="_blank" rel="noopener" hidden>View current listing<span class="fides-cxf-visually-hidden"> (opens in a new tab)</span></a>
               <button type="button" class="fides-secondary-btn" id="fides-wallet-change">Choose different</button>
             </div>
-          </div>`
-              : mode === "create"
-                ? formOrgPickerHtml()
-                : ""
-          }
-          ${formCoreFieldsHtml()}
-        </section>
-        ${formMediaSectionHtml()}
-        <div class="fides-wallet-optional-sections" hidden>
-          ${formAccordionSectionsHtml()}
-        </div>
-        <div id="fides-wallet-submit-block" class="fides-org-submit-block" hidden>
-          <div class="fides-consent">
-            <label><input type="checkbox" name="consentPublish" required /> I confirm this information may be published *</label>
           </div>
-          <div class="fides-form-actions">
-            <button type="submit">${mode === "update" ? "Submit update proposal" : "Submit wallet"}</button>
+        </div>`
+            : ""
+        }
+        <div class="fides-cxf-layout">
+          <nav class="fides-cxf-nav" aria-label="Form sections">
+            <ul>
+              ${NAV.map(([key, label]) => `<li${key === "overview" ? "" : " data-cxf-optional"}><a href="#fides-cxf-section-${key}" class="fides-cxf-nav__link" data-cxf-nav="${key}">${escapeHtml(label)}</a></li>`).join("")}
+            </ul>
+          </nav>
+          <div class="fides-cxf-main">
+            <section class="fides-form-section fides-cxf-section fides-cxf-section--static" id="fides-cxf-section-overview" data-cxf-section="overview" aria-labelledby="fides-cxf-section-overview-title">
+              <h2 class="fides-form-section-title fides-cxf-section__title fides-cxf-overview__title" id="fides-cxf-section-overview-title" tabindex="-1">Overview</h2>
+              <p class="fides-cxf-required">Fields marked * are required.</p>
+              ${mode === "update" ? "" : `${sectionIntro ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>` : ""}${formOrgPickerHtml()}`}${formCoreFieldsHtml()}
+            </section>
+            <div class="fides-wallet-optional-sections" hidden>
+              ${formOptionalSectionsHtml()}
+            </div>
+            <div id="fides-wallet-submit-block" class="fides-org-submit-block fides-cxf-submit" hidden>
+              ${contactHtml}
+              <div class="fides-consent">
+                <label><input type="checkbox" name="consentPublish" required /> I confirm this information may be published *</label>
+              </div>
+              <div class="fides-form-actions fides-cxf-actions">
+                ${
+                  mode === "update" && !enteredFromRecord
+                    ? `<button type="button" class="fides-cxf-cancel" data-cxf-cancel>Cancel</button>`
+                    : backHref
+                      ? `<a class="fides-cxf-cancel" href="${escapeHtml(backHref)}">Cancel</a>`
+                      : ""
+                }
+                <button type="submit">${mode === "update" ? "Submit update proposal" : "Submit wallet"}</button>
+              </div>
+            </div>
+            <p id="fides-wallet-form-message" class="fides-form-message" aria-live="polite"></p>
           </div>
         </div>
-        <p id="fides-wallet-form-message" class="fides-form-message" aria-live="polite"></p>
       </form>
-    </section>
+    </div>
   `;
 
   const form = root.querySelector("#fides-wallet-form");
@@ -982,11 +1115,16 @@
   const updateNameEl = root.querySelector("#fides-wallet-update-name");
   const updateIdEl = root.querySelector("#fides-wallet-update-id");
   const changeBtn = root.querySelector("#fides-wallet-change");
+  const listingLink = root.querySelector("#fides-cxf-listing-link");
   const imageRowsEl = root.querySelector("#fides-wallet-image-rows");
   const videoRowsEl = root.querySelector("#fides-wallet-video-rows");
   const imageUploadStatusEl = root.querySelector("#fides-wallet-image-upload-status");
   const imageRowsState = [{ url: "" }];
   const videoRowsState = [{ url: "" }];
+  let lastAppleLookupUrl = "";
+  let lastAppleLookupPayload = null;
+  let appleLookupTimer = null;
+  let appleImportLocked = false;
 
   function mediaImageMax() {
     return Number(v2Limits.mediaImages) || 10;
@@ -1393,6 +1531,7 @@
       });
       if (!isBusiness) {
         setCheckedValues("platforms", preservedPlatforms);
+        syncPlatformsFromStoreLinks();
       }
     }
     if (capabilitiesPlatformsGrid) {
@@ -1417,12 +1556,11 @@
       }
     }
 
-    const appStoreLinksSection = root.querySelector(".fides-wallet-app-store-links-section");
-    if (appStoreLinksSection) {
-      appStoreLinksSection.hidden = isBusiness;
-      appStoreLinksSection.setAttribute("aria-hidden", isBusiness ? "true" : "false");
-      appStoreLinksSection.classList.toggle("is-hidden", isBusiness);
-      if (isBusiness && appStoreLinksSection.open) appStoreLinksSection.open = false;
+    const appStoreBlock = root.querySelector(".fides-wallet-app-store-block");
+    if (appStoreBlock) {
+      appStoreBlock.hidden = isBusiness;
+      appStoreBlock.setAttribute("aria-hidden", isBusiness ? "true" : "false");
+      appStoreBlock.classList.toggle("is-hidden", isBusiness);
       ["#fides-wallet-ios", "#fides-wallet-android", "#fides-wallet-web-url"].forEach((selector) => {
         const el = root.querySelector(selector);
         if (!el) return;
@@ -1438,12 +1576,55 @@
         if (web) web.value = preservedAppStoreLinks.web || "";
       }
     }
+    root.querySelectorAll(".fides-wallet-personal-only").forEach((el) => {
+      el.hidden = isBusiness;
+      el.setAttribute("aria-hidden", isBusiness ? "true" : "false");
+      el.classList.toggle("is-hidden", isBusiness);
+      el.querySelectorAll("input").forEach((input) => {
+        input.disabled = isBusiness;
+        if (isBusiness && input.type === "checkbox") input.checked = false;
+      });
+    });
+    updateStoreAutoFieldState();
+
+    overviewUrl = overviewUrlForType(isBusiness ? "organizational" : "personal") || overviewUrl;
+    backHref = enteredFromRecord ? recordUrl(selectedWalletId) || overviewUrl : overviewUrl;
+    backLabel = enteredFromRecord && recordUrl(selectedWalletId)
+      ? "Back to the wallet"
+      : isBusiness
+        ? "Back to Business Wallets"
+        : "Back to Personal Wallets";
+    const overviewCrumbLabel = isBusiness ? "Business Wallets" : "Personal Wallets";
+    root.querySelectorAll(".fides-cxf-back a").forEach((a) => {
+      if (backHref) a.setAttribute("href", backHref);
+      a.textContent = backLabel;
+    });
+    root.querySelectorAll(".fides-cxf-small a").forEach((a) => {
+      if (backHref) a.setAttribute("href", backHref);
+      a.textContent = backLabel;
+    });
+    const crumbsHost = root.querySelector(".fides-cxf-crumbs");
+    if (crumbsHost && crumbsHost.parentElement) {
+      crumbsHtml = crumbsNavHtml(overviewUrl, overviewCrumbLabel);
+      crumbsHost.outerHTML = crumbsHtml || "";
+    }
+    const doneOverview = root.querySelector("#fides-cxf-done-overview");
+    if (doneOverview && overviewUrl) {
+      doneOverview.setAttribute("href", overviewUrl);
+      doneOverview.textContent = isBusiness ? "Back to Business Wallets" : "Back to Personal Wallets";
+    }
 
     renderEidasTrustServiceChoices();
+    if (!isBusiness && !appleImportLocked) {
+      scheduleAppleStoreImport();
+    }
   }
 
   function fillForm(payload) {
     if (!payload || typeof payload !== "object") return;
+    appleImportLocked = true;
+    lastAppleLookupUrl = "";
+    lastAppleLookupPayload = null;
     if (nameInput) nameInput.value = payload.name || "";
     if (idInput) idInput.value = payload.id || "";
     if (orgIdInput) orgIdInput.value = payload.orgId || "";
@@ -1519,15 +1700,34 @@
       android: String(links.android || "").trim(),
       web: String(links.web || "").trim(),
     };
-    setVal("#fides-wallet-ios", "iOS");
     const ios = root.querySelector("#fides-wallet-ios");
-    if (ios) ios.value = links.iOS || "";
+    if (ios) ios.value = links.iOS || links.ios || "";
     const android = root.querySelector("#fides-wallet-android");
     if (android) android.value = links.android || "";
     const web = root.querySelector("#fides-wallet-web-url");
     if (web) web.value = links.web || "";
+    const autoDesc = root.querySelector("#fides-wallet-auto-store-description");
+    const autoLogo = root.querySelector("#fides-wallet-auto-store-logo");
+    const autoImages = root.querySelector("#fides-wallet-auto-store-images");
+    const hasDescription = Boolean(payload.description);
+    const hasLogo = Boolean(payload.logo);
+    const mediaObj = payload.media && typeof payload.media === "object" ? payload.media : {};
+    const hasImages = Array.isArray(mediaObj.images) && mediaObj.images.length > 0;
+    if (autoDesc) autoDesc.checked = !hasDescription;
+    if (autoLogo) autoLogo.checked = !hasLogo;
+    if (autoImages) autoImages.checked = !hasImages;
     updateWalletTypeDependentFields();
     applyTierFieldState();
+    captureStoreBaselineFromForm();
+    updateLogoPreview();
+    appleImportLocked = false;
+    if (
+      (autoDesc && autoDesc.checked) ||
+      (autoLogo && autoLogo.checked) ||
+      (autoImages && autoImages.checked)
+    ) {
+      scheduleAppleStoreImport();
+    }
   }
 
   function buildPayload() {
@@ -1636,11 +1836,15 @@
 
   function revealFields(show) {
     if (fieldsWrap) fieldsWrap.hidden = !show;
-    const mediaSection = root.querySelector(".fides-wallet-media-section");
-    if (mediaSection) mediaSection.hidden = !show;
     const optionalSections = root.querySelector(".fides-wallet-optional-sections");
     if (optionalSections) optionalSections.hidden = !show;
-    if (show) updateWalletTypeDependentFields();
+    root.classList.toggle("fides-cxf--revealed", Boolean(show));
+    if (show) {
+      updateWalletTypeDependentFields();
+      if (mode === "create") captureStoreBaselineFromForm();
+      updateLogoPreview();
+      if (vocabulary) initFormVocabularyInfo(root);
+    }
   }
 
   function showUpdateSelectionUi() {
@@ -1651,11 +1855,292 @@
     if (!hasSelection) {
       if (updateNameEl) updateNameEl.textContent = "";
       if (updateIdEl) updateIdEl.textContent = "";
+      if (listingLink) listingLink.hidden = true;
       return;
     }
     if (updateNameEl) updateNameEl.textContent = selectedWalletLabel || selectedWalletId;
     if (updateIdEl) updateIdEl.textContent = selectedWalletId;
+    if (listingLink) {
+      const href = recordUrl(selectedWalletId);
+      listingLink.hidden = !href;
+      if (href) listingLink.href = href;
+    }
     updatePlanTierBanner();
+  }
+
+  function setStoreHint(el, text, tone) {
+    if (!el) return;
+    el.classList.remove("is-success", "is-error", "is-info");
+    if (!text) {
+      el.hidden = true;
+      el.textContent = "";
+      return;
+    }
+    el.hidden = false;
+    el.textContent = text;
+    if (tone === "success" || tone === "error" || tone === "info") {
+      el.classList.add(`is-${tone}`);
+    }
+  }
+
+  /** Saved listing values restored when “Automatically use…” is unchecked (before submit). */
+  let storeBaseline = { description: "", logo: "", images: [] };
+
+  function captureStoreBaselineFromForm() {
+    const descEl = root.querySelector("#fides-wallet-description");
+    const logoEl = root.querySelector("#fides-wallet-logo");
+    storeBaseline = {
+      description: descEl ? String(descEl.value || "") : "",
+      logo: logoEl ? String(logoEl.value || "").trim() : "",
+      images: collectMediaUrls(imageRowsState),
+    };
+  }
+
+  function restoreStoreBaseline(kind) {
+    if (kind === "description") {
+      const descEl = root.querySelector("#fides-wallet-description");
+      if (descEl) {
+        descEl.value = storeBaseline.description || "";
+        updateWalletDescriptionCounter();
+      }
+      return;
+    }
+    if (kind === "logo") {
+      const logoEl = root.querySelector("#fides-wallet-logo");
+      if (logoEl) logoEl.value = storeBaseline.logo || "";
+      updateLogoPreview();
+      return;
+    }
+    if (kind === "images") {
+      const videos = collectMediaUrls(videoRowsState);
+      setMediaRowsFromUrls(storeBaseline.images || [], videos);
+    }
+  }
+
+  function isHttpsImageUrl(url) {
+    const value = String(url || "").trim();
+    if (!/^https:\/\/[^\s]+$/i.test(value)) return false;
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === "https:";
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function updateLogoPreview() {
+    const logoEl = root.querySelector("#fides-wallet-logo");
+    const preview = root.querySelector("#fides-wallet-logo-preview");
+    if (!preview) return;
+    const url = logoEl ? String(logoEl.value || "").trim() : "";
+    if (!isHttpsImageUrl(url)) {
+      preview.hidden = true;
+      preview.removeAttribute("src");
+      return;
+    }
+    preview.hidden = false;
+    preview.src = url;
+  }
+
+  function autoStoreDescriptionEnabled() {
+    const typeEl = root.querySelector("#fides-wallet-type");
+    if (typeEl && typeEl.value === "organizational") return false;
+    const el = root.querySelector("#fides-wallet-auto-store-description");
+    return Boolean(el && el.checked && !el.disabled);
+  }
+
+  function autoStoreLogoEnabled() {
+    const typeEl = root.querySelector("#fides-wallet-type");
+    if (typeEl && typeEl.value === "organizational") return false;
+    const el = root.querySelector("#fides-wallet-auto-store-logo");
+    return Boolean(el && el.checked && !el.disabled);
+  }
+
+  function autoStoreImagesEnabled() {
+    const typeEl = root.querySelector("#fides-wallet-type");
+    if (typeEl && typeEl.value === "organizational") return false;
+    const el = root.querySelector("#fides-wallet-auto-store-images");
+    return Boolean(el && el.checked && !el.disabled);
+  }
+
+  /** Lock description/logo fields while importing from the Apple App Store (Paper). */
+  function updateStoreAutoFieldState() {
+    const descEl = root.querySelector("#fides-wallet-description");
+    if (descEl) {
+      const lock = autoStoreDescriptionEnabled();
+      descEl.readOnly = lock;
+      descEl.classList.toggle("is-store-auto-locked", lock);
+      descEl.setAttribute("aria-readonly", lock ? "true" : "false");
+    }
+    const logoEl = root.querySelector("#fides-wallet-logo");
+    if (logoEl) {
+      const lock = autoStoreLogoEnabled();
+      logoEl.readOnly = lock;
+      logoEl.classList.toggle("is-store-auto-locked", lock);
+      logoEl.setAttribute("aria-readonly", lock ? "true" : "false");
+    }
+  }
+
+  /** Turn on iOS / Android / Web platforms when the matching store link is filled (never turns them off). */
+  function syncPlatformsFromStoreLinks() {
+    const typeEl = root.querySelector("#fides-wallet-type");
+    if (typeEl && typeEl.value === "organizational") return;
+    const ios = String((root.querySelector("#fides-wallet-ios") || {}).value || "").trim();
+    const android = String((root.querySelector("#fides-wallet-android") || {}).value || "").trim();
+    const web = String((root.querySelector("#fides-wallet-web-url") || {}).value || "").trim();
+    const enable = {};
+    if (ios) enable.iOS = true;
+    if (android) enable.Android = true;
+    if (web) enable.Web = true;
+    if (!Object.keys(enable).length) return;
+    root.querySelectorAll('input[name="platforms"]').forEach((el) => {
+      if (enable[el.value]) el.checked = true;
+    });
+    preservedPlatforms = getCheckedValues("platforms");
+  }
+
+  function applyAppleDescription(payload) {
+    const statusEl = root.querySelector("#fides-wallet-store-description-status");
+    const descEl = root.querySelector("#fides-wallet-description");
+    if (!autoStoreDescriptionEnabled()) {
+      setStoreHint(statusEl, "");
+      return;
+    }
+    const raw = payload && payload.description != null ? String(payload.description) : "";
+    const tooLong = raw.length > 2000 || (payload && payload.descriptionAccepted === false && payload.descriptionChars > 2000);
+    if (tooLong) {
+      setStoreHint(
+        statusEl,
+        payload && payload.reason
+          ? payload.reason
+          : `App Store description is ${raw.length || payload.descriptionChars || "too many"} characters; the catalog accepts at most 2000. Uncheck automatic use to write a shorter description.`,
+        "error"
+      );
+      return;
+    }
+    if (!payload || payload.descriptionAccepted !== true || !raw) {
+      setStoreHint(
+        statusEl,
+        payload && payload.reason
+          ? `Store description not imported: ${payload.reason}.`
+          : "No App Store description available to import.",
+        "error"
+      );
+      return;
+    }
+    if (descEl) {
+      descEl.value = raw;
+      updateWalletDescriptionCounter();
+    }
+    setStoreHint(statusEl, "Description imported from the Apple App Store.", "success");
+  }
+
+  function applyAppleLogo(payload) {
+    const statusEl = root.querySelector("#fides-wallet-store-logo-status");
+    const logoEl = root.querySelector("#fides-wallet-logo");
+    if (!autoStoreLogoEnabled()) {
+      setStoreHint(statusEl, "");
+      return;
+    }
+    const logo = payload && payload.logo ? String(payload.logo).trim() : "";
+    if (!isHttpsImageUrl(logo)) {
+      setStoreHint(statusEl, "No valid App Store icon URL available to import as logo.", "error");
+      return;
+    }
+    if (logoEl) logoEl.value = logo;
+    updateLogoPreview();
+    setStoreHint(statusEl, "Logo imported from the Apple App Store.", "success");
+  }
+
+  function applyAppleImages(payload) {
+    const statusEl = root.querySelector("#fides-wallet-store-images-status");
+    if (!autoStoreImagesEnabled()) {
+      setStoreHint(statusEl, "");
+      return;
+    }
+    const images = payload && payload.images && typeof payload.images === "object" ? payload.images : {};
+    const iphone = Array.isArray(images.iphone) ? images.iphone : [];
+    const ipad = Array.isArray(images.ipad) ? images.ipad : [];
+    const combined = [...iphone, ...ipad].map(String).filter((url) => isHttpsImageUrl(url)).slice(0, mediaImageMax());
+    if (!combined.length) {
+      setStoreHint(statusEl, "No App Store screenshots available to import.", "error");
+      return;
+    }
+    const videos = collectMediaUrls(videoRowsState);
+    setMediaRowsFromUrls(combined, videos);
+    setStoreHint(
+      statusEl,
+      `Imported ${combined.length} screenshot${combined.length === 1 ? "" : "s"} from the Apple App Store.`,
+      "success"
+    );
+  }
+
+  async function fetchAppleStoreLookup(url) {
+    const endpoint = `${apiBase}/store-lookup/apple?url=${encodeURIComponent(url)}`;
+    const headers = {};
+    if (restNonce) headers["X-WP-Nonce"] = restNonce;
+    const response = await fetch(endpoint, { credentials: "same-origin", headers });
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(json.message || json.reason || "Apple Store lookup failed.");
+    }
+    return json;
+  }
+
+  function scheduleAppleStoreImport() {
+    if (appleLookupTimer) {
+      clearTimeout(appleLookupTimer);
+      appleLookupTimer = null;
+    }
+    appleLookupTimer = setTimeout(() => {
+      appleLookupTimer = null;
+      runAppleStoreImport();
+    }, 450);
+  }
+
+  async function runAppleStoreImport() {
+    const typeEl = root.querySelector("#fides-wallet-type");
+    if (typeEl && typeEl.value === "organizational") return;
+    const iosEl = root.querySelector("#fides-wallet-ios");
+    const lookupStatus = root.querySelector("#fides-wallet-store-lookup-status");
+    const iosUrl = iosEl ? String(iosEl.value || "").trim() : "";
+    if (!iosUrl || !/^https:\/\/apps\.apple\.com\//i.test(iosUrl)) {
+      lastAppleLookupUrl = "";
+      lastAppleLookupPayload = null;
+      setStoreHint(lookupStatus, iosUrl ? "Enter a full Apple App Store URL (apps.apple.com/…/id…)." : "");
+      setStoreHint(root.querySelector("#fides-wallet-store-description-status"), "");
+      setStoreHint(root.querySelector("#fides-wallet-store-logo-status"), "");
+      setStoreHint(root.querySelector("#fides-wallet-store-images-status"), "");
+      return;
+    }
+    if (!autoStoreDescriptionEnabled() && !autoStoreLogoEnabled() && !autoStoreImagesEnabled()) {
+      setStoreHint(lookupStatus, "");
+      return;
+    }
+    if (iosUrl === lastAppleLookupUrl && lastAppleLookupPayload) {
+      applyAppleDescription(lastAppleLookupPayload);
+      applyAppleLogo(lastAppleLookupPayload);
+      applyAppleImages(lastAppleLookupPayload);
+      return;
+    }
+    setStoreHint(lookupStatus, "Looking up App Store listing…");
+    try {
+      const payload = await fetchAppleStoreLookup(iosUrl);
+      lastAppleLookupUrl = iosUrl;
+      lastAppleLookupPayload = payload;
+      const hasImages =
+        payload.images && ((payload.images.iphone || []).length || (payload.images.ipad || []).length);
+      if (payload.status === "error" && !payload.descriptionAccepted && !payload.logo && !hasImages) {
+        setStoreHint(lookupStatus, payload.reason ? `App Store lookup failed: ${payload.reason}.` : "App Store lookup failed.");
+        return;
+      }
+      setStoreHint(lookupStatus, payload.name ? `Found App Store listing: ${payload.name}.` : "App Store listing found.");
+      applyAppleDescription(payload);
+      applyAppleLogo(payload);
+      applyAppleImages(payload);
+    } catch (err) {
+      setStoreHint(lookupStatus, err && err.message ? err.message : "App Store lookup failed.");
+    }
   }
 
   async function selectWallet(item) {
@@ -1886,6 +2371,152 @@
     updateWalletTypeDependentFields();
   }
 
+  const iosInput = root.querySelector("#fides-wallet-ios");
+  if (iosInput) {
+    iosInput.addEventListener("input", () => {
+      preservedAppStoreLinks.iOS = String(iosInput.value || "").trim();
+      syncPlatformsFromStoreLinks();
+      scheduleAppleStoreImport();
+    });
+    iosInput.addEventListener("change", () => {
+      syncPlatformsFromStoreLinks();
+      scheduleAppleStoreImport();
+    });
+    iosInput.addEventListener("blur", scheduleAppleStoreImport);
+  }
+  const androidInput = root.querySelector("#fides-wallet-android");
+  if (androidInput) {
+    androidInput.addEventListener("input", () => {
+      preservedAppStoreLinks.android = String(androidInput.value || "").trim();
+      syncPlatformsFromStoreLinks();
+    });
+    androidInput.addEventListener("change", syncPlatformsFromStoreLinks);
+  }
+  const webInput = root.querySelector("#fides-wallet-web-url");
+  if (webInput) {
+    webInput.addEventListener("input", () => {
+      preservedAppStoreLinks.web = String(webInput.value || "").trim();
+      syncPlatformsFromStoreLinks();
+    });
+    webInput.addEventListener("change", syncPlatformsFromStoreLinks);
+  }
+  const autoDescInput = root.querySelector("#fides-wallet-auto-store-description");
+  if (autoDescInput) {
+    autoDescInput.addEventListener("change", () => {
+      updateStoreAutoFieldState();
+      if (autoDescInput.checked) scheduleAppleStoreImport();
+      else {
+        restoreStoreBaseline("description");
+        setStoreHint(root.querySelector("#fides-wallet-store-description-status"), "");
+      }
+    });
+  }
+  const autoLogoInput = root.querySelector("#fides-wallet-auto-store-logo");
+  if (autoLogoInput) {
+    autoLogoInput.addEventListener("change", () => {
+      updateStoreAutoFieldState();
+      if (autoLogoInput.checked) scheduleAppleStoreImport();
+      else {
+        restoreStoreBaseline("logo");
+        setStoreHint(root.querySelector("#fides-wallet-store-logo-status"), "");
+      }
+    });
+  }
+  const autoImagesInput = root.querySelector("#fides-wallet-auto-store-images");
+  if (autoImagesInput) {
+    autoImagesInput.addEventListener("change", () => {
+      updateStoreAutoFieldState();
+      if (autoImagesInput.checked) scheduleAppleStoreImport();
+      else {
+        restoreStoreBaseline("images");
+        setStoreHint(root.querySelector("#fides-wallet-store-images-status"), "");
+      }
+    });
+  }
+  const logoInput = root.querySelector("#fides-wallet-logo");
+  if (logoInput) {
+    logoInput.addEventListener("input", updateLogoPreview);
+    logoInput.addEventListener("change", updateLogoPreview);
+  }
+  updateStoreAutoFieldState();
+  updateLogoPreview();
+
+  const navLinks = Array.from(root.querySelectorAll("[data-cxf-nav]"));
+  let navLockUntil = 0;
+  function setCurrentSection(key) {
+    navLinks.forEach((link) => {
+      if (link.getAttribute("data-cxf-nav") === key) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const key = link.getAttribute("data-cxf-nav");
+      const section = root.querySelector(`#fides-cxf-section-${key}`);
+      if (!section) return;
+      event.preventDefault();
+      if (section instanceof HTMLDetailsElement) section.open = true;
+      navLockUntil = Date.now() + 1200;
+      setCurrentSection(key);
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+      const focusTarget = section.querySelector(":scope > summary") || section.querySelector(".fides-cxf-overview__title");
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < navLockUntil) return;
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setCurrentSection(visible[0].target.getAttribute("data-cxf-section"));
+      },
+      { rootMargin: "0px 0px -60% 0px" }
+    );
+    root.querySelectorAll("[data-cxf-section]").forEach((section) => observer.observe(section));
+  }
+  setCurrentSection("overview");
+
+  const doneEl = root.querySelector("#fides-cxf-done");
+  const introEl = root.querySelector(".fides-cxf-intro");
+  function showConfirmation(ref) {
+    if (!doneEl) return;
+    doneEl.querySelector("#fides-cxf-done-title").textContent = mode === "update" ? "Update received" : "Listing received";
+    doneEl.querySelector("#fides-cxf-done-text").textContent =
+      mode === "update"
+        ? `We have received your proposed changes${ref ? ` for ${ref}` : ""}. They will be reviewed before publication; the current listing stays visible until the update is published.`
+        : `We have received your new wallet listing${ref ? ` (${ref})` : ""}. It will be reviewed before publication and appears in the catalog once published.`;
+    const doneOverview = root.querySelector("#fides-cxf-done-overview");
+    if (doneOverview && overviewUrl) doneOverview.setAttribute("href", overviewUrl);
+    form.hidden = true;
+    if (introEl) introEl.hidden = true;
+    doneEl.hidden = false;
+    doneEl.focus();
+    window.scrollTo(0, 0);
+  }
+  const doneAgain = root.querySelector("#fides-cxf-done-again");
+  if (doneAgain) {
+    doneAgain.addEventListener("click", () => {
+      doneEl.hidden = true;
+      form.hidden = false;
+      if (introEl) introEl.hidden = false;
+      if (mode === "create") {
+        form.reset();
+        selectedOrgId = "";
+        selectedOrgLabel = "";
+        showOrgSelectionUi();
+      } else {
+        resetUpdateSelection();
+      }
+    });
+  }
+  const cancelBtn = root.querySelector("[data-cxf-cancel]");
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      resetUpdateSelection();
+    });
+  }
+
   form.addEventListener(
     "invalid",
     (event) => {
@@ -1904,6 +2535,7 @@
       const target = event.target;
       if (!(target instanceof HTMLElement)) return;
       target.classList.remove("fides-form-field-invalid");
+      target.removeAttribute("aria-invalid");
       const row = target.closest(
         ".fides-form-row--invalid, .fides-form-choices--invalid, .fides-linked-field--invalid, .fides-consent--invalid"
       );
@@ -1997,12 +2629,8 @@
         return;
       }
       const ref = json.itemId || json.id || payload.id;
-      setMessage(
-        mode === "update"
-          ? `Update proposal received${ref ? ` for ${ref}` : ""}. It will be reviewed before publication.`
-          : `Submission received${ref ? ` (${ref})` : ""}. It will be reviewed before publication.`,
-        "success"
-      );
+      setMessage("", "");
+      showConfirmation(ref);
       if (mode === "create") {
         form.reset();
         selectedOrgId = "";
@@ -2164,6 +2792,9 @@
     setTimeout(() => document.addEventListener("click", close, true), 0);
   }
 
+  const INFO_ICON =
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4.2M8 4.6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
   function initFormVocabularyInfo(containerEl) {
     if (!vocabulary) return;
     hideVocabularyPopup();
@@ -2172,16 +2803,22 @@
       const fieldKey = groupEl.getAttribute("data-vocab-field") || "";
       const vocabKey = FORM_FIELD_TO_VOCAB[fieldKey] || fieldKey;
       if (!vocabulary[vocabKey]) return;
-      const labelEl = groupEl.querySelector(":scope > .fides-form-label");
+      const labelEl = groupEl.querySelector(":scope > .fides-form-label, :scope > label");
       if (!labelEl) return;
 
       const infoBtn = document.createElement("button");
       infoBtn.type = "button";
       infoBtn.className = "fides-vocab-info";
       infoBtn.dataset.group = vocabKey;
-      infoBtn.setAttribute("aria-label", "Show help for this field");
+      infoBtn.setAttribute("aria-haspopup", "dialog");
+      const fieldName = (labelEl.textContent || "this field").replace(/\s*\*$/, "").trim();
+      const spoken =
+        fieldName.length > 1 && fieldName[1] === fieldName[1].toUpperCase()
+          ? fieldName
+          : fieldName.charAt(0).toLowerCase() + fieldName.slice(1);
+      infoBtn.setAttribute("aria-label", "Definition of " + spoken);
       infoBtn.setAttribute("title", "Show help");
-      infoBtn.textContent = "i";
+      infoBtn.innerHTML = INFO_ICON;
       infoBtn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();

@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.16.8
+Stable tag: 2.17.4
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,59 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.17.4 =
+* EUDI Registry data older than its NextUpdate, or not successfully checked for 48 hours, is shown as Update delayed even when the cached catalog still says current. Suspension and withdrawal stay visible.
+
+= 2.17.3 =
+* EUDI Registry panel keeps 16px inner spacing. Functionality marks use the round Interop Profiles icons. Registry and landscape source lines share the same type, colour and short date.
+
+= 2.17.2 =
+* EUDI Registry and EUDI landscape on the wallet page follow the compact catalog layout. Functionalities and registration details start closed. KPI labels use the singular form for one result.
+* Sign-in keeps every query parameter of the wallet return URL.
+
+= 2.17.1 =
+* EUDI register section: explanations for certified, suspended and withdrawn entries; a suspended certification is no longer shown with the status of the candidate version.
+
+= 2.17.0 =
+* European Commission EUDI Wallet registers: "European Digital Identity Wallet" section on the wallet page, EUDI Candidate and EUDI Certified badges and quick filters. Shown only for wallets with `eudiRegistry` data in the catalog. English and Dutch strings.
+* Fix: selecting a quick filter no longer stops the filter chips from updating.
+
+= 2.16.18 =
+* Logged-out Add and Update forms show a compact sign-in card. The Organizations catalog button opens /organizations/ on this site.
+
+= 2.16.17 =
+* Below 1024px the overview hides Add a wallet and Update a wallet and shows a short note to use a desktop or laptop. Organizations catalog stays available. Contribute buttons stay on one row when they fit and otherwise stack at the same width.
+
+= 2.16.16 =
+* The overview hides its generated Add or update card and About this catalog when the page has [fides_catalog_contribute] or [fides_catalog_about]. Without those shortcodes the previous closing stays.
+
+= 2.16.15 =
+* The overview Learn more link can be set with the shortcode attribute learn, on desktop and mobile. Without that attribute the existing Learn destination stays in use.
+* When the overview has editorial text between the shortcode tags, the catalog disclaimer stays available under About this catalog.
+* cross_url stays optional and empty by default, so the other wallet catalog is linked only when that attribute is set.
+
+= 2.16.14 =
+* Wallet records link the provider and list linked use cases from the installed organization and use case catalogs, also when those catalogs still run their previous version.
+* Country codes are shown as country names without the new organization catalog. An unreadable use case source no longer says that no use cases are linked.
+
+= 2.16.13 =
+* Wallet overviews, records and forms use the 1440px frame of the design instead of the theme content width.
+
+= 2.16.12 =
+* White content area between header and footer on wallet pages; the header area keeps the theme colour.
+* Add and update forms: one introduction and one H1 in every state; form sections use H2.
+* A corrected form field is no longer marked invalid for screen readers.
+
+= 2.16.11 =
+* New overview: existing ?profile= and ?eudi=1 deeplinks filter again.
+
+= 2.16.10 =
+* Wallet detail page: eIDAS trust services wrap inside their specification block.
+* Wallet detail page: screenshot screen reader texts no longer widen the page.
+
+= 2.16.9 =
+* Interop profile names on the wallet detail page link to Interop Profiles when that plugin is active.
 
 = 2.16.8 =
 * Sync shared catalog UI (tiles 1.13.76): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.
