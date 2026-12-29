@@ -31,13 +31,16 @@ export function preferCheckout(
   const withIdentity = (wallet: NormalizedWallet, identity: NormalizedWallet): NormalizedWallet =>
     ({ ...wallet, catalogUrl: identity.catalogUrl, source: 'github' }) as NormalizedWallet;
 
+  const checkoutIds = new Set(checkout.filter((wallet) => folderOf(wallet)).map((wallet) => wallet.id));
   const paired = new Set<string>();
-  const alignedGithub = github.map((remote) => {
+  const alignedGithub = github.flatMap((remote) => {
     const key = keyOf(remote);
     const own = key ? local.get(key) : undefined;
-    if (!own) return remote;
+    // Wallet ids are unique. The same id elsewhere in the checkout means the record moved to another
+    // organization or folder, so the older GitHub copy must not bring back a second one.
+    if (!own) return key && checkoutIds.has(remote.id) ? [] : [remote];
     paired.add(key!);
-    return withIdentity(own, remote);
+    return [withIdentity(own, remote)];
   });
   const rest = checkout.flatMap((wallet) => {
     const key = keyOf(wallet);
