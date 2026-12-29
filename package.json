@@ -12,6 +12,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "crawl": "tsx src/crawler/index.ts",
+    "crawl:dry-run": "tsx src/crawler/index.ts --dry-run",
     "crawl:local-community": "FIDES_WALLET_SKIP_GITHUB_CRAWL=1 tsx src/crawler/index.ts",
     "sync-local": "bash scripts/sync-plugin-local.sh",
     "crawl:sync": "npm run crawl:local-community && npm run sync-local",
@@ -30,7 +31,8 @@
     "test:schema": "node --import tsx --test src/wallet-catalog-schema.test.ts",
     "test:migrate": "node --import tsx --test src/migrate-wallet-catalog-v1-to-v2.test.ts",
     "test:catalog-discovery": "node --test tests/js/catalog-discovery.test.mjs",
-    "test": "npm run test:import && npm run test:schema && npm run test:migrate && npm run test:catalog-discovery"
+    "test": "npm run test:import && npm run test:schema && npm run test:migrate && npm run test:catalog-discovery && npm run test:eudi-registry",
+    "test:eudi-registry": "node --import tsx --test src/eudi-registry.test.ts src/eudi-signer-trust.test.ts src/eudi-publication.test.ts"
   },
   "dependencies": {
     "ajv": "^8.12.0",

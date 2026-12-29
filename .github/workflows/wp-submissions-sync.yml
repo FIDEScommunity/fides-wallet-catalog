@@ -43,17 +43,29 @@ jobs:
       - name: Validate catalog files
         run: npm run validate
 
+      # Exit 2 means: published, but a register source failed and its earlier data was kept.
+      # WordPress submissions are still committed; the job fails at the end. See crawl.yml.
       - name: Rebuild aggregated data
+        id: crawl
         env:
+          FIDES_EUDI_REGISTRY_SYNC: ${{ vars.EUDI_REGISTRY_SYNC || '1' }}
           # Use the checkout working tree only — remote main still has the pre-push
           # community-catalog state until this job commits (GitHub crawl would re-import pruned wallets).
           FIDES_WALLET_SKIP_GITHUB_CRAWL: '1'
-        run: npm run crawl
+        run: |
+          set +e
+          npm run crawl
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
 
       - name: Check for changes
         id: changes
         run: |
-          if [ -n "$(git status --porcelain community-catalogs/ data/aggregated.json data/wallet-history-state.json data/wp-submission-state.json)" ]; then
+          if [ -n "$(git status --porcelain community-catalogs/ data/aggregated.json data/eudi-registry-sync-report.json data/wallet-history-state.json data/wp-submission-state.json)" ]; then
             echo "changed=true" >> $GITHUB_OUTPUT
           else
             echo "changed=false" >> $GITHUB_OUTPUT
@@ -65,7 +77,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add community-catalogs/ data/aggregated.json data/wallet-history-state.json data/wp-submission-state.json
+          git add community-catalogs/ data/aggregated.json data/eudi-registry-sync-report.json data/wallet-history-state.json data/wp-submission-state.json
           git commit -m "chore: sync WordPress wallet submissions [skip ci]"
           git push
 
@@ -87,3 +99,10 @@ jobs:
             --data-urlencode "type=${CATALOG_TYPE}" \
             -w '\nHTTP %{http_code}\n' \
             || echo "WP invalidate failed (non-fatal; production has cache TTL fallback)"
+
+      - name: EUDI registry verification
+        if: always() && steps.crawl.outputs.exit_code == '2'
+        run: |
+          cat .crawl-candidate/publication-decision.json
+          echo "::error::EUDI register verification failed. Earlier verified register data was kept; see the sync report."
+          exit 1

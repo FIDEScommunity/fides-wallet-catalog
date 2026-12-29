@@ -1,3 +1,4 @@
+import type { EudiRegistryEnrichment, EudiRegistrySource } from '../src/types/eudiRegistry.js';
 // Types for the FIDES Wallet Catalog (HTTP API bundle).
 // Keep in sync with src/types/wallet.ts (duplicated for Vercel helpers in lib/).
 
@@ -209,6 +210,8 @@ export interface NormalizedWallet extends Wallet {
   firstSeenAt?: string;
   source?: 'local' | 'github' | 'did'; // Where the catalog was fetched from
   eudiTracker?: EudiTrackerEnrichment;
+  /** European Commission register data (aggregated output only). */
+  eudiRegistry?: EudiRegistryEnrichment;
 }
 
 // Registry entry for registered providers
@@ -226,6 +229,8 @@ export interface RegistryEntry {
 export interface AggregatedCatalog {
   wallets: NormalizedWallet[];
   providers: WalletProvider[];
+  eudiRegistrySources?: EudiRegistrySource[];
+  eudiRegistrySync?: { awlSequence?: number; awlHash?: string; lastSuccessfulSyncAt?: string };
   lastUpdated: string;
   stats: {
     totalWallets: number;

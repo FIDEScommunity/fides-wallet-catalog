@@ -1,0 +1,38 @@
+{
+  "solutions": [
+    {
+      "countryCode": "LU",
+      "solutionId": "LU Wallet",
+      "wallet": "org:luxembourg:national-eudi-wallet-luxembourg",
+      "state": "confirmed",
+      "verifiedAt": "2026-12-28",
+      "evidence": ["https://walletz.lu"]
+    },
+    {
+      "countryCode": "FI",
+      "solutionId": "FI-DVV-WALLET-01",
+      "wallet": "org:finland:national-eudi-wallet-finland",
+      "state": "confirmed",
+      "verifiedAt": "2026-12-28",
+      "evidence": ["https://dvv.fi/en/european-digital-identity-wallet"]
+    },
+    {
+      "countryCode": "ES",
+      "solutionId": "CARTERA-DIGITAL",
+      "wallet": "org:spain:cartera-digital-beta",
+      "state": "pending",
+      "note": "Continuity between Cartera Digital Beta and the registered solution is probable but not confirmed."
+    },
+    {
+      "countryCode": "HR",
+      "solutionId": "HR-MPUDT-WALLET-01",
+      "wallet": null,
+      "state": "unresolved",
+      "note": "Not shown to be the same product as Certilia Wallet."
+    }
+  ],
+  "providers": {
+    "NTRFI-0245437-2": "org:digital-and-population-data-services-agency",
+    "VATES-Q2826004J": "org:fabrica-nacional-de-moneda-y-timbre-real-casa-de-la-moneda-entidad-publica-empre"
+  }
+}
