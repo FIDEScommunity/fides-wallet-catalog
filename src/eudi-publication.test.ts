@@ -13,6 +13,7 @@ import { after, before, describe, it } from 'node:test';
 import { createTestPki } from '../tests/helpers/eudiTestPki.js';
 import { preferCheckout } from './crawler/checkoutPrecedence.js';
 import { AWL_URL, SOURCES, enrichWalletsWithEudiRegistry, type EudiImportOptions } from './crawler/eudiRegistryEnrichment.js';
+import { createOcspSession } from './crawler/eudiOcsp.js';
 import { checkSignerTrust, type TrustStore } from './crawler/eudiSignerTrust.js';
 import { EXIT_CODE, decidePublication, publishCandidate, type PublicationAction } from './crawler/publication.js';
 import type { EudiSourceKey } from './types/eudiRegistry.js';
@@ -131,7 +132,7 @@ async function crawlOnce(root: string, setup: Setup = {}, dryRun = false) {
     fetchText: documents(setup.fetch),
     pinnedSigners: signers,
     signerTrust: (certificate: X509Certificate) =>
-      checkSignerTrust(certificate, { trustStore: (setup.trustStore ?? pki.store)(), openssl: pki.openssl }),
+      checkSignerTrust(certificate, { trustStore: (setup.trustStore ?? pki.store)(), openssl: pki.openssl, ocsp: createOcspSession({ sleep: async () => {} }) }),
     enabled: setup.enabled ?? true,
   };
   const result = await enrichWalletsWithEudiRegistry(wallets, path.join(root, 'data/aggregated.json'), options, path.join(root, 'data/eudi-registry-wallet-map.json'));

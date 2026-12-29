@@ -21,10 +21,12 @@ on:
       - 'community-catalogs/**/wallet-catalog.json'
       - 'data/eudi-registry-wallet-map.json'
 
-# One crawl writes aggregated.json. A second run waits instead of overlapping the commit.
+# The crawl and the WordPress submission sync both write aggregated.json. They share one queue, so they never
+# overlap and a waiting run is not replaced by a newer one.
 concurrency:
   group: wallet-catalog-crawl
   cancel-in-progress: false
+  queue: max
 
 jobs:
   crawl:
@@ -42,6 +44,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # A run that waited in the queue must start from the branch as it is now, not from the commit that queued it.
+          ref: ${{ github.ref_name }}
           # Full history needed so the crawler can use git log for accurate lastUpdated per catalog file
           fetch-depth: 0
       

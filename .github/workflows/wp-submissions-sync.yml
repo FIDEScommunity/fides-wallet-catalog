@@ -15,6 +15,12 @@ on:
     paths:
       - 'data/wp-export/wallet.json'
 
+# Same queue as crawl.yml: both workflows write aggregated.json.
+concurrency:
+  group: wallet-catalog-crawl
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   sync-wp-submissions:
     if: github.repository == 'FIDEScommunity/fides-wallet-catalog'
@@ -24,6 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v6
