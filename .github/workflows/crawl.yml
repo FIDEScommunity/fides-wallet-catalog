@@ -12,6 +12,15 @@ on:
         description: 'Test the full sync without commit, push, cache invalidation or changed files'
         type: boolean
         default: false
+      mode:
+        description: 'crawl, or maintenance without a crawl or commit'
+        type: choice
+        default: crawl
+        options:
+          - crawl
+          - diagnose      # compare the transports from this runner; changes nothing
+          - verify-cache  # does the public site show the published data? changes nothing
+          - sync-cache    # refresh WordPress and page caches for the published data again
   
   # Also run when catalogs are updated (to immediately reflect changes)
   push:
@@ -34,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     
     # Only run on main repository, not on forks
-    if: github.repository == 'FIDEScommunity/fides-wallet-catalog'
+    if: github.repository == 'FIDEScommunity/fides-wallet-catalog' && (!inputs.mode || inputs.mode == 'crawl')
     
     permissions:
       contents: write
@@ -66,6 +75,8 @@ jobs:
         env:
           # Set the repository variable EUDI_REGISTRY_SYNC to 0 to keep the catalog crawl and skip register updates.
           FIDES_EUDI_REGISTRY_SYNC: ${{ vars.EUDI_REGISTRY_SYNC || '1' }}
+          # Empty keeps the default order (curl, openssl). Set the variable to change it without a code change.
+          FIDES_OCSP_TRANSPORTS: ${{ vars.OCSP_TRANSPORTS }}
           FIDES_CRAWL_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: |
           set +e
@@ -107,9 +118,12 @@ jobs:
           git push
 
       # Runs after the push. It sends the hash and commit of what was published, so WordPress loads exactly that
-      # file, confirms it and purges the page cache. A failed refresh fails the job; nothing is published again.
+      # file, confirms it, purges the page cache and checks the public pages. A failed refresh fails the job;
+      # nothing is published again. It also runs without data changes, so a missed refresh is repaired by the
+      # next daily run at the latest.
       - name: Refresh WordPress and page caches
-        if: success() && !inputs.dry_run && steps.changes.outputs.changed == 'true'
+        if: success() && !inputs.dry_run && github.ref_name == 'main'
+        timeout-minutes: 20
         env:
           WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
           WP_INVALIDATE_SECRET: ${{ secrets.WP_INVALIDATE_SECRET }}
@@ -122,3 +136,61 @@ jobs:
           cat .crawl-candidate/publication-decision.json
           echo "::error::EUDI register verification failed. Earlier verified register data was kept; see the sync report."
           exit 1
+
+  # Compares how this runner reaches the OCSP responder and the WordPress endpoint. Nothing is changed: the OCSP
+  # requests are read-only and the WordPress requests carry no valid secret, so WordPress refuses them.
+  diagnose:
+    name: Transport diagnostics
+    runs-on: ubuntu-latest
+    if: github.repository == 'FIDEScommunity/fides-wallet-catalog' && inputs.mode == 'diagnose'
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - run: npm ci
+      - name: Compare OCSP transports
+        run: npm run diagnose:ocsp -- --rounds 3 --json ocsp-diagnostics.json
+      - name: Reach the cache endpoint without changing anything
+        if: always()
+        env:
+          WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
+        run: node scripts/diagnose-wp-cache.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transport-diagnostics
+          path: ocsp-diagnostics.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  # No crawl and no commit: only the cache of the latest published aggregated.json. Safe to repeat. Stops when
+  # a newer publication exists. It waits in the same queue as the publishing runs.
+  cache:
+    name: Cache recovery
+    runs-on: ubuntu-latest
+    if: github.repository == 'FIDEScommunity/fides-wallet-catalog' && (inputs.mode == 'sync-cache' || inputs.mode == 'verify-cache')
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Refresh and check WordPress and page caches
+        timeout-minutes: 20
+        env:
+          WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
+          WP_INVALIDATE_SECRET: ${{ inputs.mode == 'sync-cache' && secrets.WP_INVALIDATE_SECRET || '' }}
+          CACHE_VERIFY_ONLY: ${{ inputs.mode == 'verify-cache' && '1' || '0' }}
+          CACHE_REQUIRED: '1'
+          CATALOG_TYPE: wallet
+        run: node scripts/notify-wp-cache.mjs

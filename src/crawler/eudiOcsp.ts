@@ -1,10 +1,21 @@
 /**
- * OCSP over HTTP with bounded retries. OpenSSL builds the request and verifies the answer; the transport is done here
- * so that timeouts, unreachable responders, HTTP status codes and Retry-After can be told apart.
+ * OCSP over HTTP with bounded retries. OpenSSL builds the request and verifies the answer; the bytes are moved by
+ * the transports in eudiOcspTransports.ts. A retry also changes which transport talks to which address, so one HTTP
+ * client with a problem cannot fail the whole check.
  *
  * Only transport problems are retried. A response that arrived and was refused (signature, responder, expiry, status)
  * or that says "revoked" is final. A session shares one check per certificate and issuer within a crawl.
  */
+
+import {
+  defaultOcspTransports,
+  OcspTransportError,
+  type NamedOcspTransport,
+  type OcspHttpResponse,
+  type OcspTransport,
+} from './eudiOcspTransports.js';
+
+export type { OcspHttpResponse, OcspTransport };
 
 export interface OcspRetryPolicy {
   maxAttempts: number;
@@ -27,14 +38,6 @@ export const DEFAULT_OCSP_POLICY: OcspRetryPolicy = {
   checkBudgetMs: 150_000,
   totalBudgetMs: 240_000,
 };
-
-export interface OcspHttpResponse {
-  status: number;
-  retryAfter?: string;
-  body: Buffer;
-}
-
-export type OcspTransport = (url: string, request: Buffer, timeoutMs: number) => Promise<OcspHttpResponse>;
 
 /** What one received response means. `retry` is only for a responder that asks to come back later. */
 export type OcspVerdict =
@@ -64,7 +67,10 @@ export interface OcspResult {
 
 export interface OcspSessionOptions {
   policy?: Partial<OcspRetryPolicy>;
+  /** A single transport (tests). */
   transport?: OcspTransport;
+  /** Transports to rotate over. */
+  transports?: NamedOcspTransport[];
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
   clock?: () => number;
@@ -85,20 +91,21 @@ export interface OcspSession {
 }
 
 const TRANSIENT_HTTP = new Set([408, 425, 429, 500, 502, 503, 504]);
-const MAX_RESPONSE_BYTES = 1024 * 1024;
+const FAILURE_TEXT = {
+  dns: 'OCSP responder name could not be resolved',
+  connect: 'OCSP responder connection failed',
+  tls: 'OCSP responder TLS failure',
+  timeout: 'OCSP request timed out',
+  http: 'OCSP responder HTTP failure',
+  'invalid-response': 'OCSP responder sent something that is not an OCSP response',
+  network: 'OCSP responder unreachable (network error)',
+} as const;
 
-export const httpOcspTransport: OcspTransport = async (url, request, timeoutMs) => {
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/ocsp-request', accept: 'application/ocsp-response' },
-    body: new Uint8Array(request),
-    redirect: 'manual',
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  const body = Buffer.from(await response.arrayBuffer());
-  if (body.length > MAX_RESPONSE_BYTES) throw new Error('response too large');
-  return { status: response.status, retryAfter: response.headers.get('retry-after') ?? undefined, body };
-};
+function describeFailure(error: unknown): string {
+  if (error instanceof OcspTransportError) return `${FAILURE_TEXT[error.kind]} (${error.message})`;
+  const name = (error as Error).name;
+  return name === 'TimeoutError' || name === 'AbortError' ? FAILURE_TEXT.timeout : FAILURE_TEXT.network;
+}
 
 /** Seconds or an HTTP date. */
 export function retryAfterMs(value: string | undefined, now: number): number {
@@ -110,7 +117,7 @@ export function retryAfterMs(value: string | undefined, now: number): number {
 
 export function createOcspSession(options: OcspSessionOptions = {}): OcspSession {
   const policy: OcspRetryPolicy = { ...DEFAULT_OCSP_POLICY, ...options.policy };
-  const transport = options.transport ?? httpOcspTransport;
+  const transports = options.transports ?? (options.transport ? [{ name: 'custom', send: options.transport }] : defaultOcspTransports());
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   const random = options.random ?? Math.random;
   const clock = options.clock ?? Date.now;
@@ -137,19 +144,19 @@ export function createOcspSession(options: OcspSessionOptions = {}): OcspSession
       record.attempts = attempt;
       let transient = false;
       let retryAfter = 0;
-      for (const url of input.urls) {
+      for (const [index, url] of input.urls.entries()) {
         const remaining = deadline - clock();
         if (remaining <= 0) break;
-        const host = new URL(url).protocol.replace(':', '');
+        const transport = transports[(attempt - 1 + index) % transports.length]!;
+        const via = `${transport.name} ${new URL(url).protocol.replace(':', '')}`;
         record.requests++;
         let response: OcspHttpResponse;
         try {
-          response = await transport(url, request, Math.min(policy.requestTimeoutMs, remaining));
+          response = await transport.send(url, request, Math.min(policy.requestTimeoutMs, remaining));
         } catch (error) {
-          const name = (error as Error).name;
-          problem = name === 'TimeoutError' || name === 'AbortError' ? 'OCSP request timed out' : 'OCSP responder unreachable (network error)';
+          problem = describeFailure(error);
           transient = true;
-          record.failures.push(`attempt ${attempt} ${host}: ${problem}`);
+          record.failures.push(`attempt ${attempt} ${via}: ${problem}`);
           continue;
         }
         if (response.status !== 200) {
@@ -158,7 +165,7 @@ export function createOcspSession(options: OcspSessionOptions = {}): OcspSession
             transient = true;
             retryAfter = Math.max(retryAfter, retryAfterMs(response.retryAfter, clock()));
           }
-          record.failures.push(`attempt ${attempt} ${host}: ${problem}`);
+          record.failures.push(`attempt ${attempt} ${via}: ${problem}`);
           continue;
         }
         const verdict = await input.interpret(response.body);
@@ -166,7 +173,7 @@ export function createOcspSession(options: OcspSessionOptions = {}): OcspSession
         if (verdict.kind === 'rejected') return finish('rejected', verdict.detail);
         problem = verdict.detail;
         transient = true;
-        record.failures.push(`attempt ${attempt} ${host}: ${problem}`);
+        record.failures.push(`attempt ${attempt} ${via}: ${problem}`);
       }
       if (!transient) return finish('rejected', problem);
       if (attempt === policy.maxAttempts) break;

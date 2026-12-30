@@ -56,6 +56,8 @@ jobs:
         id: crawl
         env:
           FIDES_EUDI_REGISTRY_SYNC: ${{ vars.EUDI_REGISTRY_SYNC || '1' }}
+          # Empty keeps the default order (curl, openssl). Set the variable to change it without a code change.
+          FIDES_OCSP_TRANSPORTS: ${{ vars.OCSP_TRANSPORTS }}
           # Use the checkout working tree only — remote main still has the pre-push
           # community-catalog state until this job commits (GitHub crawl would re-import pruned wallets).
           FIDES_WALLET_SKIP_GITHUB_CRAWL: '1'
@@ -88,10 +90,10 @@ jobs:
           git commit -m "chore: sync WordPress wallet submissions [skip ci]"
           git push
 
-      # Runs after the push. It sends the hash and commit of what was published, so WordPress loads exactly that
-      # file, confirms it and purges the page cache. A failed refresh fails the job; nothing is published again.
+      # Same step as in crawl.yml; see there.
       - name: Refresh WordPress and page caches
-        if: steps.changes.outputs.changed == 'true'
+        if: success() && github.ref_name == 'main'
+        timeout-minutes: 20
         env:
           WP_INVALIDATE_URL: ${{ vars.WP_INVALIDATE_URL }}
           WP_INVALIDATE_SECRET: ${{ secrets.WP_INVALIDATE_SECRET }}
