@@ -1259,10 +1259,10 @@
     "providerKey": "org:slovenia",
     "walletId": "national-eudi-wallet-slovenia"
   },
-  "org:spain:cartera-digital-beta": {
-    "firstSeenAt": "2024-01-01T00:00:00.000Z",
+  "org:agencia-estatal-de-administracion-digital:cartera-digital-beta": {
+    "firstSeenAt": "2026-01-07T19:19:39.000Z",
     "lastSeenAt": "2026-12-20T06:45:34.123Z",
-    "providerKey": "org:spain",
+    "providerKey": "org:agencia-estatal-de-administracion-digital",
     "walletId": "cartera-digital-beta"
   },
   "org:sphereon:sphereon-wallet": {
@@ -1463,11 +1463,17 @@
     "providerKey": "org:credenco",
     "walletId": "credenco-wallet"
   },
-  "org:croatia:certilia-wallet": {
+  "org:akd-d-o-o:certilia-wallet": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
     "lastSeenAt": "2026-12-20T06:45:33.836Z",
-    "providerKey": "org:croatia",
+    "providerKey": "org:akd-d-o-o",
     "walletId": "certilia-wallet"
+  },
+  "org:croatia:national-eudi-wallet-croatia": {
+    "firstSeenAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "providerKey": "org:croatia",
+    "walletId": "national-eudi-wallet-croatia"
   },
   "org:georgia:national-eudi-wallet-georgia": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
