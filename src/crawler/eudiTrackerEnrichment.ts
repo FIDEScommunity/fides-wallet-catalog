@@ -39,41 +39,10 @@ interface IGrantPayload {
   countries?: IGrantCountry[];
 }
 
-/**
- * The tracker describes a country. Where its text is about another product than the mapped wallet,
- * the fields are left out so the page shows them as unknown; nothing is filled in instead.
- */
-export interface TrackerOverride {
-  /** Fields that are never taken from the tracker for this wallet. */
-  omit?: (keyof EudiTrackerEnrichment)[];
-  /** Names of the other product and its provider. Any text or source naming them is dropped, also after upstream edits. */
-  excludeTerms?: string[];
-  reason?: string;
-}
-
 interface WalletMapFile {
   mappings?: Record<string, string>;
-  overrides?: Record<string, TrackerOverride>;
-}
-
-export function applyTrackerOverride(
-  tracker: EudiTrackerEnrichment,
-  override: TrackerOverride | undefined
-): EudiTrackerEnrichment {
-  if (!override) return tracker;
-  const terms = (override.excludeTerms ?? []).filter(Boolean)
-    .map((term) => new RegExp(`(^|[^\\p{L}\\p{N}])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'iu'));
-  const names = (value: unknown): boolean => typeof value === 'string' && terms.some((term) => term.test(value));
-  const result: Record<string, unknown> = { ...tracker };
-  for (const [field, value] of Object.entries(result)) {
-    if (names(value)) delete result[field];
-    else if (Array.isArray(value)) {
-      const kept = value.filter((item) => (typeof item === 'string' ? !names(item) : !Object.values(item as object).some(names)));
-      result[field] = kept.length ? kept : undefined;
-    }
-  }
-  for (const field of override.omit ?? []) delete result[field];
-  return result as unknown as EudiTrackerEnrichment;
+  /** orgId:walletId → reason. These wallets never get tracker data, even if a mapping is added again. */
+  excluded?: Record<string, string>;
 }
 
 function walletKey(wallet: NormalizedWallet): string {
@@ -131,24 +100,20 @@ function countryToEnrichment(
   };
 }
 
-async function loadWalletMap(): Promise<{ map: Map<string, string>; overrides: Record<string, TrackerOverride> }> {
+async function loadWalletMap(): Promise<Map<string, string>> {
   const map = new Map<string, string>();
   if (!existsSync(MAP_PATH)) {
     console.warn(`  iGrant map not found: ${MAP_PATH}`);
-    return { map, overrides: {} };
+    return map;
   }
   const raw = await fs.readFile(MAP_PATH, 'utf-8');
   const parsed = JSON.parse(raw) as WalletMapFile;
   for (const [key, iso] of Object.entries(parsed.mappings || {})) {
-    if (typeof iso === 'string' && iso.length === 2) {
+    if (typeof iso === 'string' && iso.length === 2 && !parsed.excluded?.[key]) {
       map.set(key, iso.toUpperCase());
     }
   }
-  const overrides = parsed.overrides ?? {};
-  for (const key of Object.keys(overrides)) {
-    if (!map.has(key)) console.warn(`  iGrant override without mapping: ${key}`);
-  }
-  return { map, overrides };
+  return map;
 }
 
 async function fetchIGrantPayload(): Promise<IGrantPayload | null> {
@@ -168,7 +133,7 @@ async function fetchIGrantPayload(): Promise<IGrantPayload | null> {
 export async function enrichWalletsWithEudiTracker(
   wallets: NormalizedWallet[]
 ): Promise<NormalizedWallet[]> {
-  const { map: walletMap, overrides } = await loadWalletMap();
+  const walletMap = await loadWalletMap();
   const payload = await fetchIGrantPayload();
   if (!payload?.countries?.length) {
     console.log('  Skipping iGrant enrichment (tracker unavailable)');
@@ -197,7 +162,7 @@ export async function enrichWalletsWithEudiTracker(
     matched += 1;
     return {
       ...wallet,
-      eudiTracker: applyTrackerOverride(countryToEnrichment(country, payload, fetchedAt), overrides[walletKey(wallet)]),
+      eudiTracker: countryToEnrichment(country, payload, fetchedAt),
     };
   });
 

@@ -28,9 +28,10 @@ const wallet = (orgId: string, id: string): NormalizedWallet =>
 const wallets = [
   wallet('org:luxembourg', 'national-eudi-wallet-luxembourg'),
   wallet('org:finland', 'national-eudi-wallet-finland'),
-  wallet('org:spain', 'cartera-digital-beta'),
-  wallet('org:croatia', 'certilia-wallet'),
+  wallet('org:agencia-estatal-de-administracion-digital', 'cartera-digital-beta'),
+  wallet('org:akd-d-o-o', 'certilia-wallet'),
   wallet('org:acme', 'commercial-wallet'),
+  wallet('org:croatia', 'national-eudi-wallet-croatia'),
 ];
 const byId = (list: NormalizedWallet[], id: string) => list.find((w) => w.id === id)!;
 const source = <T extends { key: EudiSourceKey }>(list: T[], key: EudiSourceKey) => list.find((s) => s.key === key)!;
@@ -91,7 +92,9 @@ describe('EUDI registry import (captured official lists)', () => {
     const sources = await importEudiRegistry([], { now: NOW, fetchText: fetchReal, signerTrust: trustOk });
     const out = applyEudiRegistry(wallets, sources, map);
     assert.deepEqual(out.filter((w) => w.eudiRegistry).map((w) => w.id),
-      ['national-eudi-wallet-luxembourg', 'national-eudi-wallet-finland']);
+      ['national-eudi-wallet-luxembourg', 'national-eudi-wallet-finland', 'cartera-digital-beta', 'national-eudi-wallet-croatia']);
+    // Certilia Wallet is not the registered Croatian solution.
+    assert.equal(byId(out, 'certilia-wallet').eudiRegistry, undefined);
     assert.deepEqual(byId(out, 'commercial-wallet'), wallets[4]);
 
     const lu = byId(out, 'national-eudi-wallet-luxembourg').eudiRegistry!;
