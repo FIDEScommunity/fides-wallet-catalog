@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-30T06:30:58.617Z",
-  "startedAt": "2026-12-30T06:30:55.386Z",
-  "durationMs": 3230,
+  "generatedAt": "2026-12-30T13:24:48.643Z",
+  "startedAt": "2026-12-30T13:24:46.229Z",
+  "durationMs": 2413,
   "syncEnabled": true,
-  "lastSuccessfulSyncAt": "2026-12-30T06:30:58.617Z",
+  "lastSuccessfulSyncAt": "2026-12-30T13:24:48.643Z",
   "revocationChecks": [
     {
       "certificate": "EUROPEAN COMMISSION (236103f03a8031ae)",
       "outcome": "good",
       "attempts": 1,
       "requests": 1,
-      "durationMs": 1060,
+      "durationMs": 894,
       "reused": 0,
       "failures": []
     },
@@ -19,7 +19,7 @@
       "outcome": "good",
       "attempts": 1,
       "requests": 1,
-      "durationMs": 672,
+      "durationMs": 392,
       "reused": 0,
       "failures": []
     }
@@ -28,10 +28,7 @@
     "awlSequence": 2,
     "awlHash": "6b05117132208a1e6831252572faf2c1986c06c1db77430c7a0eb503e37a96f5"
   },
-  "newVersions": [
-    "cartera-digital-beta: candidate 1.0",
-    "national-eudi-wallet-croatia: candidate v0.1"
-  ],
+  "newVersions": [],
   "unmappedProviders": [
     "Centre des technologies de l'information de l'État (VATLU-10889245)"
   ],
@@ -104,10 +101,7 @@
   "certifiedSolutions": 0,
   "linkedWallets": 4,
   "unmappedSolutions": [],
-  "statusChanges": [
-    "cartera-digital-beta: newly linked as candidate",
-    "national-eudi-wallet-croatia: newly linked as candidate"
-  ],
+  "statusChanges": [],
   "staleSources": [],
   "warnings": [],
   "verificationFailed": false
