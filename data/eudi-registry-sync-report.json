@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-29T23:09:04.380Z",
-  "startedAt": "2026-12-29T23:09:01.548Z",
-  "durationMs": 2831,
+  "generatedAt": "2026-12-30T06:30:58.617Z",
+  "startedAt": "2026-12-30T06:30:55.386Z",
+  "durationMs": 3230,
   "syncEnabled": true,
-  "lastSuccessfulSyncAt": "2026-12-29T23:09:04.380Z",
+  "lastSuccessfulSyncAt": "2026-12-30T06:30:58.617Z",
   "revocationChecks": [
     {
       "certificate": "EUROPEAN COMMISSION (236103f03a8031ae)",
       "outcome": "good",
       "attempts": 1,
       "requests": 1,
-      "durationMs": 1162,
+      "durationMs": 1060,
       "reused": 0,
       "failures": []
     },
@@ -19,7 +19,7 @@
       "outcome": "good",
       "attempts": 1,
       "requests": 1,
-      "durationMs": 210,
+      "durationMs": 672,
       "reused": 0,
       "failures": []
     }
@@ -28,16 +28,16 @@
     "awlSequence": 2,
     "awlHash": "6b05117132208a1e6831252572faf2c1986c06c1db77430c7a0eb503e37a96f5"
   },
-  "newVersions": [],
+  "newVersions": [
+    "cartera-digital-beta: candidate 1.0",
+    "national-eudi-wallet-croatia: candidate v0.1"
+  ],
   "unmappedProviders": [
     "Centre des technologies de l'information de l'État (VATLU-10889245)"
   ],
   "disappearedRegistrations": [],
   "suspendedOrWithdrawn": [],
-  "mappingIssues": [
-    "ES CARTERA-DIGITAL: pending",
-    "HR HR-MPUDT-WALLET-01: unresolved"
-  ],
+  "mappingIssues": [],
   "sources": [
     {
       "key": "candidateWallets",
@@ -102,16 +102,13 @@
   ],
   "candidateSolutions": 4,
   "certifiedSolutions": 0,
-  "linkedWallets": 2,
-  "unmappedSolutions": [
-    "ES CARTERA-DIGITAL",
-    "HR HR-MPUDT-WALLET-01"
+  "linkedWallets": 4,
+  "unmappedSolutions": [],
+  "statusChanges": [
+    "cartera-digital-beta: newly linked as candidate",
+    "national-eudi-wallet-croatia: newly linked as candidate"
   ],
-  "statusChanges": [],
   "staleSources": [],
-  "warnings": [
-    "mapping ES CARTERA-DIGITAL is pending",
-    "mapping HR HR-MPUDT-WALLET-01 is unresolved"
-  ],
+  "warnings": [],
   "verificationFailed": false
 }
