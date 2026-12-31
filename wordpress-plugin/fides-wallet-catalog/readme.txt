@@ -3,7 +3,7 @@ Contributors: fideslabs
 Tags: wallet, identity, eudi, digital identity, credentials, verifiable credentials
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 2.17.8
+Stable tag: 2.17.9
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -108,6 +108,9 @@ Yes, this plugin is open source under the Apache-2.0 license and completely free
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 2.17.9 =
+* Overview pagination: an unfiltered follow-on page (?catalog_page=2) is indexable and has its own canonical and og:url. Search, filter and sort addresses stay noindex. Needs FIDES Community Tools Tiles 1.13.90.
 
 = 2.17.8 =
 * Personal wallet page: landscape images now follow the screenshots in the same carousel, instead of appearing in a separate gallery below it. They keep their own ratio and are not cropped.

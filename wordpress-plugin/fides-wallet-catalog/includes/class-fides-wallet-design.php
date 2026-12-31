@@ -197,6 +197,8 @@ final class Fides_Wallet_Design {
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
         add_filter('pre_get_document_title', array(__CLASS__, 'filter_document_title'), 30);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
+        add_filter('wpseo_canonical', array(__CLASS__, 'filter_yoast_overview_url'), 100);
+        add_filter('wpseo_opengraph_url', array(__CLASS__, 'filter_yoast_overview_url'), 100);
         add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
     }
 
@@ -314,10 +316,47 @@ final class Fides_Wallet_Design {
 
     public static function filter_canonical($url, $post = null) {
         if (! self::on_detail_route()) {
-            return $url;
+            return self::with_overview_page($url);
         }
         $item = self::routed_record();
         return $item !== null ? self::detail_url((string) $item['id']) : '';
+    }
+
+    /** Yoast canonical and og:url of an overview follow the page number. */
+    public static function filter_yoast_overview_url($url) {
+        return self::on_detail_route() ? $url : self::with_overview_page($url);
+    }
+
+    /**
+     * URL of an unfiltered follow-on overview page (?catalog_page=2), which is its own canonical. '' for page 1, for
+     * filtered, searched or sorted URLs (they keep the plain overview) and on every other page. A page number past the
+     * end shows the last page, so it points there.
+     */
+    public static function overview_paged_url(): string {
+        if (! is_singular() || ! class_exists('Fides_CX_Shell')) {
+            return '';
+        }
+        $post = get_post();
+        if (! $post instanceof WP_Post
+            || ! preg_match('/\[fides_wallet_catalog\b[^\]]*\bdesign="pilot"[^\]]*\]/', (string) $post->post_content, $tag)
+        ) {
+            return '';
+        }
+        $plain = (string) get_permalink($post);
+        self::scope(preg_match('/\btype="organizational"/', $tag[0]) ? 'organizational' : 'personal');
+        $total = count(self::filter_items(self::items_of_type(self::$scope), self::requested_state()));
+        $url   = Fides_CX_Shell::overview_canonical_url($plain, 'catalog_page', (int) ceil($total / self::PAGE_SIZE));
+        return $url === $plain ? '' : $url;
+    }
+
+    /** Swaps the plain address of the current page for its page number; a canonical an editor typed is left alone. */
+    private static function with_overview_page($url) {
+        $paged = self::overview_paged_url();
+        if ($paged === '' || ! is_string($url) || $url === ''
+            || untrailingslashit($url) !== untrailingslashit((string) get_permalink((int) get_queried_object_id()))) {
+            return $url;
+        }
+        return $paged;
     }
 
     /** @param array<string, string> $parts */
@@ -358,7 +397,7 @@ final class Fides_Wallet_Design {
         } elseif (is_singular() && ! self::on_detail_route() && class_exists('Fides_CX_Shell')) {
             $post = get_post();
             if ($post instanceof WP_Post && has_shortcode((string) $post->post_content, 'fides_wallet_catalog')) {
-                $robots = Fides_CX_Shell::robots_for_overview($robots);
+                $robots = Fides_CX_Shell::robots_for_overview($robots, self::is_pilot_content((string) $post->post_content));
             }
         }
         return $robots;
