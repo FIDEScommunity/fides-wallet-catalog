@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-02T11:29:11.773Z",
-  "startedAt": "2027-01-02T11:29:08.897Z",
-  "durationMs": 2875,
+  "generatedAt": "2027-01-02T11:36:35.548Z",
+  "startedAt": "2027-01-02T11:36:32.100Z",
+  "durationMs": 3447,
   "syncEnabled": true,
-  "lastSuccessfulSyncAt": "2027-01-02T11:29:11.773Z",
+  "lastSuccessfulSyncAt": "2027-01-02T11:36:35.548Z",
   "revocationChecks": [
     {
       "certificate": "EUROPEAN COMMISSION (236103f03a8031ae)",
       "outcome": "good",
       "attempts": 1,
       "requests": 1,
-      "durationMs": 1026,
+      "durationMs": 1172,
       "reused": 0,
       "failures": []
     },
@@ -19,7 +19,7 @@
       "outcome": "good",
       "attempts": 1,
       "requests": 1,
-      "durationMs": 668,
+      "durationMs": 747,
       "reused": 0,
       "failures": []
     }
