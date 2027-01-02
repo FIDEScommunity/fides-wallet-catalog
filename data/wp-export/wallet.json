@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "wallet",
-    "generatedAt": "2026-12-20T06:45:12+00:00",
+    "generatedAt": "2027-01-02T11:22:52+00:00",
     "entries": [
         {
             "itemId": "aadhaar",
@@ -879,6 +879,72 @@
             },
             "publishedAt": "2026-12-11 06:35:56",
             "updatedAt": "2026-12-11 06:35:56"
+        },
+        {
+            "itemId": "national-eudi-wallet-germany",
+            "slug": "germany",
+            "filename": "wallet-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/wallet-catalog/v2",
+                "orgId": "org:germany",
+                "wallets": [
+                    {
+                        "id": "national-eudi-wallet-germany",
+                        "name": "d-you",
+                        "description": "d-you is Germany’s official national European Digital Identity Wallet (EUDI Wallet), developed by SPRIND on behalf of the Federal Ministry for Digital and State Modernisation (BMDS). The wallet lets people store and present digital identity data and electronic attestations on their smartphone, online and in person. Use is voluntary and free. Design principles include user control, selective disclosure, local encrypted storage and European interoperability. Around 40 partners from business, government and academia are preparing launch services such as age verification, contract signing and bank account opening.",
+                        "logo": "https://www.google.com/s2/favicons?domain=eudi-wallet.gov.de&sz=128",
+                        "website": "https://eudi-wallet.gov.de/en",
+                        "type": "personal",
+                        "platforms": [
+                            "iOS",
+                            "Android"
+                        ],
+                        "pricing": "free",
+                        "media": {
+                            "images": [
+                                "https://d-you.gov.de/studio/uploads/PID_issuance_ef3bc81068.png"
+                            ]
+                        },
+                        "additionalDocumentation": [
+                            {
+                                "title": "d-you Ecosystem Knowledge Center",
+                                "url": "https://eudi-wallet.gov.de/en/ecosystem-knowledge-center"
+                            }
+                        ],
+                        "vcFormat": [
+                            "sd_jwt_vc",
+                            "mdoc"
+                        ],
+                        "issuanceProtocols": [
+                            "OpenID4VCI"
+                        ],
+                        "presentationProtocols": [
+                            "OpenID4VP"
+                        ],
+                        "interoperabilityProfiles": [
+                            "EUDI Wallet ARF"
+                        ],
+                        "features": [
+                            "Person Identification Data (PID)",
+                            "Electronic Attestations of Attributes (EAAs)"
+                        ],
+                        "documentation": "https://bmi.usercontent.opencode.de/eudi-wallet/developer-guide/",
+                        "appStoreLinks": {
+                            "iOS": "https://apps.apple.com/de/app/d-you/id6810282622",
+                            "android": "https://play.google.com/store/apps/details?id=codes.common.dyou.prod"
+                        },
+                        "status": "production",
+                        "capabilities": [
+                            "holder"
+                        ],
+                        "catalogTier": "Community"
+                    }
+                ],
+                "lastUpdated": "2027-01-02T11:22:51+00:00"
+            },
+            "publishedAt": "2027-01-02 11:22:51",
+            "updatedAt": "2027-01-02 11:22:51"
         },
         {
             "itemId": "nzika-wallet",
