@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "wallet",
-  "lastImportAt": "2026-12-20T06:45:32.666Z",
+  "lastImportAt": "2027-01-02T11:23:13.542Z",
   "managedWallets": [
     {
       "slug": "aloaha-limited",
@@ -26,6 +26,10 @@
     {
       "slug": "gataca",
       "walletId": "gataca-wallet"
+    },
+    {
+      "slug": "germany",
+      "walletId": "national-eudi-wallet-germany"
     },
     {
       "slug": "idakto",

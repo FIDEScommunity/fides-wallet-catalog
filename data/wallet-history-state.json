@@ -673,25 +673,25 @@
   },
   "org:2060:hologram-messaging": {
     "firstSeenAt": "2026-01-13T19:28:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.755Z",
+    "lastSeenAt": "2027-01-02T11:23:14.971Z",
     "providerKey": "org:2060",
     "walletId": "hologram-messaging"
   },
   "org:ca-dmv:ca-dmv-wallet": {
     "firstSeenAt": "2026-02-18T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.759Z",
+    "lastSeenAt": "2027-01-02T11:23:14.977Z",
     "providerKey": "org:ca-dmv",
     "walletId": "ca-dmv-wallet"
   },
   "org:tno:tsg-mobile-wallet": {
     "firstSeenAt": "2025-06-06T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.152Z",
+    "lastSeenAt": "2027-01-02T11:23:15.422Z",
     "providerKey": "org:tno",
     "walletId": "tsg-mobile-wallet"
   },
   "org:a3bc:trustme-wallet": {
     "firstSeenAt": "2022-06-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.763Z",
+    "lastSeenAt": "2027-01-02T11:23:14.982Z",
     "providerKey": "org:a3bc",
     "walletId": "trustme-wallet"
   },
@@ -703,13 +703,13 @@
   },
   "org:albania:e-albania-digital-id": {
     "firstSeenAt": "2026-01-12T16:03:07.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.769Z",
+    "lastSeenAt": "2027-01-02T11:23:14.997Z",
     "providerKey": "org:albania",
     "walletId": "e-albania-digital-id"
   },
   "org:animo:paradym-wallet": {
     "firstSeenAt": "2023-06-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.776Z",
+    "lastSeenAt": "2027-01-02T11:23:15.005Z",
     "providerKey": "org:animo",
     "walletId": "paradym-wallet"
   },
@@ -721,13 +721,13 @@
   },
   "org:apple:apple-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.784Z",
+    "lastSeenAt": "2027-01-02T11:23:15.009Z",
     "providerKey": "org:apple",
     "walletId": "apple-wallet"
   },
   "org:austria:national-eudi-wallet-austria": {
     "firstSeenAt": "2024-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.791Z",
+    "lastSeenAt": "2027-01-02T11:23:15.013Z",
     "providerKey": "org:austria",
     "walletId": "national-eudi-wallet-austria"
   },
@@ -739,13 +739,13 @@
   },
   "org:authbound:authbound-wallet": {
     "firstSeenAt": "2026-02-17T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.796Z",
+    "lastSeenAt": "2027-01-02T11:23:15.017Z",
     "providerKey": "org:authbound",
     "walletId": "authbound-wallet"
   },
   "org:ayanworks:sovio-adeva-wallet": {
     "firstSeenAt": "2026-01-19T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.799Z",
+    "lastSeenAt": "2027-01-02T11:23:15.021Z",
     "providerKey": "org:ayanworks",
     "walletId": "sovio-adeva-wallet"
   },
@@ -757,49 +757,49 @@
   },
   "org:bcgov:bc-wallet": {
     "firstSeenAt": "2026-01-12T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.803Z",
+    "lastSeenAt": "2027-01-02T11:23:15.025Z",
     "providerKey": "org:bcgov",
     "walletId": "bc-wallet"
   },
   "org:belgium:national-eudi-wallet-belgium": {
     "firstSeenAt": "2025-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.809Z",
+    "lastSeenAt": "2027-01-02T11:23:15.033Z",
     "providerKey": "org:belgium",
     "walletId": "national-eudi-wallet-belgium"
   },
   "org:buthan:bhutan-ndi-mobile-wallet": {
     "firstSeenAt": "2026-01-13T19:56:51.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.823Z",
+    "lastSeenAt": "2027-01-02T11:23:15.050Z",
     "providerKey": "org:buthan",
     "walletId": "bhutan-ndi-mobile-wallet"
   },
   "org:swiyu:swiyu-wallet": {
     "firstSeenAt": "2026-01-10T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.144Z",
+    "lastSeenAt": "2027-01-02T11:23:15.413Z",
     "providerKey": "org:swiyu",
     "walletId": "swiyu-wallet"
   },
   "org:credenco:credenco-business-wallet": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.832Z",
+    "lastSeenAt": "2027-01-02T11:23:15.060Z",
     "providerKey": "org:credenco",
     "walletId": "credenco-business-wallet"
   },
   "org:cyprus:digital-citizen-cyprus": {
     "firstSeenAt": "2024-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.839Z",
+    "lastSeenAt": "2027-01-02T11:23:15.068Z",
     "providerKey": "org:cyprus",
     "walletId": "digital-citizen-cyprus"
   },
   "org:czechia:edoklady": {
     "firstSeenAt": "2022-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.843Z",
+    "lastSeenAt": "2027-01-02T11:23:15.073Z",
     "providerKey": "org:czechia",
     "walletId": "edoklady"
   },
   "org:datakeeper:datakeeper-personal-wallet": {
     "firstSeenAt": "2026-01-12T19:50:41.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.847Z",
+    "lastSeenAt": "2027-01-02T11:23:15.077Z",
     "providerKey": "org:datakeeper",
     "walletId": "datakeeper-personal-wallet"
   },
@@ -811,7 +811,7 @@
   },
   "org:digidentity:digidentity-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.851Z",
+    "lastSeenAt": "2027-01-02T11:23:15.081Z",
     "providerKey": "org:digidentity",
     "walletId": "digidentity-wallet"
   },
@@ -823,7 +823,7 @@
   },
   "org:docklabs:truvera-wallet": {
     "firstSeenAt": "2026-01-10T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.862Z",
+    "lastSeenAt": "2027-01-02T11:23:15.093Z",
     "providerKey": "org:docklabs",
     "walletId": "truvera-wallet"
   },
@@ -835,25 +835,25 @@
   },
   "org:estonia:national-eudi-wallet-estonia": {
     "firstSeenAt": "2026-01-12T15:59:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.868Z",
+    "lastSeenAt": "2027-01-02T11:23:15.100Z",
     "providerKey": "org:estonia",
     "walletId": "national-eudi-wallet-estonia"
   },
   "org:ethiopia:fayda-id": {
     "firstSeenAt": "2026-02-18T09:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.872Z",
+    "lastSeenAt": "2027-01-02T11:23:15.104Z",
     "providerKey": "org:ethiopia",
     "walletId": "fayda-id"
   },
   "org:eu:eudi-reference-personal-wallet": {
     "firstSeenAt": "2026-01-13T19:41:01.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.876Z",
+    "lastSeenAt": "2027-01-02T11:23:15.109Z",
     "providerKey": "org:eu",
     "walletId": "eudi-reference-personal-wallet"
   },
   "org:eu:eudi-age-verification-wallet": {
     "firstSeenAt": "2026-01-13T19:41:01.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.876Z",
+    "lastSeenAt": "2027-01-02T11:23:15.109Z",
     "providerKey": "org:eu",
     "walletId": "eudi-age-verification-wallet"
   },
@@ -871,7 +871,7 @@
   },
   "org:finland:national-eudi-wallet-finland": {
     "firstSeenAt": "2026-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.887Z",
+    "lastSeenAt": "2027-01-02T11:23:15.118Z",
     "providerKey": "org:finland",
     "walletId": "national-eudi-wallet-finland"
   },
@@ -883,19 +883,19 @@
   },
   "org:forkbomb:didroom-wallet": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.891Z",
+    "lastSeenAt": "2027-01-02T11:23:15.123Z",
     "providerKey": "org:forkbomb",
     "walletId": "didroom-wallet"
   },
   "org:france:france-identite": {
     "firstSeenAt": "2024-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.894Z",
+    "lastSeenAt": "2027-01-02T11:23:15.128Z",
     "providerKey": "org:france",
     "walletId": "france-identite"
   },
   "org:gataca:gataca-wallet": {
     "firstSeenAt": "2026-01-15T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.898Z",
+    "lastSeenAt": "2027-01-02T11:23:15.132Z",
     "providerKey": "org:gataca",
     "walletId": "gataca-wallet"
   },
@@ -907,91 +907,91 @@
   },
   "org:germany:national-eudi-wallet-germany": {
     "firstSeenAt": "2026-01-11T10:29:32.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.908Z",
+    "lastSeenAt": "2027-01-02T11:23:15.144Z",
     "providerKey": "org:germany",
     "walletId": "national-eudi-wallet-germany"
   },
   "org:google:google-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.912Z",
+    "lastSeenAt": "2027-01-02T11:23:15.148Z",
     "providerKey": "org:google",
     "walletId": "google-wallet"
   },
   "org:greece:govgr-wallet": {
     "firstSeenAt": "2022-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.915Z",
+    "lastSeenAt": "2027-01-02T11:23:15.153Z",
     "providerKey": "org:greece",
     "walletId": "govgr-wallet"
   },
   "org:greece:national-eudi-wallet-greece": {
     "firstSeenAt": "2026-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.915Z",
+    "lastSeenAt": "2027-01-02T11:23:15.153Z",
     "providerKey": "org:greece",
     "walletId": "national-eudi-wallet-greece"
   },
   "org:helixid:helix-id-wallet": {
     "firstSeenAt": "2020-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.919Z",
+    "lastSeenAt": "2027-01-02T11:23:15.157Z",
     "providerKey": "org:helixid",
     "walletId": "helix-id-wallet"
   },
   "org:honduras:bien": {
     "firstSeenAt": "2026-02-18T10:15:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.923Z",
+    "lastSeenAt": "2027-01-02T11:23:15.161Z",
     "providerKey": "org:honduras",
     "walletId": "bien"
   },
   "org:hovi:hovi-wallet": {
     "firstSeenAt": "2024-10-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.927Z",
+    "lastSeenAt": "2027-01-02T11:23:15.166Z",
     "providerKey": "org:hovi",
     "walletId": "hovi-wallet"
   },
   "org:hovi:hovi-business-wallet": {
     "firstSeenAt": "2024-10-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.927Z",
+    "lastSeenAt": "2027-01-02T11:23:15.166Z",
     "providerKey": "org:hovi",
     "walletId": "hovi-business-wallet"
   },
   "org:hungary:national-eudi-wallet-hungary": {
     "firstSeenAt": "2024-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.930Z",
+    "lastSeenAt": "2027-01-02T11:23:15.170Z",
     "providerKey": "org:hungary",
     "walletId": "national-eudi-wallet-hungary"
   },
   "org:iceland:national-eudi-wallet-iceland": {
     "firstSeenAt": "2027-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.936Z",
+    "lastSeenAt": "2027-01-02T11:23:15.178Z",
     "providerKey": "org:iceland",
     "walletId": "national-eudi-wallet-iceland"
   },
   "org:igrant:igrant-data-wallet": {
     "firstSeenAt": "2021-06-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.945Z",
+    "lastSeenAt": "2027-01-02T11:23:15.188Z",
     "providerKey": "org:igrant",
     "walletId": "igrant-data-wallet"
   },
   "org:igrant:igrant-organization-wallet": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.945Z",
+    "lastSeenAt": "2027-01-02T11:23:15.188Z",
     "providerKey": "org:igrant",
     "walletId": "igrant-organization-wallet"
   },
   "org:impierce:unime-wallet": {
     "firstSeenAt": "2026-02-16T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.949Z",
+    "lastSeenAt": "2027-01-02T11:23:15.192Z",
     "providerKey": "org:impierce",
     "walletId": "unime-wallet"
   },
   "org:impierce:impierce-unitrust": {
     "firstSeenAt": "2026-02-16T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.949Z",
+    "lastSeenAt": "2027-01-02T11:23:15.192Z",
     "providerKey": "org:impierce",
     "walletId": "impierce-unitrust"
   },
   "org:india:digilocker": {
     "firstSeenAt": "2026-02-18T08:15:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.952Z",
+    "lastSeenAt": "2027-01-02T11:23:15.197Z",
     "providerKey": "org:india",
     "walletId": "digilocker"
   },
@@ -1003,7 +1003,7 @@
   },
   "org:inetum:miio-wallet": {
     "firstSeenAt": "2026-03-05T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.956Z",
+    "lastSeenAt": "2027-01-02T11:23:15.201Z",
     "providerKey": "org:inetum",
     "walletId": "miio-wallet"
   },
@@ -1015,55 +1015,55 @@
   },
   "org:intercede:intercede-myid-identity-wallet": {
     "firstSeenAt": "2026-01-19T11:32:53.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.960Z",
+    "lastSeenAt": "2027-01-02T11:23:15.205Z",
     "providerKey": "org:intercede",
     "walletId": "intercede-myid-identity-wallet"
   },
   "org:ireland:national-eudi-wallet-ireland": {
     "firstSeenAt": "2026-01-12T15:28:59.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.965Z",
+    "lastSeenAt": "2027-01-02T11:23:15.211Z",
     "providerKey": "org:ireland",
     "walletId": "national-eudi-wallet-ireland"
   },
   "org:italy:it-wallet": {
     "firstSeenAt": "2024-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.968Z",
+    "lastSeenAt": "2027-01-02T11:23:15.215Z",
     "providerKey": "org:italy",
     "walletId": "it-wallet"
   },
   "org:ixo:ixo-portal": {
     "firstSeenAt": "2026-01-13T19:07:51.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.972Z",
+    "lastSeenAt": "2027-01-02T11:23:15.219Z",
     "providerKey": "org:ixo",
     "walletId": "ixo-portal"
   },
   "org:izertis:identfy-personal-wallet": {
     "firstSeenAt": "2026-03-16T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.976Z",
+    "lastSeenAt": "2027-01-02T11:23:15.223Z",
     "providerKey": "org:izertis",
     "walletId": "identfy-personal-wallet"
   },
   "org:izertis:identfy-business-wallet": {
     "firstSeenAt": "2026-03-16T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.976Z",
+    "lastSeenAt": "2027-01-02T11:23:15.223Z",
     "providerKey": "org:izertis",
     "walletId": "identfy-business-wallet"
   },
   "org:k4security:ksid-wallet": {
     "firstSeenAt": "2026-03-03T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.982Z",
+    "lastSeenAt": "2027-01-02T11:23:15.231Z",
     "providerKey": "org:k4security",
     "walletId": "ksid-wallet"
   },
   "org:latvia:national-eudi-wallet-latvia": {
     "firstSeenAt": "2026-01-12T16:00:02.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.988Z",
+    "lastSeenAt": "2027-01-02T11:23:15.239Z",
     "providerKey": "org:latvia",
     "walletId": "national-eudi-wallet-latvia"
   },
   "org:lissi:lissi-wallet": {
     "firstSeenAt": "2021-01-15T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.995Z",
+    "lastSeenAt": "2027-01-02T11:23:15.247Z",
     "providerKey": "org:lissi",
     "walletId": "lissi-wallet"
   },
@@ -1081,7 +1081,7 @@
   },
   "org:mattr:mattr-go-hold": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.018Z",
+    "lastSeenAt": "2027-01-02T11:23:15.269Z",
     "providerKey": "org:mattr",
     "walletId": "mattr-go-hold"
   },
@@ -1093,13 +1093,13 @@
   },
   "org:meeco:meeco-personal-wallet": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.022Z",
+    "lastSeenAt": "2027-01-02T11:23:15.274Z",
     "providerKey": "org:meeco",
     "walletId": "meeco-personal-wallet"
   },
   "org:microsoft:microsoft-authenticator": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.025Z",
+    "lastSeenAt": "2027-01-02T11:23:15.279Z",
     "providerKey": "org:microsoft",
     "walletId": "microsoft-authenticator"
   },
@@ -1111,13 +1111,13 @@
   },
   "org:moldova:moldova-ega-evo": {
     "firstSeenAt": "2026-03-23T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.029Z",
+    "lastSeenAt": "2027-01-02T11:23:15.284Z",
     "providerKey": "org:moldova",
     "walletId": "moldova-ega-evo"
   },
   "org:mosip:inji-wallet": {
     "firstSeenAt": "2026-02-18T07:45:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.033Z",
+    "lastSeenAt": "2027-01-02T11:23:15.291Z",
     "providerKey": "org:mosip",
     "walletId": "inji-wallet"
   },
@@ -1135,7 +1135,7 @@
   },
   "org:namirial:namirial-wallet": {
     "firstSeenAt": "2026-03-10T19:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.041Z",
+    "lastSeenAt": "2027-01-02T11:23:15.301Z",
     "providerKey": "org:namirial",
     "walletId": "namirial-wallet"
   },
@@ -1147,13 +1147,13 @@
   },
   "org:neoke:neoke-wallet": {
     "firstSeenAt": "2026-01-13T19:11:36.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.048Z",
+    "lastSeenAt": "2027-01-02T11:23:15.311Z",
     "providerKey": "org:neoke",
     "walletId": "neoke-wallet"
   },
   "org:netherlands:national-eudi-wallet-netherlands": {
     "firstSeenAt": "2026-01-13T16:28:39.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.052Z",
+    "lastSeenAt": "2027-01-02T11:23:15.315Z",
     "providerKey": "org:netherlands",
     "walletId": "national-eudi-wallet-netherlands"
   },
@@ -1165,13 +1165,13 @@
   },
   "org:northernblock:orbit-edge": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.056Z",
+    "lastSeenAt": "2027-01-02T11:23:15.319Z",
     "providerKey": "org:northernblock",
     "walletId": "orbit-edge"
   },
   "org:norway:national-eudi-wallet-norway": {
     "firstSeenAt": "2027-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.061Z",
+    "lastSeenAt": "2027-01-02T11:23:15.325Z",
     "providerKey": "org:norway",
     "walletId": "national-eudi-wallet-norway"
   },
@@ -1189,19 +1189,19 @@
   },
   "org:png:seviswallet": {
     "firstSeenAt": "2026-02-18T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.071Z",
+    "lastSeenAt": "2027-01-02T11:23:15.339Z",
     "providerKey": "org:png",
     "walletId": "seviswallet"
   },
   "org:poland:mobywatel": {
     "firstSeenAt": "2018-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.074Z",
+    "lastSeenAt": "2027-01-02T11:23:15.343Z",
     "providerKey": "org:poland",
     "walletId": "mobywatel"
   },
   "org:portugal:govpt": {
     "firstSeenAt": "2019-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.080Z",
+    "lastSeenAt": "2027-01-02T11:23:15.346Z",
     "providerKey": "org:portugal",
     "walletId": "govpt"
   },
@@ -1213,25 +1213,25 @@
   },
   "org:procivis:procivis-one-wallet": {
     "firstSeenAt": "2026-02-04T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.084Z",
+    "lastSeenAt": "2027-01-02T11:23:15.350Z",
     "providerKey": "org:procivis",
     "walletId": "procivis-one-wallet"
   },
   "org:procivis:procivis-one": {
     "firstSeenAt": "2026-02-04T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.084Z",
+    "lastSeenAt": "2027-01-02T11:23:15.350Z",
     "providerKey": "org:procivis",
     "walletId": "procivis-one"
   },
   "org:samsung:samsung-wallet": {
     "firstSeenAt": "2026-01-13T18:47:53.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.099Z",
+    "lastSeenAt": "2027-01-02T11:23:15.365Z",
     "providerKey": "org:samsung",
     "walletId": "samsung-wallet"
   },
   "org:scytales:scytales-id-wallet": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.102Z",
+    "lastSeenAt": "2027-01-02T11:23:15.369Z",
     "providerKey": "org:scytales",
     "walletId": "scytales-id-wallet"
   },
@@ -1249,67 +1249,67 @@
   },
   "org:slovakia:national-eudi-wallet-slovakia": {
     "firstSeenAt": "2026-01-12T15:31:16.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.112Z",
+    "lastSeenAt": "2027-01-02T11:23:15.381Z",
     "providerKey": "org:slovakia",
     "walletId": "national-eudi-wallet-slovakia"
   },
   "org:slovenia:national-eudi-wallet-slovenia": {
     "firstSeenAt": "2026-01-12T15:31:42.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.119Z",
+    "lastSeenAt": "2027-01-02T11:23:15.389Z",
     "providerKey": "org:slovenia",
     "walletId": "national-eudi-wallet-slovenia"
   },
   "org:agencia-estatal-de-administracion-digital:cartera-digital-beta": {
     "firstSeenAt": "2026-01-07T19:19:39.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.123Z",
+    "lastSeenAt": "2027-01-02T11:23:14.985Z",
     "providerKey": "org:agencia-estatal-de-administracion-digital",
     "walletId": "cartera-digital-beta"
   },
   "org:sphereon:sphereon-wallet": {
     "firstSeenAt": "2022-03-15T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.127Z",
+    "lastSeenAt": "2027-01-02T11:23:15.393Z",
     "providerKey": "org:sphereon",
     "walletId": "sphereon-wallet"
   },
   "org:sphereon:sphereon-vdx-platform": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.127Z",
+    "lastSeenAt": "2027-01-02T11:23:15.393Z",
     "providerKey": "org:sphereon",
     "walletId": "sphereon-vdx-platform"
   },
   "org:spherity:spherity-business-wallet": {
     "firstSeenAt": "2026-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.132Z",
+    "lastSeenAt": "2027-01-02T11:23:15.399Z",
     "providerKey": "org:spherity",
     "walletId": "spherity-business-wallet"
   },
   "org:spruce:sprucekit-showcase": {
     "firstSeenAt": "2026-01-10T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.136Z",
+    "lastSeenAt": "2027-01-02T11:23:15.403Z",
     "providerKey": "org:spruce",
     "walletId": "sprucekit-showcase"
   },
   "org:sweden:national-eudi-wallet-sweden": {
     "firstSeenAt": "2026-01-12T16:02:03.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.140Z",
+    "lastSeenAt": "2027-01-02T11:23:15.408Z",
     "providerKey": "org:sweden",
     "walletId": "national-eudi-wallet-sweden"
   },
   "org:talao:altme-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.148Z",
+    "lastSeenAt": "2027-01-02T11:23:15.417Z",
     "providerKey": "org:talao",
     "walletId": "altme-wallet"
   },
   "org:talao:talao-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.148Z",
+    "lastSeenAt": "2027-01-02T11:23:15.417Z",
     "providerKey": "org:talao",
     "walletId": "talao-wallet"
   },
   "org:toppan:toppan-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.156Z",
+    "lastSeenAt": "2027-01-02T11:23:15.426Z",
     "providerKey": "org:toppan",
     "walletId": "toppan-wallet"
   },
@@ -1321,13 +1321,13 @@
   },
   "org:ubique:heidi-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.160Z",
+    "lastSeenAt": "2027-01-02T11:23:15.431Z",
     "providerKey": "org:ubique",
     "walletId": "heidi-wallet"
   },
   "org:ukraine:diia": {
     "firstSeenAt": "2020-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.168Z",
+    "lastSeenAt": "2027-01-02T11:23:15.440Z",
     "providerKey": "org:ukraine",
     "walletId": "diia"
   },
@@ -1345,7 +1345,7 @@
   },
   "org:verimi:verimi": {
     "firstSeenAt": "2017-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.184Z",
+    "lastSeenAt": "2027-01-02T11:23:15.459Z",
     "providerKey": "org:verimi",
     "walletId": "verimi"
   },
@@ -1357,7 +1357,7 @@
   },
   "org:yoti:yoti": {
     "firstSeenAt": "2014-01-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.196Z",
+    "lastSeenAt": "2027-01-02T11:23:15.472Z",
     "providerKey": "org:yoti",
     "walletId": "yoti"
   },
@@ -1375,13 +1375,13 @@
   },
   "org:yourd:yourd-data-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.200Z",
+    "lastSeenAt": "2027-01-02T11:23:15.477Z",
     "providerKey": "org:yourd",
     "walletId": "yourd-data-wallet"
   },
   "org:yourd:yourd-business-wallet": {
     "firstSeenAt": "2025-01-06T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.200Z",
+    "lastSeenAt": "2027-01-02T11:23:15.477Z",
     "providerKey": "org:yourd",
     "walletId": "yourd-business-wallet"
   },
@@ -1405,25 +1405,25 @@
   },
   "org:oumou-group:uwangu": {
     "firstSeenAt": "2026-04-06T19:44:12.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.067Z",
+    "lastSeenAt": "2027-01-02T11:23:15.335Z",
     "providerKey": "org:oumou-group",
     "walletId": "uwangu"
   },
   "org:uidai:aadhaar": {
     "firstSeenAt": "2026-02-18T08:15:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.164Z",
+    "lastSeenAt": "2027-01-02T11:23:15.435Z",
     "providerKey": "org:uidai",
     "walletId": "aadhaar"
   },
   "org:digitaliseringsstyrelsen:altid": {
     "firstSeenAt": "2026-06-03T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.854Z",
+    "lastSeenAt": "2027-01-02T11:23:15.084Z",
     "providerKey": "org:digitaliseringsstyrelsen",
     "walletId": "altid"
   },
   "org:digiyatra:digiyatra": {
     "firstSeenAt": "2026-04-22T13:33:59.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.858Z",
+    "lastSeenAt": "2027-01-02T11:23:15.088Z",
     "providerKey": "org:digiyatra",
     "walletId": "digiyatra"
   },
@@ -1441,91 +1441,91 @@
   },
   "org:yivi:yivi": {
     "firstSeenAt": "2026-07-02T12:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.192Z",
+    "lastSeenAt": "2027-01-02T11:23:15.468Z",
     "providerKey": "org:yivi",
     "walletId": "yivi"
   },
   "org:bosnia-herzegovina:national-eudi-wallet-bosnia-herzegovina": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.814Z",
+    "lastSeenAt": "2027-01-02T11:23:15.039Z",
     "providerKey": "org:bosnia-herzegovina",
     "walletId": "national-eudi-wallet-bosnia-herzegovina"
   },
   "org:bulgaria:national-eudi-wallet-bulgaria": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.820Z",
+    "lastSeenAt": "2027-01-02T11:23:15.046Z",
     "providerKey": "org:bulgaria",
     "walletId": "national-eudi-wallet-bulgaria"
   },
   "org:credenco:credenco-wallet": {
     "firstSeenAt": "2026-07-12T15:44:53.685Z",
-    "lastSeenAt": "2026-12-20T06:45:33.832Z",
+    "lastSeenAt": "2027-01-02T11:23:15.060Z",
     "providerKey": "org:credenco",
     "walletId": "credenco-wallet"
   },
   "org:akd-d-o-o:certilia-wallet": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.836Z",
+    "lastSeenAt": "2027-01-02T11:23:14.989Z",
     "providerKey": "org:akd-d-o-o",
     "walletId": "certilia-wallet"
   },
   "org:croatia:national-eudi-wallet-croatia": {
     "firstSeenAt": "2026-12-29T00:00:00.000Z",
-    "lastSeenAt": "2026-12-29T00:00:00.000Z",
+    "lastSeenAt": "2027-01-02T11:23:15.063Z",
     "providerKey": "org:croatia",
     "walletId": "national-eudi-wallet-croatia"
   },
   "org:georgia:national-eudi-wallet-georgia": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.904Z",
+    "lastSeenAt": "2027-01-02T11:23:15.140Z",
     "providerKey": "org:georgia",
     "walletId": "national-eudi-wallet-georgia"
   },
   "org:liechtenstein:eid-li": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.992Z",
+    "lastSeenAt": "2027-01-02T11:23:15.243Z",
     "providerKey": "org:liechtenstein",
     "walletId": "eid-li"
   },
   "org:lithuania:national-eudi-wallet-lithuania": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.002Z",
+    "lastSeenAt": "2027-01-02T11:23:15.254Z",
     "providerKey": "org:lithuania",
     "walletId": "national-eudi-wallet-lithuania"
   },
   "org:luxembourg:national-eudi-wallet-luxembourg": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.008Z",
+    "lastSeenAt": "2027-01-02T11:23:15.257Z",
     "providerKey": "org:luxembourg",
     "walletId": "national-eudi-wallet-luxembourg"
   },
   "org:malta:national-digital-wallet-malta": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.014Z",
+    "lastSeenAt": "2027-01-02T11:23:15.265Z",
     "providerKey": "org:malta",
     "walletId": "national-digital-wallet-malta"
   },
   "org:romania:roeudiw": {
     "firstSeenAt": "2026-07-08T19:38:11.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.095Z",
+    "lastSeenAt": "2027-01-02T11:23:15.361Z",
     "providerKey": "org:romania",
     "walletId": "roeudiw"
   },
   "org:sphereon:sphereon-business-wallet": {
     "firstSeenAt": "2026-07-17T21:33:43.105Z",
-    "lastSeenAt": "2026-12-20T06:45:34.127Z",
+    "lastSeenAt": "2027-01-02T11:23:15.393Z",
     "providerKey": "org:sphereon",
     "walletId": "sphereon-business-wallet"
   },
   "org:verana:vs-agent-verana-business-wallet": {
     "firstSeenAt": "2026-08-06T13:28:22.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.179Z",
+    "lastSeenAt": "2027-01-02T11:23:15.453Z",
     "providerKey": "org:verana",
     "walletId": "vs-agent-verana-business-wallet"
   },
   "org:portugal:carteira-digital-da-empresa": {
     "firstSeenAt": "2026-08-11T15:36:14.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.080Z",
+    "lastSeenAt": "2027-01-02T11:23:15.346Z",
     "providerKey": "org:portugal",
     "walletId": "carteira-digital-da-empresa"
   },
@@ -1537,19 +1537,19 @@
   },
   "org:siros-foundation:wwwallet": {
     "firstSeenAt": "2026-08-26T13:47:29.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.106Z",
+    "lastSeenAt": "2027-01-02T11:23:15.373Z",
     "providerKey": "org:siros-foundation",
     "walletId": "wwwallet"
   },
   "org:eudi-dev:eudi-dev": {
     "firstSeenAt": "2026-10-25T10:22:04.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.881Z",
+    "lastSeenAt": "2027-01-02T11:23:15.114Z",
     "providerKey": "org:eudi-dev",
     "walletId": "eudi-dev"
   },
   "org:national-registration-bureau-malawi:nzika-wallet": {
     "firstSeenAt": "2026-11-11T14:15:38.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.044Z",
+    "lastSeenAt": "2027-01-02T11:23:15.306Z",
     "providerKey": "org:national-registration-bureau-malawi",
     "walletId": "nzika-wallet"
   },
@@ -1573,7 +1573,7 @@
   },
   "org:waltid:waltid-wallet": {
     "firstSeenAt": "2026-11-09T00:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.188Z",
+    "lastSeenAt": "2027-01-02T11:23:15.464Z",
     "providerKey": "org:waltid",
     "walletId": "waltid-wallet"
   },
@@ -1585,43 +1585,43 @@
   },
   "org:idakto:idakto-wallet-sdk": {
     "firstSeenAt": "2026-11-13T12:36:37.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.941Z",
+    "lastSeenAt": "2027-01-02T11:23:15.183Z",
     "providerKey": "org:idakto",
     "walletId": "idakto-wallet-sdk"
   },
   "org:reniec:peru-pass": {
     "firstSeenAt": "2026-11-23T14:04:53.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.091Z",
+    "lastSeenAt": "2027-01-02T11:23:15.357Z",
     "providerKey": "org:reniec",
     "walletId": "peru-pass"
   },
   "org:tno:tsg-business-wallet": {
     "firstSeenAt": "2026-12-03T10:30:49.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.152Z",
+    "lastSeenAt": "2027-01-02T11:23:15.422Z",
     "providerKey": "org:tno",
     "walletId": "tsg-business-wallet"
   },
   "org:aloaha-limited:codeb-wallet": {
     "firstSeenAt": "2026-12-04T19:00:07.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.772Z",
+    "lastSeenAt": "2027-01-02T11:23:15.001Z",
     "providerKey": "org:aloaha-limited",
     "walletId": "codeb-wallet"
   },
   "org:cleverbase-id:cleverbase-wallet": {
     "firstSeenAt": "2026-12-04T17:00:00.000Z",
-    "lastSeenAt": "2026-12-20T06:45:33.827Z",
+    "lastSeenAt": "2027-01-02T11:23:15.054Z",
     "providerKey": "org:cleverbase-id",
     "walletId": "cleverbase-wallet"
   },
   "org:mycheck:mycheck": {
     "firstSeenAt": "2026-12-15T19:31:56.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.037Z",
+    "lastSeenAt": "2027-01-02T11:23:15.296Z",
     "providerKey": "org:mycheck",
     "walletId": "mycheck"
   },
   "org:reeco:reeco-wallet": {
     "firstSeenAt": "2026-12-19T16:04:04.000Z",
-    "lastSeenAt": "2026-12-20T06:45:34.087Z",
+    "lastSeenAt": "2027-01-02T11:23:15.353Z",
     "providerKey": "org:reeco",
     "walletId": "reeco-wallet"
   }
